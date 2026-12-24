@@ -40,7 +40,8 @@ const fractions = packById('fractions');
 const pool = fractions.generate(7, 80);
 const multiplies = fractions.bugs.find((b) => b.id === 'frac.multiply_instead_of_add')!;
 const log = pool.slice(0, 12).map((i) => ({ itemId: i.id, answer: multiplies.apply(i) ?? fractions.correct(i) }));
-const good = { name: 'Multiplies across', description: 'Top times top.', studentVoice: 'I multiply.', code: "const { a, b, c, d, op } = item.data; return op === '+' ? h.frac(a * c, b * d) : null;" };
+// It works subtraction out correctly, so its table must say null there.
+const good = { name: 'Multiplies across', description: 'Top times top.', studentVoice: 'I multiply.', code: "const { a, b, c, d, op } = item.data; return op === '+' ? h.frac(a * c, b * d) : h.frac(a * d - c * b, b * d);" };
 const request = { packId: 'fractions', seed: 7, poolSize: 80, log, language: 'en' };
 
 describe('/api/health', () => {
@@ -142,6 +143,14 @@ describe('/api/synthesize', () => {
     expect([res.status, await res.json()]).toEqual([429, { error: 'rate_limited' }]);
     expect(Number(res.headers.get('retry-after'))).toBeGreaterThan(0);
     expect(calls()).toBe(1);
+  });
+
+  it('counts a second try towards the day', async () => {
+    vi.stubEnv('LLM_DAILY_CALL_CAP', '2');
+    model('no json here');
+    expect((await post(synthesize, request)).status).toBe(502);
+    expect((await post(synthesize, request)).status).toBe(429);
+    expect(calls()).toBe(2);
   });
 
   it('answers 502 when the provider fails or never gives JSON, and says nothing more', async () => {
