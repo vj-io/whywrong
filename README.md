@@ -74,7 +74,7 @@ More: [architecture](docs/04-architecture.md), [the maths](docs/05-system-design
 - 21 of the 25 rules cite a published source. Four are common classroom errors we could not match to one, and the app says so.
 - A synthesised rule describes a pattern of answers. It is labelled as not reviewed by a teacher.
 - The repair texts were written for this project and need a teacher's review before classroom use.
-- A photo is sent to the model provider to be read; WhyWrong does not store it. Typing the answers in is always possible.
+- A photo is sent to the model provider to be read; WhyWrong does not store it. Typing the answers in is always possible. Photo reading has not been tested on a real photographed worksheet.
 
 ## How this was made
 
