@@ -58,8 +58,8 @@ function NumberLine({ marks, alt, step }: { marks: [string, number, string][]; a
           {ticks.map((t, i) => (
             <span key={t} className="absolute top-0 -translate-x-1/2 text-center text-xs" style={{ left: at(t) }}>
               <span className="mx-auto block h-2 w-px bg-ink" />
-              {/* Every other label where they would touch on a phone. */}
-              <span className={ticks.length > 8 && i % 2 ? 'invisible sm:visible' : ''}>{minus(t)}</span>
+              {/* Only every few labels where they would touch on a phone. */}
+              <span className={i % Math.ceil(ticks.length / 7) ? 'invisible sm:visible' : ''}>{minus(t)}</span>
             </span>
           ))}
         </div>
@@ -72,7 +72,7 @@ function PlaceValue({ columns, rows, alt }: { columns: string[]; rows: [string, 
   return (
     <Figure alt={alt}>
       <table className="w-full table-fixed text-center">
-        <thead><tr><th />{columns.map((c) => <th key={c} className="border border-line bg-wall p-1 text-sm break-words">{c}</th>)}</tr></thead>
+        <thead><tr><th />{columns.map((c) => <th key={c} className="border border-line bg-wall p-0.5 text-[0.7rem] sm:p-1 sm:text-sm">{c}</th>)}</tr></thead>
         <tbody>
           {rows.map(([label, digits, tone]) => (
             <tr key={label}>

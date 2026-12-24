@@ -22,7 +22,7 @@ const noisy = adaptive.at(-1)!;
 const medium = adaptive.find((c) => c.noise === 'medium')!;
 const unknown = results.openWorld.total;
 const packName = (id: string) => results.packs.find((p) => p.id === id)?.name ?? id;
-const noiseName = (c: { noise: string; slip: number }) => `${c.noise[0].toUpperCase()}${c.noise.slice(1)} noise (${Math.round(c.slip * 100)}% slips)`;
+const noiseName = (c: { noise: string; slip: number }) => `${c.noise === 'none' ? 'No' : c.noise[0].toUpperCase() + c.noise.slice(1)} noise (${Math.round(c.slip * 100)}% slips)`;
 const noiseOf = (label: string) => noiseName(adaptive.find((c) => c.noise === label)!);
 const last = <T,>(xs: T[]) => xs[xs.length - 1];
 

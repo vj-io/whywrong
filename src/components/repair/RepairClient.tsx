@@ -123,7 +123,7 @@ function Repair({ record, session, bug, student }: { record: SessionRecord; sess
           <section className="board"><p className="p-6 text-2xl leading-relaxed"><MathText>{text.conflict}</MathText></p></section>
           {library && <Visual bugId={bug.id} kind={library.visual} />}
           <div role="group" aria-labelledby="seem" className="flex flex-wrap items-center gap-3">
-            <p id="seem" className="text-lg font-bold">Does that seem right?</p>
+            <p id="seem" className="w-full text-lg font-bold sm:w-auto">Does that seem right?</p>
             <button type="button" className="btn btn-quiet" onClick={() => { setSaidYes(true); go(step + 1); }}>Yes</button>
             <button type="button" className="btn btn-quiet" onClick={() => { setSaidYes(false); go(step + 1); }}>No</button>
           </div>
