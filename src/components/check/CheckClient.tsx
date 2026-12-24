@@ -8,7 +8,7 @@ import { commitment, makeNonce } from '@/lib/commit';
 import { answerRecord, loadSession, newRecord, type PredictionRecord, type SessionRecord } from '@/lib/session';
 import { saveRecord, useHydrated, useStore } from '@/lib/store';
 import { AnswerInput } from '../AnswerInput';
-import { ItemPrompt } from '../Maths';
+import { AnswerText, ItemPrompt } from '../Maths';
 import { Desk } from './Desk';
 import { Result } from './Result';
 import { SealedPanel } from './SealedPanel';
@@ -124,7 +124,12 @@ function Run({ record, demo, student }: { record: SessionRecord; demo?: DemoStud
       <div className={student ? 'mx-auto max-w-2xl' : 'grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]'}>
         <section aria-label="Question" className="board self-start">
           <div className="p-5 sm:p-8">
-            <p data-testid="question" className="flex min-h-28 items-center text-5xl sm:min-h-36 sm:text-6xl"><span><ItemPrompt item={shownItem} /></span></p>
+            <p data-testid="question" className="flex min-h-28 items-center text-5xl sm:min-h-36 sm:text-6xl"><span><ItemPrompt item={shownItem} answer={reveal ? <AnswerText pack={session.pack} item={shownItem} answer={reveal.actual} /> : undefined} /></span></p>
+            {!student && (reveal || record.pending) && (
+              <div className="tray -mx-5 my-5 p-2.5 sm:-mx-8">
+                <SealedPanel key={(reveal ?? record.pending)!.itemId} seal={reveal ? undefined : record.pending} opened={reveal ?? undefined} pack={session.pack} item={shownItem} />
+              </div>
+            )}
             {reveal ? (
               <Reveal key={reveal.itemId} auto={!!demo} onNext={() => setReveal(null)} finished={!step} />
             ) : demo ? (
@@ -133,11 +138,6 @@ function Run({ record, demo, student }: { record: SessionRecord; demo?: DemoStud
               <AnswerInput key={step!.item.id} item={step!.item} disabled={!sealed} onAnswer={answer} />
             )}
           </div>
-          {!student && (reveal || record.pending) && (
-            <div className="tray p-3">
-              <SealedPanel key={(reveal ?? record.pending)!.itemId} seal={reveal ? undefined : record.pending} opened={reveal ?? undefined} pack={session.pack} item={shownItem} />
-            </div>
-          )}
         </section>
 
         {!student && (

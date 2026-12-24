@@ -17,11 +17,8 @@ export function SealedPanel({ seal, opened, pack, item }: { seal?: Seal; opened?
       <div className="flex min-h-32 flex-col justify-center px-5 py-4" aria-live="polite">
         {opened && item && (
           <>
-            <p className="text-chalk-soft">Written before the answer:</p>
-            <p className="flex flex-wrap items-center gap-x-5 text-3xl">
-              <span className="font-bold text-suspect"><AnswerText pack={pack} item={item} answer={opened.answer} /></span>
-              <span className="text-lg">{opened.hit ? '✓ The student gave exactly this wrong answer.' : <>– The student wrote <span className="hand text-2xl text-hand"><AnswerText pack={pack} item={item} answer={opened.actual} /></span> instead.</>}</span>
-            </p>
+            <p className="text-lg">I wrote <strong className="mx-1 text-3xl text-suspect"><AnswerText pack={pack} item={item} answer={opened.answer} /></strong> before the student answered.</p>
+            <p className={`mt-1 text-lg font-bold ${opened.hit ? 'text-match-chalk' : ''}`}>{opened.hit ? '✓ The student gave exactly this wrong answer.' : '– This time the student wrote something else.'}</p>
           </>
         )}
       </div>

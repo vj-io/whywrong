@@ -79,7 +79,7 @@ const bugs: Bug[] = [
     name: 'Ignores the brackets',
     description: 'Drops the brackets and then applies the usual order, so 3 × (4 + 2) becomes 3 × 4 + 2.',
     studentVoice: 'I times the first number, then add the other one.',
-    source: 'Partial distribution / bracket neglect (Booth & Koedinger, 2008)',
+    source: 'Common classroom error; not matched to a published source',
     apply: (item) => tryBug(item, () => evalPasses((D(item).toks as Tok[]).flat(1) as Tok[], CORRECT_PASSES)),
   },
 ];

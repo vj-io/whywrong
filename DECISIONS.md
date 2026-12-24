@@ -9,3 +9,4 @@ One line each: what was chosen where the spec left room, and why.
 - **Worksheets are adjusted after `designWorksheet`.** The engine's sheet separates every pair of rules, but 4 of the 25 rules showed on only one of ten questions, and one matching answer is never enough for a diagnosis. `src/lib/worksheet.ts` swaps questions until every rule shows at least twice. Tested on eight sheets per skill: all 25 rules are diagnosed from each.
 - **No Recharts.** The Evidence charts are a few bars and two lines, drawn in SVG and CSS.
 - **Gemini is called over plain HTTPS** instead of adding a second SDK.
+- **Four citations were removed.** Every `source` in the library was checked against publisher records. Three fraction rules and one brackets rule cited papers that do not describe those errors; they now say so. Only these labels changed in `src/engine`; no rule or number did.

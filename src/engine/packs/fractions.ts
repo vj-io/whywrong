@@ -44,7 +44,7 @@ const bugs: Bug[] = [
     name: 'Multiplies bottoms but does not convert tops',
     description: 'Finds a common denominator by multiplying the denominators, then adds the original numerators unchanged.',
     studentVoice: 'I multiply the bottoms to get a common bottom, then add the tops.',
-    source: 'Common-denominator procedure applied to denominators only (Siegler et al., 2011)',
+    source: 'Common classroom error; not matched to a published source',
     apply: (item) => { const x = D(item); return x.b === x.d ? null : frac(x.a + sgn(x) * x.c, x.b * x.d); },
   },
   {
@@ -52,7 +52,7 @@ const bugs: Bug[] = [
     name: 'Uses the lowest common bottom but keeps the tops',
     description: 'Finds the lowest common denominator correctly, then adds the original numerators without scaling them.',
     studentVoice: 'I find the smallest number both bottoms go into, then add the tops.',
-    source: 'Equivalence not applied to numerators (Siegler et al., 2011)',
+    source: 'Common classroom error; not matched to a published source',
     apply: (item) => { const x = D(item); return x.b === x.d ? null : frac(x.a + sgn(x) * x.c, lcm(x.b, x.d)); },
   },
   {
@@ -60,7 +60,7 @@ const bugs: Bug[] = [
     name: 'Multiplies across instead of adding',
     description: 'Applies the fraction multiplication procedure (top times top, bottom times bottom) to an addition problem.',
     studentVoice: 'I multiply the tops and multiply the bottoms.',
-    source: 'Procedure confusion between fraction operations (Siegler et al., 2011)',
+    source: 'Common classroom error; not matched to a published source',
     apply: (item) => { const x = D(item); return x.op === '+' ? frac(x.a * x.c, x.b * x.d) : null; },
   },
 ];

@@ -61,7 +61,7 @@
         "name": "Multiplies bottoms but does not convert tops",
         "description": "Finds a common denominator by multiplying the denominators, then adds the original numerators unchanged.",
         "studentVoice": "I multiply the bottoms to get a common bottom, then add the tops.",
-        "source": "Common-denominator procedure applied to denominators only (Siegler et al., 2011)",
+        "source": "Common classroom error; not matched to a published source",
         "example": {
           "prompt": "8/12 + 2/5 = ?",
           "studentAnswer": "1/6",
@@ -74,7 +74,7 @@
         "name": "Uses the lowest common bottom but keeps the tops",
         "description": "Finds the lowest common denominator correctly, then adds the original numerators without scaling them.",
         "studentVoice": "I find the smallest number both bottoms go into, then add the tops.",
-        "source": "Equivalence not applied to numerators (Siegler et al., 2011)",
+        "source": "Common classroom error; not matched to a published source",
         "example": {
           "prompt": "8/12 + 2/5 = ?",
           "studentAnswer": "1/6",
@@ -87,7 +87,7 @@
         "name": "Multiplies across instead of adding",
         "description": "Applies the fraction multiplication procedure (top times top, bottom times bottom) to an addition problem.",
         "studentVoice": "I multiply the tops and multiply the bottoms.",
-        "source": "Procedure confusion between fraction operations (Siegler et al., 2011)",
+        "source": "Common classroom error; not matched to a published source",
         "example": {
           "prompt": "3/9 + 4/9 = ?",
           "studentAnswer": "4/27",
@@ -118,7 +118,7 @@
         "name": "Longer decimal is larger",
         "description": "Reads the digits after the point as a whole number, so 0.45 beats 0.6 because 45 is more than 6.",
         "studentVoice": "I look at the number after the dot. The bigger that number, the bigger the decimal.",
-        "source": "Whole-number rule (Resnick et al., 1989; Stacey & Steinle, Decimal Comparison Test)",
+        "source": "Whole-number rule (Resnick et al., 1989; Steinle & Stacey, Decimal Comparison Test)",
         "example": {
           "prompt": "Which is the largest?  0.381   0.4   0.334",
           "studentAnswer": "0.381",
@@ -131,7 +131,7 @@
         "name": "Shorter decimal is larger",
         "description": "Believes fewer decimal places means bigger pieces, so 0.6 beats 0.75 because tenths are bigger than hundredths.",
         "studentVoice": "Tenths are bigger than hundredths, so the decimal with fewer digits is bigger.",
-        "source": "Fraction rule (Resnick et al., 1989; Stacey & Steinle)",
+        "source": "Fraction rule (Resnick et al., 1989; Steinle & Stacey)",
         "example": {
           "prompt": "Which is the largest?  0.49   0.54   0.5",
           "studentAnswer": "0.5",
@@ -157,7 +157,7 @@
         "name": "Bigger digits mean a smaller decimal",
         "description": "Treats the digits after the point like a denominator, so a larger number there means a smaller value: 0.3 beats 0.4.",
         "studentVoice": "It works like fractions: the bigger the number after the dot, the smaller the piece.",
-        "source": "Reciprocal thinking (Stacey & Steinle, Decimal Comparison Test)",
+        "source": "Reciprocal thinking (Steinle & Stacey, Decimal Comparison Test)",
         "example": {
           "prompt": "Which is the largest?  0.92   0.74   0.54",
           "studentAnswer": "0.54",
@@ -406,7 +406,7 @@
         "name": "Ignores the brackets",
         "description": "Drops the brackets and then applies the usual order, so 3 × (4 + 2) becomes 3 × 4 + 2.",
         "studentVoice": "I times the first number, then add the other one.",
-        "source": "Partial distribution / bracket neglect (Booth & Koedinger, 2008)",
+        "source": "Common classroom error; not matched to a published source",
         "example": {
           "prompt": "2 × (4 + 4) = ?",
           "studentAnswer": "12",

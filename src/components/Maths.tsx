@@ -17,9 +17,11 @@ export function MathText({ children }: { children: string }) {
   return <>{parts.map((p, i) => { const m = p.match(/^(−?\d+)\/(\d+)$/); return m ? <Frac key={i} n={m[1]} d={m[2]} /> : <span key={i}>{p}</span>; })}</>;
 }
 
-export function ItemPrompt({ item }: { item: Item }) {
-  if (item.packId === 'decimals') return <>Which is the largest?</>;
-  return <MathText>{item.prompt}</MathText>;
+/** The question on the board. `answer` replaces the question mark once the student has written one. */
+export function ItemPrompt({ item, answer }: { item: Item; answer?: React.ReactNode }) {
+  const hand = answer !== undefined && <span className="hand ml-[.2em] text-hand">{answer}</span>;
+  if (item.packId === 'decimals') return <>{answer === undefined ? 'Which is the largest?' : <>Largest of {(item.data.xs as string[]).join(', ')}:{hand}</>}</>;
+  return answer === undefined ? <MathText>{item.prompt}</MathText> : <><MathText>{item.prompt.replace('?', '').trimEnd()}</MathText>{hand}</>;
 }
 /** One-line version for tables, where decimals need their options. */
 export function ItemText({ item }: { item: Item }) {

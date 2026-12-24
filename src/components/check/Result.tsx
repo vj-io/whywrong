@@ -106,6 +106,7 @@ function Evidence({ record, session, lead, diagnosed }: { record: SessionRecord;
   return (
     <section className="space-y-3">
       <h2 className="text-2xl">{diagnosed ? 'How I know' : 'The answers'}</h2>
+      {record.packId === 'fractions' && <p className="text-ink-soft">Fractions are shown in lowest terms, so 2/8 appears as 1/4.</p>}
       <div className="sheet overflow-x-auto" tabIndex={0} role="region" aria-label="Evidence table">
         <table className="w-full min-w-[40rem] text-left">
           <thead><tr className="border-b-2 border-ink-soft [&>th]:px-4 [&>th]:py-3"><th scope="col">Question</th><th scope="col">Student wrote</th><th scope="col">Correct</th>{showRule && <th scope="col">Rule predicts</th>}<th scope="col">What it shows</th></tr></thead>

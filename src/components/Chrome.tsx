@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { BRAND } from '@/content/brand';
 import { useLlm } from '@/lib/health';
 
-const NAV = [['/check', 'Check a student'], ['/worksheet', 'Paper worksheet'], ['/class', 'Class'], ['/evidence', 'Evidence']] as const;
+const NAV = [['/check', 'Check'], ['/worksheet', 'Worksheet'], ['/class', 'Class'], ['/evidence', 'Evidence']] as const;
 
 export function Header() {
   const path = usePathname();

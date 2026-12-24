@@ -1,6 +1,6 @@
 // Skill pack: comparing decimals ("which is the largest?").
 // The four bugs are the classic decimal-comparison misconceptions catalogued by
-// Resnick et al. (1989) and Stacey & Steinle's Decimal Comparison Test.
+// Resnick et al. (1989) and Steinle & Stacey's Decimal Comparison Test.
 import type { Bug, Item, SkillPack } from '../types.ts';
 import { cmp, fromDecimalString, toAnswer, toDecimalString } from '../rational.ts';
 import { balancedPool, makeRng } from '../rng.ts';
@@ -30,7 +30,7 @@ const bugs: Bug[] = [
     name: 'Longer decimal is larger',
     description: 'Reads the digits after the point as a whole number, so 0.45 beats 0.6 because 45 is more than 6.',
     studentVoice: 'I look at the number after the dot. The bigger that number, the bigger the decimal.',
-    source: 'Whole-number rule (Resnick et al., 1989; Stacey & Steinle, Decimal Comparison Test)',
+    source: 'Whole-number rule (Resnick et al., 1989; Steinle & Stacey, Decimal Comparison Test)',
     apply: (item) => ans(argmax(D(item).xs, (s) => { const p = parts(s); return [p.ip, Number(p.fp || '0')]; })),
   },
   {
@@ -38,7 +38,7 @@ const bugs: Bug[] = [
     name: 'Shorter decimal is larger',
     description: 'Believes fewer decimal places means bigger pieces, so 0.6 beats 0.75 because tenths are bigger than hundredths.',
     studentVoice: 'Tenths are bigger than hundredths, so the decimal with fewer digits is bigger.',
-    source: 'Fraction rule (Resnick et al., 1989; Stacey & Steinle)',
+    source: 'Fraction rule (Resnick et al., 1989; Steinle & Stacey)',
     apply: (item) => ans(argmax(D(item).xs, (s) => { const p = parts(s); return [p.ip, -p.fp.length, trueValue(s)]; })),
   },
   {
@@ -58,7 +58,7 @@ const bugs: Bug[] = [
     name: 'Bigger digits mean a smaller decimal',
     description: 'Treats the digits after the point like a denominator, so a larger number there means a smaller value: 0.3 beats 0.4.',
     studentVoice: 'It works like fractions: the bigger the number after the dot, the smaller the piece.',
-    source: 'Reciprocal thinking (Stacey & Steinle, Decimal Comparison Test)',
+    source: 'Reciprocal thinking (Steinle & Stacey, Decimal Comparison Test)',
     apply: (item) => ans(argmax(D(item).xs, (s) => { const p = parts(s); return [p.ip, -Number(p.fp || '0')]; })),
   },
 ];
