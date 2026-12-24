@@ -1,6 +1,8 @@
 // Can a language model find a rule that is missing from the library?
 //   node eval/synthesis.ts                        -> writes eval/synthesis-results.json and eval/SYNTHESIS.md
 //   node eval/synthesis.ts --via-claude-cli       -> uses the locally logged-in `claude` instead of an API key
+//   node eval/synthesis.ts --replies <dir> --via <label> --model <id>
+//                                                 -> uses replies saved as <key>.reply.txt; writes <key>.prompt.txt where one is missing
 //   node eval/synthesis.ts --limit 1 --out <dir>  -> the first rule only, written somewhere else
 //   node eval/synthesis.ts --record-zoya          -> saves one real reply for the Zoya demo instead
 //
@@ -9,7 +11,8 @@
 // candidate, which is the one the app would use, counts as a recovery when it gives the same answer as the
 // hidden rule on at least 90% of the pool questions the student has not seen.
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,6 +61,16 @@ export const claudeCli: ModelFn = ({ tier, system, user }) => new Promise((resol
   child.stdin.on('error', () => {});
   child.stdin.end(user);
 });
+
+/** Replies collected outside this script, one file per prompt. The key is a hash of the prompt, so a reply can only answer the prompt it was given. */
+export const savedReplies = (dir: string, model: string): ModelFn => async ({ system, user }) => {
+  const prompt = `${system}\n\n${user}`;
+  const file = join(dir, createHash('sha256').update(prompt).digest('hex').slice(0, 12));
+  if (existsSync(`${file}.reply.txt`)) return { text: readFileSync(`${file}.reply.txt`, 'utf8'), model };
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${file}.prompt.txt`, prompt);
+  throw new Error('no saved reply yet');
+};
 
 export interface Row {
   packId: string;
@@ -116,7 +129,7 @@ async function evaluate(pack: SkillPack, bugId: string, ask?: ModelFn): Promise<
 
 function report(rows: Row[], via: string, date: string): { json: object; md: string } {
   // callModel sends no effort level to a model chosen in the environment.
-  const effort = via === CLI || !process.env.LLM_MODEL_SMART ? EFFORT : 'model default';
+  const effort = via === CLI || (via.endsWith(' API') && !process.env.LLM_MODEL_SMART) ? EFFORT : 'not set';
   const asked = rows.filter((r) => r.state === 'unmodeled');
   const failed = asked.filter((r) => r.error);
   const other = rows.filter((r) => r.state !== 'unmodeled');
@@ -189,12 +202,13 @@ export async function recordZoya({ via, ask, out }: Options): Promise<RecordedSy
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({ options: { 'via-claude-cli': { type: 'boolean' }, 'record-zoya': { type: 'boolean' }, limit: { type: 'string' }, out: { type: 'string' } } });
-  const cli = values['via-claude-cli'];
-  if (!cli && provider() === 'none') throw new Error('Set ANTHROPIC_API_KEY or GEMINI_API_KEY, or pass --via-claude-cli.');
+  const { values } = parseArgs({ options: { 'via-claude-cli': { type: 'boolean' }, 'record-zoya': { type: 'boolean' }, replies: { type: 'string' }, via: { type: 'string' }, model: { type: 'string' }, limit: { type: 'string' }, out: { type: 'string' } } });
+  const cli = values['via-claude-cli'], { replies, via, model } = values;
+  if (replies && !(via && model)) throw new Error('--replies needs --via and --model.');
+  if (!cli && !replies && provider() === 'none') throw new Error('Set ANTHROPIC_API_KEY or GEMINI_API_KEY, or pass --via-claude-cli.');
   const limit = values.limit === undefined ? undefined : Number(values.limit);
   if (limit !== undefined && !(Number.isInteger(limit) && limit > 0)) throw new Error('--limit must be a whole number above 0.');
-  const opts: Options = { via: cli ? CLI : `${provider()} API`, ask: cli ? claudeCli : undefined, limit, out: values.out };
+  const opts: Options = { via: replies ? via! : cli ? CLI : `${provider()} API`, ask: replies ? savedReplies(replies, model!) : cli ? claudeCli : undefined, limit, out: values.out };
   if (values['record-zoya']) console.log(`Saved ${(await recordZoya(opts)).candidates.length} candidates.`);
   else {
     const rows = await runEval(opts);
