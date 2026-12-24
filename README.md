@@ -48,7 +48,7 @@ Everything except three model features works with **no API key**: the check, sea
 ```bash
 npm test                 # engine and app tests
 PW_CHANNEL=chrome npm run test:e2e   # browser tests, desktop and phone
-npm run eval             # the benchmark, about 70 seconds
+npm run eval             # the benchmark, one to two minutes
 npm run demo -- fractions frac.add_across 7   # one session as a transcript
 ```
 
