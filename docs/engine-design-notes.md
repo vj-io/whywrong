@@ -1,6 +1,6 @@
 # Engine design notes
 
-How the stopping rules got to where they are. Each step was measured with `eval/run.ts`; the early steps used 20 simulated students per cell and the final one 100, so the early figures are rougher. This history is the source for the "challenges" section of the submission.
+How the stopping rules got to where they are. Each step was measured with `eval/run.ts`; the early steps used 20 simulated students per cell and the final one 100, so the early figures are rougher.
 
 ## Step 1: posterior threshold only
 

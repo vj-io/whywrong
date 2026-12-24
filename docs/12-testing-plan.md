@@ -97,8 +97,8 @@ One scripted run of `?demo=asha` asserting that a sealed hash appears before the
 28. Repo: `git grep -i "sk-ant\|api_key="` finds nothing but `.env.example`. README setup works from a fresh clone.
 29. Every link in the README opens logged out.
 
-## 5. Definition of done for the submission
+## 5. Definition of done
 
 - All 15 engine tests and all new unit and API tests pass in CI or locally.
-- Sections A, B, C, F and G of the QA script pass on the live URL; D and E pass or their features are removed from the UI, the write-up and the video.
+- Sections A, B, C, F and G of the QA script pass on the live URL; D and E pass or their features are removed from the UI.
 - `eval/RESULTS.md` is committed and matches the Evidence page and the README.

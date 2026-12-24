@@ -26,7 +26,7 @@ Not targeted now: school administrators, exam preparation, secondary-school alge
 
 ## 4. Goals and non-goals
 
-**Goals for the hackathon build**
+**Goals for the first version**
 
 - G1. Diagnose any of 25 known misconceptions across 5 skills from a short adaptive check, with evidence a teacher can inspect.
 - G2. Never present a diagnosis that has not passed the engine's checks, and say "not sure" or "I can't explain this" otherwise.
@@ -102,13 +102,13 @@ Not targeted now: school administrators, exam preparation, secondary-school alge
 
 ## 7. Success measures
 
-For the submission:
+For the first version:
 
 - A first-time visitor sees a prediction come true within 60 seconds of opening the link.
 - The live site works in a private window with no setup.
 - Every number in the write-up traces to `eval/RESULTS.md`.
 
-For the product beyond the hackathon:
+After that:
 
 - Agreement between WhyWrong's diagnosis and an experienced teacher's on real student work (target for a first study: at least 80% on diagnosed cases).
 - Share of diagnosed students who pass the three-question re-test a week later.
@@ -116,7 +116,6 @@ For the product beyond the hackathon:
 
 ## 8. Constraints
 
-- Deadline: 25 Dec 2026, 5:00 pm EST.
 - One builder plus Claude Code.
 - No database, no authentication, no paid infrastructure beyond a model API key with a hard spending cap.
 - Must run on a mid-range Android phone in Chrome.

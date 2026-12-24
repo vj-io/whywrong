@@ -175,5 +175,5 @@ With no key set, `/api/health` returns `{ "llm": "none" }` and the UI hides or r
 | Executable rules as the student model | Ask the model "what would this student answer?" | Recent research shows language models are unreliable at holding a misconception; code is exact and inspectable |
 | Model writes JavaScript, verified in a sandbox | A custom JSON rule language | Models write short JavaScript well; an interpreter for a new language is more code and more bugs in a one-day build |
 | Server returns prediction tables | Send code to the browser to run in a worker | Keeps all untrusted execution in one place and keeps sessions serialisable |
-| Claude by default, Gemini as alternate | One provider | The hackathon's own resource list includes Google AI Studio, which has a free tier; two providers protect the live demo |
+| Claude by default, Gemini as alternate | One provider | Google AI Studio has a free tier, and either provider can stand in for the other |
 | Pre-written interventions for library bugs | Generate every explanation with a model | A wrong explanation shown to a child is the worst failure this product can have. The 25 that matter most are written once, checked against the engine's own procedures, and flagged for teacher review before classroom use |

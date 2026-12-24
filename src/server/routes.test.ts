@@ -5,6 +5,7 @@ import { GET as health } from '@/app/api/health/route';
 import { POST as scan } from '@/app/api/scan/route';
 import { POST as synthesize } from '@/app/api/synthesize/route';
 import { packById } from '@/engine';
+import { addRule, loadSession, newRecord } from '@/lib/session';
 import { worksheetItems } from '@/lib/worksheet';
 import { givesAway } from './explain';
 import { PACK_BRIEFS } from './packs';
@@ -309,6 +310,17 @@ describe('/api/explain', () => {
     const { candidates: [c] } = await (await post(synthesize, request)).json();
     model(text);
     expect((await post(explain, { ...body, bug: c })).status).toBe(200);
+  });
+
+  it('still accepts the rule after the check has saved it and loaded it again', async () => {
+    model({ candidates: [good] });
+    const { candidates: [{ id, name, description, studentVoice, table, code, sig }] } = await (await post(synthesize, request)).json();
+    const record = JSON.parse(JSON.stringify(addRule({ ...newRecord({ packId: 'fractions', seed: 7 }), log }, { id, name, description, studentVoice, table, code, sig })));
+    const bug = loadSession(record).hyps.find((h) => h.id === id)!.bug!;
+    const kept = record.synthesized[0];
+    model(text);
+    const sentBack = { id: bug.id, name: bug.name, description: bug.description, studentVoice: bug.studentVoice, code: kept.code, sig: kept.sig };
+    expect((await post(explain, { ...body, bug: sentBack })).status).toBe(200);
   });
 
   it('accepts a second reply that is right', async () => {

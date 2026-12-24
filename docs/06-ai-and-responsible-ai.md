@@ -1,6 +1,6 @@
 # 06 · AI design and responsible use
 
-The rules give 15% to "the effectiveness, relevance and responsible application of artificial intelligence" and require significant limitations and external dependencies to be disclosed. This document is the source for the app's Evidence and Limits page and for the AI section of the submission.
+What AI does in WhyWrong, how it is checked, and what it cannot do. This document is the source for the app's Evidence and Limits page.
 
 ## 1. Where AI is used, and why that technique
 
