@@ -26,11 +26,7 @@ Rules:
 
 The worksheet has these questions, in this order:
 
-{{#each items}}
-{{n}}. {{prompt}}
-{{/each}}
-
-[image]
+{{questions}}
 
 Reply with only this JSON object:
 
@@ -43,7 +39,7 @@ Reply with only this JSON object:
 }
 ```
 
-There must be exactly {{items.length}} entries in `answers`, numbered 1 to {{items.length}}.
+There must be exactly {{count}} entries in `answers`, numbered 1 to {{count}}.
 
 ## Server-side handling
 
