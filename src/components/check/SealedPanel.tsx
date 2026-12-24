@@ -24,7 +24,7 @@ export function SealedPanel({ seal, opened, pack, item }: { seal?: Seal; opened?
       </div>
       <div className="slide-cover absolute inset-0 flex flex-col justify-center border-b-4 border-wood bg-slate-line px-5 py-4" aria-hidden={!!opened}>
         <p className="text-lg font-bold">The next wrong answer is already written behind this board.</p>
-        <p className="mt-1 text-sm">Fingerprint <span className="font-mono text-suspect">{shortHash(p.commitment)}</span></p>
+        <p className="mt-1 text-sm">Fingerprint <span className="font-mono text-chalk">{shortHash(p.commitment)}</span></p>
       </div>
     </div>
   );

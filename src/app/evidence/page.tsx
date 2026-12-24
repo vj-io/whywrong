@@ -82,7 +82,7 @@ export default function Page() {
       </Block>
 
       <Block title="Choosing questions beats asking at random"
-        summary={<>At medium noise, the leading explanation was the true one for {last(chosen)}% of simulated students after {chosen.length} questions when the engine chose them, against {last(random)}% when they were random.</>}>
+        summary={<>At medium noise, the leading explanation was the true one for {chosen[3]}% of simulated students after 4 questions when the engine chose them, against {random[3]}% when they were random. After {chosen.length} it was {last(chosen)}% against {last(random)}%.</>}>
         <Lines series={[{ label: 'Engine chooses', values: chosen }, { label: 'At random', values: random, dashed: true }]} />
         <DataTable head={['Questions', 'Engine chooses', 'At random']} rows={chosen.map((v, i) => [i + 1, `${v}%`, `${random[i]}%`])} />
       </Block>

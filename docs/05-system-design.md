@@ -123,7 +123,7 @@ The engine never shows the prediction to the student view during the check.
 
 ## 6. Paper worksheets
 
-`designWorksheet(pack, k = 10)` builds a pool of 120 items and greedily picks *k*. Each step prefers the item that separates the most pairs of hypotheses not yet separated, then a question type not yet on the sheet, then the most pairs overall. The engine tests assert that the resulting sheet separates every pair of hypotheses in every pack and that a noise-free student with each bug is identified from one sheet.
+`designWorksheet(pack, k = 10)` builds a pool of 120 items and greedily picks *k*. Each step prefers the item that separates the most pairs of hypotheses not yet separated, then a question type not yet on the sheet, then the most pairs overall. The engine tests assert that the resulting sheet separates every pair of hypotheses in every pack and that a noise-free student with each bug is identified from one sheet. The app prints `worksheetItems` (`src/lib/worksheet.ts`), which swaps questions until every rule shows at least twice, because one matching answer is not enough for a diagnosis.
 
 The sheet code printed on the page is `WW-<PACK>-<seed>` so the scan page can regenerate the same ten items.
 
@@ -175,7 +175,7 @@ If no candidate is accepted the result stays `unmodeled` and the UI says the err
 
 **Request** `POST /api/scan`, multipart: `image` (JPEG or PNG, at most 5 MB), `packId`, `seed`, `k`.
 
-**Server.** Regenerate the worksheet with `designWorksheet`. Send the image and the numbered prompts to the vision model with `prompts/scan.md`. The model must return, for each question number, exactly what is written in the answer space, and a confidence of `high`, `low` or `unreadable`. It must not correct, complete or evaluate answers.
+**Server.** Regenerate the worksheet with `worksheetItems`, the same function that printed it. Send the image and the numbered prompts to the vision model with `prompts/scan.md`. The model must return, for each question number, exactly what is written in the answer space, and a confidence of `high`, `low` or `unreadable`. It must not correct, complete or evaluate answers.
 
 **Response**
 

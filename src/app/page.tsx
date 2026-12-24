@@ -29,7 +29,7 @@ export default function Home() {
       <section className="grid items-start gap-6 md:grid-cols-2 md:gap-10">
         <div className="max-w-prose space-y-3">
           <h2 className="text-3xl">It predicts before it names</h2>
-          <p>A guess that only explains old answers proves little. So before the next question, WhyWrong writes down the wrong answer it expects and publishes a fingerprint of it.</p>
+          <p>A guess that only explains old answers proves little. So before the next question, WhyWrong writes down the wrong answer it expects and shows a fingerprint of it.</p>
           <p>Only after the student answers is the board moved. If the fingerprint still matches, the prediction was not changed. Try it: the rule here is the one behind the four sums above.</p>
         </div>
         <SealedExample />
@@ -43,10 +43,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="max-w-prose space-y-3 border-l-4 border-slate pl-5 md:ml-auto">
-        <h2 className="text-2xl">It works on paper</h2>
-        <p>Print ten questions, hand them out, then photograph the sheets or type the answers. You get a list of who is using which rule, and one short activity for each group.</p>
-        <Link className="link inline-flex min-h-11 items-center" href="/worksheet">Print a worksheet</Link>
+      <section className="grid gap-10 md:grid-cols-2">
+        <div className="max-w-prose space-y-3">
+          <h2 className="text-2xl">Why the rule matters</h2>
+          <p>In rural India, only 33.7% of children in Standard III can do a two-digit subtraction. A red cross tells the other two in three that they are wrong. It does not tell anyone why.</p>
+          <p>A teacher can find the reason alone with a child. A full class leaves no time for that.</p>
+          <p className="text-sm text-ink-soft">Source: <a className="link" href="https://asercentre.org/aser-2024/">ASER 2024</a>, national findings.</p>
+        </div>
+        <div className="max-w-prose space-y-3">
+          <h2 className="text-2xl">It works on paper</h2>
+          <p>Print ten questions and hand them out. Then photograph the sheets or type the answers. You get a list of who is using which rule, and one ten-minute activity for each group.</p>
+          <p className="flex flex-wrap gap-x-6">
+            <Link className="link inline-flex min-h-11 items-center" href="/worksheet">Print a worksheet</Link>
+            <Link className="link inline-flex min-h-11 items-center" href="/class">See a sample class</Link>
+          </p>
+        </div>
       </section>
 
       <p className="max-w-prose">What it can&rsquo;t do yet: it has only been tested on simulated students, it knows five skills, and it reads final answers, not working. <Link className="link" href="/evidence#limits">See every limit</Link>.</p>
