@@ -10,3 +10,4 @@ One line each: what was chosen where the spec left room, and why.
 - **No Recharts.** The Evidence charts are a few bars and two lines, drawn in SVG and CSS.
 - **Gemini is called over plain HTTPS** instead of adding a second SDK.
 - **Four citations were removed.** Every `source` in the library was checked against publisher records. Three fraction rules and one brackets rule cited papers that do not describe those errors; they now say so. Only these labels changed in `src/engine`; no rule or number did.
+- **Asha's seed was chosen for a readable first reveal.** Seed 90 makes the first sealed question 1/2 + 1/3. The seed only changes which numbers appear; the benchmark, not this demo, is the evidence that the engine works.
