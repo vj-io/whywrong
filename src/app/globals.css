@@ -93,6 +93,7 @@
   .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .stack, .stack tbody, .stack tr { display: block; }
   .stack tr { padding-block: 0.5rem; }
-  .stack td { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; padding-block: 0.35rem !important; }
-  .stack td::before { content: attr(data-label); font-size: 0.875rem; color: var(--color-ink-soft); }
+  .stack td { display: block; padding-block: 0.35rem !important; }
+  .stack td > div { display: inline-block; width: calc(100% - 7.5rem); vertical-align: middle; }
+  .stack td::before { content: attr(data-label); display: inline-block; width: 7.5rem; font-size: 0.875rem; color: var(--color-ink-soft); }
 }

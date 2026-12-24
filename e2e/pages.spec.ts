@@ -148,6 +148,10 @@ test('every column of the evidence table is on screen', async ({ page }) => {
     expect(box.x, text).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width, text).toBeLessThanOrEqual(width);
   }
+  // A fraction is a small stack of two numbers, never stretched across the row.
+  const widths = await page.locator('table [role=img]').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
+  expect(widths.length).toBeGreaterThan(5);
+  expect(Math.max(...widths)).toBeLessThan(60);
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
 });
