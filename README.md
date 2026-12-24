@@ -6,7 +6,7 @@
 
 A child who writes 1/2 + 1/3 = 2/5 is not being careless. She is following a rule (add the tops, add the bottoms) and following it perfectly. A red cross does not tell her that. WhyWrong finds the rule.
 
-**Try it:** `npm install`, `npm run dev`, then open http://localhost:3000. No login, no key. Press **Watch it diagnose a demo student**, or pick *Fractions* and answer the way that student would: for 1/2 + 1/3, type 2/5.
+**Live:** https://vj-io.github.io/whywrong/ (no login). Press **Watch it diagnose a demo student**, or pick *Fractions* and answer the way that student would: for 1/2 + 1/3, type 2/5.
 
 ## What it does
 
@@ -45,12 +45,13 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Everything except three model features works with **no API key**: the check, sealed predictions, repair, printed worksheets, typed entry and the class page. To turn on rule synthesis, photo reading and wording for new rules, copy `.env.example` to `.env.local` and add an Anthropic or Gemini key.
+Everything except three model features works with **no API key**: the check, sealed predictions, repair, printed worksheets, typed entry and the class page. To turn on rule synthesis, photo reading and wording for new rules, copy `.env.example` to `.env.local` and add an Anthropic or Gemini key. The live site is a static copy on GitHub Pages with no server, so these three are off there; the third demo student, Zoya, replays a recorded run.
 
 ```bash
 npm test                 # engine and app tests
 PW_CHANNEL=chrome npm run test:e2e   # browser tests, desktop and phone
 npm run eval             # the benchmark, one to two minutes
+npm run build:pages       # the static copy on GitHub Pages, into out/
 npm run demo -- fractions frac.add_across 7   # one session as a transcript
 ```
 
@@ -78,6 +79,6 @@ More: [architecture](docs/04-architecture.md), [the maths](docs/05-system-design
 
 ## How this was made
 
-Built for SLAY HACKS 2026 with heavy use of Claude: Claude Code wrote most of the code, tests and texts, under human direction. External services: the Anthropic or Gemini API, only if you add a key.
+Built for SLAY HACKS 2026 with heavy use of Claude: Claude Code wrote most of the code, tests and texts, under human direction. External services: GitHub Pages for hosting, and the Anthropic or Gemini API, only if you add a key.
 
 MIT licence.

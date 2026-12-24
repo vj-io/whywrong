@@ -6,7 +6,7 @@ flowchart TB
     UI <--> ENG
     UI <--> STORE
   end
-  subgraph Server["Vercel serverless routes: used only for model calls"]
+  subgraph Server["Server routes: used only for model calls"]
     SYN["/api/synthesize<br/>propose and verify rules"]
     SCAN["/api/scan<br/>read a worksheet photo"]
     EXP["/api/explain<br/>word a new rule"]

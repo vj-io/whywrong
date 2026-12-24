@@ -7,7 +7,7 @@ sequenceDiagram
   loop until status is no longer probing
     UI->>E: nextItem()
     E-->>UI: item, purpose, sealed prediction (if a bug is suspected)
-    UI->>UI: show hash(prediction + nonce) in the hood panel
+    UI->>UI: show hash(prediction + nonce) in the teacher's desk
     S->>UI: answer
     UI->>E: submit(step, answer)
     UI->>UI: reveal prediction, mark hit or miss

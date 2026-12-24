@@ -13,7 +13,7 @@ flowchart TB
     UI <--> ENG
     UI <--> STORE
   end
-  subgraph Server["Vercel serverless routes: used only for model calls"]
+  subgraph Server["Server routes: used only for model calls"]
     SYN["/api/synthesize<br/>propose and verify rules"]
     SCAN["/api/scan<br/>read a worksheet photo"]
     EXP["/api/explain<br/>word a new rule"]
@@ -39,7 +39,7 @@ Three properties follow from this shape:
 
 | Layer | Choice | Reason |
 |---|---|---|
-| Framework | Next.js (current stable, App Router), TypeScript, React | One repo for UI and API routes; deploys to Vercel in one step; Claude Code is fluent in it |
+| Framework | Next.js (current stable, App Router), TypeScript, React | One repo for UI and API routes; Claude Code is fluent in it |
 | Styling | Tailwind CSS and plain components | Fast to build, consistent, accessible defaults |
 | Charts | Hand-drawn SVG and CSS | A few bars and two lines do not need a chart library |
 | Engine | `src/engine/**`, dependency-free TypeScript | Already written and tested; zero dependencies; identical in browser, server and tests |
@@ -48,7 +48,7 @@ Three properties follow from this shape:
 | Rule sandbox | `acorn` to parse, an allowlist walk, then `node:vm` with a 50 ms timeout | Pure JavaScript, nothing native to break on serverless |
 | Hashing | Web Crypto `crypto.subtle.digest('SHA-256')` | Built into every browser; used for sealed predictions |
 | Storage | `localStorage` under one versioned key | No backend; easy to clear; fits the privacy story |
-| Hosting | Vercel free tier, public GitHub repo | Free, fast, HTTPS, preview URLs |
+| Hosting | GitHub Pages for the live site: a static copy without the API routes. Any Node host for the version with AI features | Free, fast, HTTPS. Pages cannot send response headers, so the content policy is in a meta tag there and the other security headers apply only to the server version |
 
 Do not pin exact version numbers from this document. Use the current stable release of each package and check model ids against https://docs.claude.com before coding the model layer.
 

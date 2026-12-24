@@ -22,7 +22,7 @@ The pattern throughout: **the language model proposes, executed code decides.**
 |---|---|---|
 | Anthropic API (Claude Sonnet for synthesis and vision, Claude Haiku for wording). Check current ids at docs.claude.com | Rule synthesis, photo scan, wording for new rules | The app reports `llm: none`; library diagnosis, repair, manual worksheet entry and class view still work in full |
 | Google Gemini API (optional alternate) | Same three jobs | Same |
-| Vercel | Hosting | Runs locally with `npm run dev` |
+| GitHub Pages | Hosting | Runs locally with `npm run dev` |
 | No dataset is downloaded or bundled. The misconception library is written for this project; 21 of the 25 rules cite a published source and 4 are marked as unsourced | | |
 
 ## 3. Evaluation
