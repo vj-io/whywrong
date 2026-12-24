@@ -6,7 +6,7 @@
 
 A child who writes 1/2 + 1/3 = 2/5 is not being careless. She is following a rule (add the tops, add the bottoms) and following it perfectly. A red cross does not tell her that. WhyWrong finds the rule.
 
-**Live:** https://whywrong.vercel.app. No login. Press **Watch it diagnose a demo student**, or pick *Fractions* and answer the way that student would: for 1/2 + 1/3, type 2/5.
+**Try it:** `npm install`, `npm run dev`, then open http://localhost:3000. No login, no key. Press **Watch it diagnose a demo student**, or pick *Fractions* and answer the way that student would: for 1/2 + 1/3, type 2/5.
 
 ## What it does
 
@@ -62,7 +62,7 @@ npm run demo -- fractions frac.add_across 7   # one session as a transcript
 | Inference | Bayesian updating over "no misconception", every rule, and "something not in the library" |
 | Choosing questions | Expected information gain, then staged tests: predictions, new question types, controls |
 | Rule synthesis | Claude (or Gemini) writes a rule; `acorn` parses it, an allowlist checks it, and a separate, time-limited context runs it on the server. The browser never runs model-written code; it uses a table of answers |
-| App | Next.js on Vercel. No database, no accounts; records stay in the browser |
+| App | Next.js. No database, no accounts; records stay in the browser |
 
 More: [architecture](docs/04-architecture.md), [the maths](docs/05-system-design.md), [AI and responsible use](docs/06-ai-and-responsible-ai.md), [why the engine is this strict](docs/engine-design-notes.md), [decisions](DECISIONS.md).
 
@@ -78,6 +78,6 @@ More: [architecture](docs/04-architecture.md), [the maths](docs/05-system-design
 
 ## How this was made
 
-Built for SLAY HACKS 2026 with heavy use of Claude: Claude Code wrote most of the code, tests and texts, under human direction. External services: Vercel for hosting, and the Anthropic or Gemini API if you add a key.
+Built for SLAY HACKS 2026 with heavy use of Claude: Claude Code wrote most of the code, tests and texts, under human direction. External services: the Anthropic or Gemini API, only if you add a key.
 
 MIT licence.
