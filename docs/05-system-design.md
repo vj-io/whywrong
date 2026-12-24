@@ -1,6 +1,6 @@
 # 05 · System design
 
-This is the implementation reference. The engine described in §1 to §6 already exists in `starter/engine` with tests; build the rest around it and do not rewrite it.
+This is the implementation reference. The engine described in §1 to §6 lives in `src/engine` with tests.
 
 ## 1. Core concepts
 
