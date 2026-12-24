@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:54:48.244Z",
+  "generatedAt": "2026-12-24T18:11:40.871Z",
   "studentsPerCell": 100,
   "defaults": {
     "confidence": 0.92,
@@ -687,5 +687,79 @@
       }
     }
   ],
-  "runtimeSeconds": 66.9
+  "paper": [
+    {
+      "noise": "none",
+      "slip": 0,
+      "withBug": {
+        "sessions": 2500,
+        "rightPct": 100,
+        "wrongPct": 0,
+        "abstainPct": 0,
+        "meanQuestions": 10
+      },
+      "noBug": {
+        "sessions": 500,
+        "rightPct": 100,
+        "wrongPct": 0,
+        "abstainPct": 0,
+        "meanQuestions": 10
+      }
+    },
+    {
+      "noise": "low",
+      "slip": 0.05,
+      "withBug": {
+        "sessions": 2500,
+        "rightPct": 82.9,
+        "wrongPct": 0,
+        "abstainPct": 17.1,
+        "meanQuestions": 10
+      },
+      "noBug": {
+        "sessions": 500,
+        "rightPct": 86.6,
+        "wrongPct": 0,
+        "abstainPct": 13.4,
+        "meanQuestions": 10
+      }
+    },
+    {
+      "noise": "medium",
+      "slip": 0.1,
+      "withBug": {
+        "sessions": 2500,
+        "rightPct": 65.6,
+        "wrongPct": 0.4,
+        "abstainPct": 34,
+        "meanQuestions": 10
+      },
+      "noBug": {
+        "sessions": 500,
+        "rightPct": 68.8,
+        "wrongPct": 0,
+        "abstainPct": 31.2,
+        "meanQuestions": 10
+      }
+    },
+    {
+      "noise": "high",
+      "slip": 0.2,
+      "withBug": {
+        "sessions": 2500,
+        "rightPct": 36,
+        "wrongPct": 0.5,
+        "abstainPct": 63.5,
+        "meanQuestions": 10
+      },
+      "noBug": {
+        "sessions": 500,
+        "rightPct": 41,
+        "wrongPct": 0,
+        "abstainPct": 59,
+        "meanQuestions": 10
+      }
+    }
+  ],
+  "runtimeSeconds": 95.4
 }

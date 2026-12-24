@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BadReply, LlmError, callModel, callModelJson, extractJson } from './llm';
 import type { ModelFn } from './llm';
-import { clientIp, countRetry, resetLimits, take } from './ratelimit';
+import { clientIp, network, countRetry, resetLimits, take } from './ratelimit';
 
 const call = { tier: 'smart', system: 'be brief', user: 'hello', maxTokens: 100 } as const;
 const image = { mediaType: 'image/png', base64: 'AAAA' } as const;
@@ -93,6 +93,14 @@ describe('callModel', () => {
   });
 });
 
+describe('a reply made to be slow', () => {
+  it('is given up on quickly', () => {
+    const t = performance.now();
+    expect(extractJson('{'.repeat(96_000))).toBeNull();
+    expect(performance.now() - t).toBeLessThan(500);
+  });
+});
+
 describe('rate limits', () => {
   it('caps each address per ten minutes', () => {
     vi.stubEnv('LLM_PER_IP_CAP', '2');
@@ -116,6 +124,12 @@ describe('rate limits', () => {
     for (let i = 0; i <= 5000; i++) take(`ip${i}`, 0);
     expect(take('ip1', 0)).toBeGreaterThan(0);
     expect(take('ip0', 0)).toBe(0);
+  });
+  it('counts a whole IPv6 /64 as one address', () => {
+    for (const ip of ['2001:db8:1:1::5', '2001:0db8:0001:0001:ffff:1:2:3', '2001:db8:1:1:0:0:0:9']) expect(network(ip), ip).toBe('2001:db8:1:1::/64');
+    expect(network('2001:db8:1:2::5')).not.toBe(network('2001:db8:1:1::5'));
+    expect(network('2001:db8::1')).toBe('2001:db8:0:0::/64');
+    expect([network('1.2.3.4'), network('shared'), network('::1')]).toEqual(['1.2.3.4', 'shared', '0:0:0:0::/64']);
   });
   it('believes the address header only on Vercel', () => {
     const req = new Request('http://x', { headers: { 'x-forwarded-for': '1.2.3.4, 5.6.7.8' } });

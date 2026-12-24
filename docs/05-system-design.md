@@ -53,7 +53,7 @@ where H is Shannon entropy in bits and P(r | q) = Σ_h b(h) · P(r | h, q). Impl
 
 ## 3. Choosing the next question
 
-`nextItem(session)` returns `{ item, purpose, infoGain, sealed? }`. The purpose is shown in the hood panel.
+`nextItem(session)` returns `{ item, purpose, infoGain, sealed? }`. The purpose is shown on the teacher's desk.
 
 ```mermaid
 stateDiagram-v2
@@ -83,7 +83,7 @@ stateDiagram-v2
 | `coverage` | The student looks secure | Highest-gain item from a question type not yet asked |
 | `slip_check` | One wrong answer on an otherwise secure type | Another item of that type |
 
-Why the question type for a test is drawn at random: the engine can only catch a misconception it has never heard of on a question where the suspect's prediction and the student's behaviour part ways, and it cannot know in advance which type that is. If its own beliefs chose the type, it would keep testing where known hypotheses differ and miss the unknown one. Measured effect: see `starter/eval/RESULTS.md §5`.
+Why the question type for a test is drawn at random: the engine can only catch a misconception it has never heard of on a question where the suspect's prediction and the student's behaviour part ways, and it cannot know in advance which type that is. If its own beliefs chose the type, it would keep testing where known hypotheses differ and miss the unknown one. Measured effect: see `eval/RESULTS.md §5`.
 
 ## 4. When the engine may stop
 
@@ -115,7 +115,7 @@ Batch mode (`diagnoseBatch`) is the same without the three live-only checks, bec
 When `nextItem` returns `sealed = { itemId, hypothesisId, answer, confidence }`, the UI:
 
 1. Generates a 16-byte random nonce.
-2. Computes `commitment = SHA-256(itemId + '|' + answer + '|' + nonceHex)` with Web Crypto and displays the first 16 hex characters in the hood panel next to a closed-envelope icon.
+2. Computes `commitment = SHA-256(itemId + '|' + answer + '|' + nonceHex)` with Web Crypto and displays the first 16 hex characters on the board that covers the prediction.
 3. After the student submits, displays the predicted answer, the nonce, and hit or miss. A "verify" control recomputes the hash and compares.
 4. Calls `submit(session, step, answer)`, which records the prediction with `hit`.
 
@@ -173,7 +173,7 @@ If no candidate is accepted the result stays `unmodeled` and the UI says the err
 
 ## 8. Photo scan
 
-**Request** `POST /api/scan`, multipart: `image` (JPEG or PNG, at most 5 MB), `packId`, `seed`, `k`.
+**Request** `POST /api/scan`, multipart: `image` (JPEG or PNG, at most 4 MB), `packId`, `seed`, `k`.
 
 **Server.** Regenerate the worksheet with `worksheetItems`, the same function that printed it. Send the image and the numbered prompts to the vision model with `prompts/scan.md`. The model must return, for each question number, exactly what is written in the answer space, and a confidence of `high`, `low` or `unreadable`. It must not correct, complete or evaluate answers.
 
@@ -190,7 +190,7 @@ If no candidate is accepted the result stays `unmodeled` and the UI says the err
 
 `POST /api/explain` with `{ packId, bug: { id, name, description, studentVoice, code }, evidence: [{ prompt, studentAnswer }], language }` returns `{ mirror, conflict, idea, teacherMove }` or `{ fallback: true }`. The `code` is the synthesised rule as returned by `/api/synthesize`; the server compiles it again through the same sandbox, so nothing is trusted because it came from the client.
 
-Used only for synthesised bugs (which have no pre-written intervention) and, in P2, for other languages. Library bugs always use `interventions.json`. The prompt (`build/prompts/explain.md`) forbids giving the answer to any question in the evidence list and requires a conflict example that the server then checks: it runs the rule and the correct procedure on the example the model proposes and discards the text if either claimed answer does not match.
+Used only for synthesised bugs (which have no pre-written intervention) and, in P2, for other languages. Library bugs always use `interventions.json`. The prompt (`src/server/prompts/explain.md`) forbids giving the answer to any question in the evidence list and requires a conflict example that the server then checks: it runs the rule and the correct procedure on the example the model proposes and discards the text if either claimed answer does not match.
 
 ## 10. Client storage
 

@@ -72,5 +72,9 @@ export function confidenceWords({ kind, record }: Row): string {
   return `${p >= 0.97 ? 'Very confident' : 'Confident'} (${p >= 0.995 ? 'over 99' : Math.round(p * 100)}%)`;
 }
 
+/** What the re-test after a repair showed, if there was one. */
+export const repairText = ({ record }: Pick<Row, 'record'>) =>
+  record.repair && (record.repair.result === 'repaired_for_now' ? 'Re-test: repaired for now. Check again in a few days.' : 'Re-test: the rule is still there.');
+
 export const outcomeText = (row: Pick<Row, 'kind' | 'rule'>) =>
   row.kind === 'wrong_rule' ? `Using a wrong rule: ${row.rule!.name}` : row.kind === 'secure' ? 'Secure' : 'Needs a closer look';

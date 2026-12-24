@@ -12,7 +12,7 @@ A child who writes 1/2 + 1/3 = 2/5 is not being careless. She is following a rul
 
 1. **Asks a few questions**, each chosen to separate the possible explanations fastest.
 2. **Seals a prediction.** Once it suspects a rule, it commits (SHA-256) to the exact wrong answer it expects *before* the student answers. Then the board slides up.
-3. **Diagnoses only when it has earned it.** A prediction has to come true, the error has to show on four question types, and the student has to get right the questions the rule says they should. Otherwise it says it is not sure.
+3. **Diagnoses only when it has earned it.** In a live check a prediction has to come true, the error has to show on four question types (or on every type the rule affects, if there are fewer), and the student has to get right the questions the rule says they should. Otherwise it says it is not sure.
 4. **Helps repair the idea.** The student sees their own rule, a case where it clearly breaks, the right idea in a few sentences, and new questions to try alone.
 5. **Handles rules it has never seen.** A language model proposes candidate rules as code. Each one is run against the student's real answers, and an accepted rule must still predict new ones. **The model proposes; executed code decides.**
 6. **Works on paper.** It prints a ten-question worksheet on which every rule in the library leaves a different pattern of answers. Type the answers in, or photograph the sheet and confirm what was read. The class page then groups students by what they need next.
@@ -29,6 +29,7 @@ About 50,000 **simulated** sessions, reproducible with `npm run eval`. Each simu
 | Misconception hidden from the library | abstained 96.5%, named a wrong one 2.7%, missed it 0.8% |
 | Students with no misconception wrongly given one | 0% to 0.2% |
 | Sealed predictions that came true, 10% slips | 84.8% |
+| On paper (ten fixed questions), 10% slips | named correctly 65.6%, named wrongly 0.4%, the rest "needs a closer look" |
 | Rule hidden from the library, then rediscovered by a language model | 18 of 20 |
 
 The last row is one run with `claude-sonnet-5-6` through Claude Code, on students who make no slips. The model's replies are saved, so `npm run eval:synthesis -- --replies eval/synthesis-replies --via "Claude Code subagents" --model claude-sonnet-5-6` scores them again: [eval/SYNTHESIS.md](eval/SYNTHESIS.md).
@@ -60,7 +61,7 @@ npm run demo -- fractions frac.add_across 7   # one session as a transcript
 | Student model | 25 misconceptions written as executable procedures, in five skills |
 | Inference | Bayesian updating over "no misconception", every rule, and "something not in the library" |
 | Choosing questions | Expected information gain, then staged tests: predictions, new question types, controls |
-| Rule synthesis | Claude (or Gemini) writes a rule; `acorn` parses it, an allowlist checks it, and a separate, time-limited context runs it on the server. The browser only ever receives a table of answers, never code |
+| Rule synthesis | Claude (or Gemini) writes a rule; `acorn` parses it, an allowlist checks it, and a separate, time-limited context runs it on the server. The browser never runs model-written code; it uses a table of answers |
 | App | Next.js on Vercel. No database, no accounts; records stay in the browser |
 
 More: [architecture](docs/04-architecture.md), [the maths](docs/05-system-design.md), [AI and responsible use](docs/06-ai-and-responsible-ai.md), [why the engine is this strict](docs/engine-design-notes.md), [decisions](DECISIONS.md).

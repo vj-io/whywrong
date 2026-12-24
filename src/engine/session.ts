@@ -238,7 +238,8 @@ export function status(s: Session): Status {
     }
     if (top.kind === 'correct' && top.p >= s.config.confidence) {
       const covered = !live || [...templatesIn(s.pool)].every((t) => s.log.some((x) => x.item.template === t));
-      const slipsCleared = openSlipTemplates(s).size === 0 || !live;
+      // A sheet cannot ask again, so on paper only a single wrong answer may pass as a slip.
+      const slipsCleared = live ? openSlipTemplates(s).size === 0 : wrong <= 1;
       if (covered && slipsCleared && wrong / n <= 0.25) return { state: 'mastery', confidence: top.p };
     }
     // Errors that the best available rule cannot reproduce: stop and say so.

@@ -22,17 +22,18 @@ export function AnswerInput({ item, disabled, typed, onAnswer }: { item: Item; d
   const [raw, setRaw] = useState('');
   const [bad, setBad] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
+  const group = useRef<HTMLDivElement>(null);
   const demo = typed !== undefined;
   const choices = item.packId === 'decimals' ? (item.data.xs as string[]) : null;
 
   useEffect(() => {
     // Focus for keyboards only: on a phone this would push the question off screen.
-    if (!demo && !disabled && window.matchMedia('(pointer: fine)').matches) ref.current?.focus();
+    if (!demo && !disabled && window.matchMedia('(pointer: fine)').matches) (ref.current ?? group.current)?.focus({ preventScroll: true });
   }, [demo, disabled]);
 
   if (choices) {
     return (
-      <div className="flex flex-wrap gap-3" role="group" aria-label="Choose the largest">
+      <div ref={group} tabIndex={-1} className="flex flex-wrap gap-3 outline-none" role="group" aria-label="Choose the largest">
         {choices.map((x) => (
           <button key={x} type="button" disabled={disabled || demo} onClick={() => onAnswer(parseAnswer(x)!)}
             className={`min-h-16 min-w-28 flex-1 rounded-md border-2 px-5 text-3xl ${typed === x ? 'border-hand bg-slate-line text-hand' : 'border-chalk-soft text-chalk hover:bg-slate-line'}`}>{x}</button>

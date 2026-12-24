@@ -32,7 +32,7 @@ flowchart TB
 Three properties follow from this shape:
 
 1. **The demo cannot fail on a network or key problem.** Diagnosis of the 25 library misconceptions, the sealed predictions, the repair flow, manual worksheet entry and the class view all run locally.
-2. **Untrusted code never runs in the browser.** A synthesised rule is executed once, on the server, against the session's whole item pool. The browser receives a lookup table of predictions, not code.
+2. **Untrusted code never runs in the browser.** A synthesised rule is executed once, on the server, against the session's whole item pool. The browser works from a lookup table of predictions. It keeps the rule's text, signed by the server, only to send it back when the repair text is written, and never runs it.
 3. **Student data stays on the device.** The server sees an anonymous list of question ids and answers, or an image, for the length of one request.
 
 ## 2. Technology choices
@@ -80,7 +80,7 @@ sequenceDiagram
   loop until status is no longer probing
     UI->>E: nextItem()
     E-->>UI: item, purpose, sealed prediction (if a bug is suspected)
-    UI->>UI: show hash(prediction + nonce) in the hood panel
+    UI->>UI: show hash(prediction + nonce) on the teacher's desk
     S->>UI: answer
     UI->>E: submit(step, answer)
     UI->>UI: reveal prediction, mark hit or miss
@@ -155,7 +155,7 @@ With no key set, `/api/health` returns `{ "llm": "none" }` and the UI hides or r
 |---|---|
 | Model-written code | Parsed with `acorn`; only an allowlist of syntax and identifiers passes (see `05-system-design.md §7`); executed in `vm` with a fresh null-prototype context holding only frozen helpers; 50 ms timeout per call; output must parse as a number. Never sent to the browser as code. |
 | Prompt injection through student answers or a photographed sheet | Answers are passed to the model as data inside a delimited block. Model output for synthesis is only ever executed inside the sandbox and scored against facts. Scan output must be a number or "unreadable" per question; anything else is dropped. |
-| API key abuse | Keys only on the server. Per-IP and daily caps. Request size limits (image at most 5 MB, log at most 40 answers). |
+| API key abuse | Keys only on the server. Per-IP and daily caps. Request size limits (image at most 4 MB, log at most 40 answers). |
 | Student data | No accounts. Records stay in `localStorage`. Requests carry no names. Images are not written to disk or logs. A "Clear all data" button. |
 | Secrets in the repo | `.env.local` is git-ignored; `.env.example` has names only. |
 

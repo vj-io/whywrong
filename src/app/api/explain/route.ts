@@ -5,6 +5,7 @@ import { BadReply, callModelJson } from '@/server/llm';
 import { PACK_BRIEFS, itemFromPrompt } from '@/server/packs';
 import { asData, loadPrompt } from '@/server/prompt';
 import { MAX_CODE, RuleRefused, compileRule } from '@/server/sandbox';
+import { isSigned } from '@/server/sign';
 import { languageFrom, listFrom, packFrom, textFrom } from '@/server/validate';
 
 export const maxDuration = 75;
@@ -26,6 +27,7 @@ async function parse(body: Response): Promise<Input> {
     studentVoice: textFrom(b.bug.studentVoice, 'bug.studentVoice', 300),
     code: textFrom(b.bug.code, 'bug.code', MAX_CODE),
   };
+  if (!isSigned(pack.id, bug, b.bug.sig)) throw new BadRequest('this rule was not made by this server');
   // Only real questions and numbers get through, so the evidence cannot carry a message to the model.
   const evidence = listFrom(b.evidence, 'evidence', 40).map((e) => {
     const item = isRecord(e) && typeof e.prompt === 'string' && e.prompt.length <= 100 ? itemFromPrompt(pack.id, e.prompt) : null;

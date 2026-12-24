@@ -17,7 +17,7 @@ interface Text { mirror: string; conflict: string; idea: string; teacherMove: st
 const LIBRARY = interventions as unknown as Record<string, Text & { visual: string }>;
 const RESULT = {
   repaired_for_now: 'Repaired for now. Check again in a few days.',
-  still_there: 'Still there. That’s fine: this one usually takes more than one go. Flagged for your teacher.',
+  still_there: 'Still there. That’s fine: this one usually takes more than one go. Work through one with your teacher next.',
 };
 
 export function RepairClient() {
@@ -48,14 +48,14 @@ function useExplanation(session: Session, bug: Bug, record: SessionRecord, wante
   useEffect(() => {
     if (!wanted) return;
     let live = true;
-    const code = record.synthesized.find((s) => s.id === bug.id)?.code;
+    const { code, sig } = record.synthesized.find((s) => s.id === bug.id) ?? {};
     fetch('/api/explain', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       signal: AbortSignal.timeout(30_000),
       body: JSON.stringify({
         packId: record.packId,
-        bug: { id: bug.id, name: bug.name, description: bug.description, studentVoice: bug.studentVoice, code },
+        bug: { id: bug.id, name: bug.name, description: bug.description, studentVoice: bug.studentVoice, code, sig },
         evidence: session.log.map((r) => ({ prompt: r.item.prompt, studentAnswer: session.pack.display(r.item, r.answer) })),
         language: 'en',
       }),
@@ -82,7 +82,9 @@ function Repair({ record, session, bug, student }: { record: SessionRecord; sess
   const steps = text === null ? ['Mirror', 'Conflict', 'Re-test'] : ['Mirror', 'Conflict', 'Idea', 'Re-test'];
   const name = steps[step];
   const own = evidenceFor(session, session.hyps.find((h) => h.id === bug.id)!);
-  const example = own.find((e) => e.verdict === 'explained');
+  // Show the answer that was predicted in advance, if one was.
+  const predicted = new Set(record.predictions.filter((p) => p.hit && p.hypothesisId === bug.id).map((p) => p.itemId));
+  const example = own.find((e) => e.verdict === 'explained' && predicted.has(e.item.id)) ?? own.find((e) => e.verdict === 'explained');
   const go = (n: number) => { setStep(n); window.scrollTo({ top: 0 }); };
   const next = <button type="button" className="btn btn-primary" onClick={() => go(step + 1)}>Next</button>;
 
@@ -110,6 +112,7 @@ function Repair({ record, session, bug, student }: { record: SessionRecord; sess
               <p className="flex flex-wrap items-center gap-x-4 text-xl">
                 <span>For <ItemText item={example.item} />, you wrote</span>
                 <span className="hand text-4xl text-hand"><AnswerText pack={session.pack} item={example.item} answer={example.answer} /></span>
+                {record.packId === 'fractions' && <span className="text-base text-chalk-soft">(in lowest terms)</span>}
               </p>
             )}
           </div></section>
@@ -207,6 +210,13 @@ function Retest({ record, session, bug, shown }: { record: SessionRecord; sessio
             );
           })}
         </ul>
+        {!record.demo && (
+          <p className="flex flex-wrap gap-x-6">
+            {record.studentId && <Link href="/class" className="inline-flex min-h-11 items-center underline underline-offset-4">See the class</Link>}
+            <Link href={`/check?id=${record.id}`} className="inline-flex min-h-11 items-center underline underline-offset-4">Back to the result</Link>
+            <Link href="/check" className="inline-flex min-h-11 items-center underline underline-offset-4">Start another check</Link>
+          </p>
+        )}
       </div></section>
     );
   }

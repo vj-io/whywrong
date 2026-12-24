@@ -1,6 +1,6 @@
 // The steps every model route goes through, in one order.
 import { LlmError, provider } from './llm.ts';
-import { clientIp, take } from './ratelimit.ts';
+import { clientIp, knock, take } from './ratelimit.ts';
 
 /** Something wrong with the request. The message is shown to the caller. */
 export class BadRequest extends Error {}
@@ -8,15 +8,25 @@ export class BadRequest extends Error {}
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
 
-/** Reads at most `max` bytes, whatever Content-Length says. */
+const BODY_MS = 10_000;
+
+/** Reads at most `max` bytes, whatever Content-Length says, for at most ten seconds. */
 async function readBody(req: Request, max: number, tooBig: string): Promise<Buffer> {
   if (Number(req.headers.get('content-length')) > max) throw new BadRequest(tooBig);
   const chunks: Uint8Array[] = [];
   let size = 0;
-  for await (const chunk of (req.body ?? []) as unknown as AsyncIterable<Uint8Array>) {
-    size += chunk.length;
-    if (size > max) throw new BadRequest(tooBig);
-    chunks.push(chunk);
+  const reader = req.body?.getReader();
+  // Cancelling ends the read; what arrived so far is then refused as incomplete.
+  const timer = setTimeout(() => void reader?.cancel().catch(() => {}), BODY_MS);
+  try {
+    for (let r = await reader?.read(); r && !r.done; r = await reader!.read()) {
+      size += r.value.length;
+      if (size > max) throw new BadRequest(tooBig);
+      chunks.push(r.value);
+    }
+  } finally {
+    clearTimeout(timer);
+    void reader?.cancel().catch(() => {});
   }
   return Buffer.concat(chunks);
 }
@@ -34,13 +44,17 @@ export async function handle<T>(req: Request, { type, maxBytes, tooBig = 'the re
   if (provider() === 'none') return json({ error: 'llm_unavailable' }, 503);
   // A page on another site must not be able to spend this deployment's calls from a visitor's browser.
   if (req.headers.get('sec-fetch-site') === 'cross-site') return json({ error: 'forbidden' }, 403);
+  const ip = clientIp(req);
+  const limited = (wait: number) => json({ error: 'rate_limited' }, 429, { 'Retry-After': String(wait) });
+  const early = knock(ip);
+  if (early) return limited(early);
   try {
     const contentType = req.headers.get('content-type') ?? '';
     if (contentType.split(';')[0].trim().toLowerCase() !== type) throw new BadRequest(`send ${type}`);
     const body = await readBody(req, maxBytes, tooBig);
     const input = await parse(new Response(new Uint8Array(body), { headers: { 'Content-Type': contentType } }));
-    const wait = take(clientIp(req));
-    if (wait) return json({ error: 'rate_limited' }, 429, { 'Retry-After': String(wait) });
+    const wait = take(ip);
+    if (wait) return limited(wait);
     return json(await run(input));
   } catch (e) {
     if (e instanceof BadRequest) return json({ error: 'bad_request', detail: e.message }, 400);

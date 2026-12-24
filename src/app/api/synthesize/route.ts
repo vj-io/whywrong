@@ -1,5 +1,6 @@
 import { parseAnswer } from '@/engine';
 import { BadRequest, handle, isRecord, readJson } from '@/server/http';
+import { signRule } from '@/server/sign';
 import { synthesizeRules, type SynthRequest } from '@/server/synthesize';
 import { languageFrom, listFrom, packFrom, seedFrom } from '@/server/validate';
 
@@ -27,4 +28,9 @@ async function parse(body: Response): Promise<SynthRequest> {
   return { pack, pool, log };
 }
 
-export const POST = (req: Request) => handle(req, { type: 'application/json', maxBytes: 16_000, parse, run: synthesizeRules });
+async function run(input: SynthRequest) {
+  const res = await synthesizeRules(input);
+  return { ...res, candidates: res.candidates.map((c) => (c.fit.accepted ? { ...c, sig: signRule(input.pack.id, c) } : c)) };
+}
+
+export const POST = (req: Request) => handle(req, { type: 'application/json', maxBytes: 16_000, parse, run });

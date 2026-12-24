@@ -10,11 +10,14 @@
 //      ("I can't explain this") instead of confidently naming the wrong bug?
 //   4. Sealed predictions: how often the wrong answer predicted in advance is the one the student gives.
 //   5. Strictness trade-off: how the evidence requirements trade questions for caution.
+//   6. Paper: the same students on a fixed ten-question worksheet, where nothing can be asked again.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { PACKS, CORRECT_ID, DEFAULT_CONFIG, createSession, nextItem, submit, status, ranked, simulateAnswer, makeRng } from '../src/engine/index.ts';
 import type { Session, SessionConfig, SkillPack } from '../src/engine/index.ts';
+import { diagnoseBatch } from '../src/engine/index.ts';
+import { WORKSHEET_SIZE, worksheetItems } from '../src/lib/worksheet.ts';
 
 const N = Number(process.env.N ?? 100);
 const NOISE = [
@@ -130,6 +133,21 @@ results.strictness = [[2, 1], [3, 2], [4, 3]].map(([sens, spec]) => {
   const cw = closedWorld(NOISE[2], cfg, 1000);
   return { sensitivityTemplates: sens, specificityControls: spec, closedMedium: cw.withBug, openLow: openWorld(cfg).total };
 });
+
+// 6. Paper worksheets, ten different sheets per skill
+results.paper = NOISE.map((noise) => {
+  const bug = cell(), none = cell();
+  for (const pack of PACKS) for (const truth of [CORRECT_ID, ...pack.bugs.map((b) => b.id)]) for (let i = 0; i < N; i++) {
+    const rng = makeRng(20_000 + i * 31 + truth.length * 7);
+    const spec = { bugId: truth === CORRECT_ID ? null : truth, slip: noise.slip, lucky: noise.lucky };
+    const st = diagnoseBatch(pack, worksheetItems(pack, 1 + (i % 10)).map((item) => ({ item, answer: simulateAnswer(pack, spec, item, rng) }))).status;
+    const c = truth === CORRECT_ID ? none : bug;
+    c.n++; c.items.push(WORKSHEET_SIZE);
+    if (truth === CORRECT_ID ? st.state === 'mastery' : st.state === 'diagnosed' && st.hypothesisId === truth) c.right++;
+    else if (st.state === 'diagnosed' || st.state === 'mastery') c.wrong++; else c.abstain++;
+  }
+  return { noise: noise.label, slip: noise.slip, withBug: summarize(bug), noBug: summarize(none) };
+});
 results.runtimeSeconds = r1((Date.now() - t0) / 1000);
 
 // Write outputs ---------------------------------------------------------------------------
@@ -174,5 +192,7 @@ md += `\nA noise-free student who really has the bug gives the predicted answer 
 md += `\n## 5. How strict should the evidence checks be?\n\nBefore naming a bug in a live session the engine must see the error on several different question types and see correct answers on several question types where the bug predicts none. Fewer checks mean fewer questions, but more confident mistakes when the real misconception is one the library has never seen.\n\n| Error seen on | Controls passed on | Named correctly (medium noise) | Named wrongly | Mean questions | Unknown bug: abstained | Unknown bug: misdiagnosed |\n|---|---|---|---|---|---|---|\n`;
 for (const s of results.strictness) md += `| ${s.sensitivityTemplates} types | ${s.specificityControls} type${s.specificityControls === 1 ? "" : "s"} | ${s.closedMedium.rightPct}% | ${s.closedMedium.wrongPct}% | ${s.closedMedium.meanQuestions} | ${s.openLow.abstainedPct}% | ${s.openLow.misdiagnosedPct}% |\n`;
 md += `\nThe default is ${d.sensitivityTemplates} and ${d.specificityControls}.\n`;
+md += `\n## 6. Paper worksheets\n\nThe same kinds of students on a fixed ${WORKSHEET_SIZE}-question sheet (ten different sheets per skill). Nothing can be asked again and no prediction can be sealed, so a result from paper is weaker evidence than a live check.\n\n| Student noise | Named correctly | Named wrongly | No answer | No-bug students called secure | False alarm | No answer |\n|---|---|---|---|---|---|---|\n`;
+for (const p of results.paper) md += `| ${p.noise} | ${p.withBug.rightPct}% | ${p.withBug.wrongPct}% | ${p.withBug.abstainPct}% | ${p.noBug.rightPct}% | ${p.noBug.wrongPct}% | ${p.noBug.abstainPct}% |\n`;
 writeFileSync(join(here, 'RESULTS.md'), md);
 console.log(md);

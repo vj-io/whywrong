@@ -4,7 +4,7 @@ import { missingSample, sampleClass } from '@/lib/sample-class';
 import { addRule, answerRecord, batchRecord, loadSession, newRecord, type SessionRecord } from '@/lib/session';
 import { parseStore, type Store } from '@/lib/store';
 import { worksheetItems } from '@/lib/worksheet';
-import { classCounts, classRows, ruleGroups } from './summary';
+import { classCounts, classRows, repairText, ruleGroups } from './summary';
 
 const empty: Store = { version: 1, students: [], records: [] };
 const sample = (): Store => ({ version: 1, ...sampleClass() });
@@ -84,5 +84,19 @@ describe('a rule found by the model', () => {
       expect(table[i.id]).not.toBeNull();
       expect(seen.has(i.prompt)).toBe(false);
     }
+  });
+
+  it('says what the re-test showed', () => {
+    const r = batchRecord('fractions', 1, [], 'a');
+    expect(repairText({ record: r })).toBeUndefined();
+    expect(repairText({ record: { ...r, repair: { retest: [], result: 'still_there' } } })).toContain('still there');
+    expect(repairText({ record: { ...r, repair: { retest: [], result: 'repaired_for_now' } } })).toContain('repaired for now');
+  });
+
+  it('on paper, one wrong answer is a slip and two are not called secure', () => {
+    const pack = packById('subtraction'), items = worksheetItems(pack, 1), right = items.map((i) => pack.correct(i));
+    const state = (wrong: number[]) => batchRecord('subtraction', 1, right.map((a, i) => (wrong.includes(i) ? '999' : a)), 'a').outcome.state;
+    expect([state([]), state([1])]).toEqual(['mastery', 'mastery']);
+    expect(state([1, 8])).toBe('inconclusive');
   });
 });

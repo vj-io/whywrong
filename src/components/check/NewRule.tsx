@@ -47,7 +47,7 @@ export function NewRule({ record }: { record: SessionRecord }) {
 
   const { candidates } = state.res;
   const best = candidates.find((c) => c.fit.accepted && c.table);
-  const accept = (c: Candidate) => saveRecord(addRule(record, { id: c.id, name: c.name, description: c.description, studentVoice: c.studentVoice, table: c.table!, code: c.code }));
+  const accept = (c: Candidate) => saveRecord(addRule(record, { id: c.id, name: c.name, description: c.description, studentVoice: c.studentVoice, table: c.table!, code: c.code, sig: c.sig }));
   return (
     <div className="space-y-4" data-testid="candidates">
       {replay && <p className="text-sm text-chalk-soft">Recorded from a real run on {replay.recordedOn} ({replay.model}, {replay.via}).</p>}

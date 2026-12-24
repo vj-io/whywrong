@@ -10,6 +10,8 @@ export interface SynthRule {
   table: Record<string, Answer | null>;
   /** Kept as text so /api/explain can re-check it in the server sandbox. Never executed in the browser. */
   code?: string;
+  /** The server's signature on the rule, sent back with it to /api/explain. */
+  sig?: string;
 }
 
 export function tableBug(rule: SynthRule): Bug {

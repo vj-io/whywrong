@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
-import { useMemo, useRef } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useMemo, useRef } from 'react';
 import interventions from '@/content/interventions.json';
 import { missingSample } from '@/lib/sample-class';
 import { clearAll, getStore, saveMany, useHydrated, useStore } from '@/lib/store';
 import { ItemText } from '../Maths';
-import { classCounts, classRows, confidenceWords, outcomeText, ruleGroups, type Group, type Row } from './summary';
+import { classCounts, classRows, confidenceWords, outcomeText, repairText, ruleGroups, type Group, type Row } from './summary';
 
 const NEW_LABEL = 'New pattern, not yet reviewed by a teacher';
 const moves = interventions as unknown as Record<string, { teacherMove?: string } | undefined>;
@@ -17,6 +18,14 @@ export function ClassClient() {
   const rows = useMemo(() => classRows(store), [store]);
   const groups = useMemo(() => ruleGroups(rows), [rows]);
   const dialog = useRef<HTMLDialogElement>(null);
+
+  // /class?sample opens with the sample class already loaded.
+  const router = useRouter();
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has('sample')) return;
+    loadSample();
+    router.replace('/class');
+  }, [router]);
 
   if (!hydrated) return <p role="status">Opening the register…</p>;
   if (!rows.length) {
@@ -81,7 +90,7 @@ export function ClassClient() {
                 <tr key={r.record.id} className="border-b border-line align-top last:border-0 [&>td]:px-3 [&>td]:py-2">
                   <td>{r.student.label}</td>
                   <td>{r.skill}</td>
-                  <td>{outcomeText(r)}{r.isNew && <span className="block font-bold">{NEW_LABEL}</span>}</td>
+                  <td>{outcomeText(r)}{r.record.repair && <span className="block font-bold">{repairText(r)}</span>}{r.isNew && <span className="block font-bold">{NEW_LABEL}</span>}</td>
                   <td>{confidenceWords(r)}</td>
                   <td className="whitespace-nowrap">{new Date(r.record.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</td>
                   <td className="no-print"><Link className="link inline-flex min-h-11 items-center" href={`/check?id=${r.record.id}`} aria-label={`Open result for ${r.student.label}, ${r.skill}`}>Open</Link></td>

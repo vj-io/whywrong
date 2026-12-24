@@ -33,6 +33,7 @@ export function Result({ record, session, student }: { record: SessionRecord; se
         <h1 className="text-4xl">That&apos;s all the questions. Thank you!</h1>
         <p className="text-lg">{st.state === 'diagnosed' ? 'I noticed how you work these out. Let’s look at it together.' : 'Your teacher can look at the answers now.'}</p>
         {st.state === 'diagnosed' && <Link href={`/repair?id=${record.id}&view=student`} className="btn btn-chalk">Look at my rule</Link>}
+        <p><Link href={`/check?id=${record.id}`} className="inline-flex min-h-11 items-center underline underline-offset-4">Teacher: open the result</Link></p>
       </div></section>
     );
   }
@@ -61,15 +62,15 @@ export function Result({ record, session, student }: { record: SessionRecord; se
         )}
         {st.state === 'unmodeled' && (
           <>
-            <h1 className="text-4xl sm:text-5xl">These errors follow a pattern I don&apos;t recognise</h1>
-            <p className="max-w-prose text-lg">None of the {session.pack.bugs.length - (record.exclude?.length ?? 0)} rules I know for this skill gives these answers, so I won&apos;t name one.</p>
+            <h1 className="text-4xl sm:text-5xl">No rule I know explains these answers</h1>
+            <p className="max-w-prose text-lg">I compared them with all {session.pack.bugs.length - (record.exclude?.length ?? 0)} rules I know for this skill, and no single one fits. It could be a new rule, a mix of rules, or guesses, so I won&apos;t name one.</p>
             <NewRule record={record} />
           </>
         )}
         {st.state === 'inconclusive' && (
           <>
             <h1 className="text-4xl sm:text-5xl">I&apos;m not sure yet</h1>
-            <p className="max-w-prose text-lg">The answers don&apos;t point clearly one way. My best guess is “{hypothesisName(session, st.best)}” at {Math.round(st.confidence * 100)}%, which is not enough to act on.</p>
+            <p className="max-w-prose text-lg">The answers don&apos;t point clearly one way. My best guess is “{hypothesisName(session, st.best)}”, but it hasn&apos;t passed every check, so please don&apos;t act on it yet.</p>
             {lead && <Missing session={session} lead={lead} />}
           </>
         )}
@@ -108,20 +109,20 @@ function Evidence({ record, session, lead, diagnosed }: { record: SessionRecord;
       <h2 className="text-2xl">{diagnosed ? 'How I know' : 'The answers'}</h2>
       {record.packId === 'fractions' && <p className="text-ink-soft">Fractions are shown in lowest terms, so 2/8 appears as 1/4.</p>}
       <div className="sheet overflow-x-auto" tabIndex={0} role="region" aria-label="Evidence table">
-        <table className="w-full min-w-[40rem] text-left">
+        <table className="stack w-full text-left">
           <thead><tr className="border-b-2 border-ink-soft [&>th]:px-4 [&>th]:py-3"><th scope="col">Question</th><th scope="col">Student wrote</th><th scope="col">Correct</th>{showRule && <th scope="col">Rule predicts</th>}<th scope="col">What it shows</th></tr></thead>
           <tbody>
             {rows.map((e, i) => {
               const p = record.predictions.find((x) => x.itemId === e.item.id && (!lead || x.hypothesisId === lead.id));
               return (
                 <tr key={e.item.id} className="border-b border-line align-top last:border-0 [&>td]:px-4 [&>td]:py-3">
-                  <td><span className="mr-2 text-ink-soft tabular-nums">{i + 1}.</span><ItemText item={e.item} /></td>
-                  <td className="hand text-xl"><AnswerText pack={session.pack} item={e.item} answer={e.answer} /></td>
-                  <td><AnswerText pack={session.pack} item={e.item} answer={e.correct} /></td>
-                  {showRule && <td className="text-suspect-ink"><AnswerText pack={session.pack} item={e.item} answer={e.predicted!} /></td>}
-                  <td>
-                    {showRule ? VERDICT[e.verdict] : e.answer === e.correct ? '✓ Correct' : '✕ Not correct'}
-                    {showRule && p && <><strong className="mt-1 block text-suspect-ink">{p.hit ? 'Predicted in advance' : 'Predicted in advance, and missed'}</strong><Verify p={p} /></>}
+                  <td data-label="Question"><span className="mr-2 text-ink-soft tabular-nums">{i + 1}.</span><ItemText item={e.item} /></td>
+                  <td data-label="Student wrote"><span className="hand text-xl"><AnswerText pack={session.pack} item={e.item} answer={e.answer} /></span></td>
+                  <td data-label="Correct"><AnswerText pack={session.pack} item={e.item} answer={e.correct} /></td>
+                  {showRule && <td data-label="Rule predicts" className="text-suspect-ink"><AnswerText pack={session.pack} item={e.item} answer={e.predicted!} /></td>}
+                  <td data-label="What it shows">
+                    <div>{showRule ? VERDICT[e.verdict] : e.answer === e.correct ? '✓ Correct' : '✕ Not correct'}
+                    {showRule && p && <><strong className="mt-1 block text-suspect-ink">{p.hit ? 'Predicted in advance' : 'Predicted in advance, and missed'}</strong><Verify p={p} /></>}</div>
                   </td>
                 </tr>
               );

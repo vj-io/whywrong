@@ -131,3 +131,36 @@ test('security headers are set', async ({ request }) => {
   expect(h['x-content-type-options']).toBe('nosniff');
   expect(h['x-powered-by']).toBeUndefined();
 });
+
+test('"See a sample class" opens with the class loaded, once', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'See a sample class' }).click();
+  await expect(page.getByTestId('summary')).toContainText('30 students checked');
+  await expect(page).toHaveURL(/\/class$/);
+});
+
+test('every column of the evidence table is on screen', async ({ page }) => {
+  await page.goto('/check?demo=asha');
+  await page.getByRole('button', { name: 'Skip to result' }).click();
+  const width = page.viewportSize()!.width;
+  for (const text of ['Predicted in advance', 'Rule gives this exact answer']) {
+    const box = (await page.getByText(text).first().boundingBox())!;
+    expect(box.x, text).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width, text).toBeLessThanOrEqual(width);
+  }
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+});
+
+test('paper: two wrong answers that fit no rule are not called secure', async ({ page }) => {
+  await page.goto('/scan?code=WW-SUB-1');
+  const rows = page.getByTestId('row');
+  await expect(rows).toHaveCount(10);
+  for (let i = 0; i < 10; i++) {
+    const [a, b] = (await rows.nth(i).innerText()).replace(/^\s*\d+\.\s*/, '').match(/\d+/g)!.map(Number);
+    await rows.nth(i).getByRole('textbox').fill(i === 1 || i === 8 ? '999' : String(a - b));
+  }
+  await page.getByLabel('Student').fill('R9');
+  await page.getByRole('button', { name: 'Diagnose' }).click();
+  await expect(page.getByTestId('outcome')).toContainText('Needs a closer look');
+});

@@ -87,9 +87,9 @@ export const callModel: ModelFn = async (call) => {
   }
 };
 
-/** The first balanced JSON object in a reply that may also hold prose or a code fence. */
+/** The first balanced JSON object in a reply that may also hold prose or a code fence. Gives up after 20 places it could start. */
 export function extractJson(text: string): Record<string, unknown> | null {
-  for (let start = text.indexOf('{'); start >= 0; start = text.indexOf('{', start + 1)) {
+  for (let start = text.indexOf('{'), tries = 0; start >= 0 && tries < 20; tries++, start = text.indexOf('{', start + 1)) {
     let depth = 0, inString = false;
     for (let i = start; i < text.length; i++) {
       const c = text[i];

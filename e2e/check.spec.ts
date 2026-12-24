@@ -45,7 +45,7 @@ test('demo: a sealed fingerprint appears before the answer, then opens and match
   await expect(page.getByTestId('result')).toContainText('Adds tops and adds bottoms', { timeout: 60_000 });
 });
 
-for (const [key, state, text] of [['asha', 'diagnosed', 'Adds tops and adds bottoms'], ['ravi', 'diagnosed', 'Skips over zeros'], ['zoya', 'unmodeled', "a pattern I don't recognise"]] as const) {
+for (const [key, state, text] of [['asha', 'diagnosed', 'Adds tops and adds bottoms'], ['ravi', 'diagnosed', 'Skips over zeros'], ['zoya', 'unmodeled', 'No rule I know explains these answers']] as const) {
   test(`demo ${key}: skip to result`, async ({ page }) => {
     await page.goto(`/check?demo=${key}`);
     await page.getByRole('button', { name: 'Skip to result' }).click();

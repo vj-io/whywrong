@@ -132,6 +132,14 @@ describe('rules it stops while they run', () => {
     expect(run('const a = [7]; a[5000] = 1; a[0.5] = 1; return h.int(a.length);')).toBe('1');
   });
 
+  it('pays for what concat copies before it copies it', () => {
+    const attack = `let s = [1]; while (s.length < 512) s = s.concat(s); s = s.concat(s.slice(0, 488)); const b = []; for (let i = 0; i < 1000; i++) b.push(s); return s.concat(${Array(58).fill('...b').join(', ')});`;
+    const before = process.memoryUsage().arrayBuffers + process.memoryUsage().heapUsed;
+    expect(['it does too much work', 'it runs for too long']).toContain(outcome(attack));
+    expect(process.memoryUsage().arrayBuffers + process.memoryUsage().heapUsed - before).toBeLessThan(150e6);
+    expect(run('return h.int([1].concat([2, 3], 4).length);')).toBe('4');
+  });
+
   it('cannot reach a constructor through a frozen helper or change a built-in', () => {
     expect(run('const m = [Math]; m[0][1] = 5; return 1;')).toBeNull();
     expect(run('const f = h.frac; f[0] = 5; return 1;')).toBeNull();

@@ -1,8 +1,9 @@
 // A ten-question sheet from the engine, adjusted so every rule in the library shows on at least two questions.
 // The engine's own sheet separates every pair of rules, but four of the 25 showed on only one question,
 // and one matching answer is never enough to name a rule (see DECISIONS.md).
-import { designWorksheet } from '@/engine';
-import type { Item, SkillPack } from '@/engine';
+// Relative, with the extension, so the benchmark can import this file in plain Node.
+import { designWorksheet } from '../engine/index.ts';
+import type { Item, SkillPack } from '../engine/index.ts';
 
 export const WORKSHEET_SIZE = 10;
 const MIN_SHOWS = 2;

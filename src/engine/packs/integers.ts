@@ -22,7 +22,7 @@ const bugs: Bug[] = [
     id: 'int.add_sizes_keep_bigger_sign',
     name: 'Adds the sizes, keeps the sign of the bigger number',
     description: 'When adding numbers with different signs, adds their sizes and gives the answer the sign of the number that looks bigger: −3 + 5 becomes 8.',
-    studentVoice: 'Adding always makes it more. I add the numbers and use the sign of the bigger one.',
+    studentVoice: 'I add the two sizes and use the sign of the bigger one.',
     source: 'Vlassis (2004); Bofferding (2014), Negative integer understanding',
     apply: (item) => {
       const { x, y, op } = D(item);

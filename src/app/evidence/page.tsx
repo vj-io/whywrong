@@ -20,6 +20,7 @@ const rules = PACKS.reduce((n, p) => n + p.bugs.length, 0);
 const adaptive = results.closedWorld.filter((c) => c.policy === 'adaptive');
 const noisy = adaptive.at(-1)!;
 const medium = adaptive.find((c) => c.noise === 'medium')!;
+const paper = results.paper.find((p) => p.noise === 'medium')!;
 const unknown = results.openWorld.total;
 const packName = (id: string) => results.packs.find((p) => p.id === id)?.name ?? id;
 const noiseName = (c: { noise: string; slip: number }) => `${c.noise === 'none' ? 'No' : c.noise[0].toUpperCase() + c.noise.slice(1)} noise (${Math.round(c.slip * 100)}% slips)`;
@@ -28,23 +29,24 @@ const last = <T,>(xs: T[]) => xs[xs.length - 1];
 
 const LIMITS = [
   ['Not tested with real students.', 'All accuracy figures are from simulation.'],
-  ['One misconception at a time.', 'A child with two interacting misconceptions will often come back as “unmodeled” or “inconclusive”.'],
+  ['One misconception at a time.', 'A child with two interacting misconceptions will often come back as “no rule I know” or “not sure yet”.'],
   [`${PACKS.length} skills, ${rules} rules.`, `Real children make errors outside this library. The engine is built to say so, and it does in most simulated cases, but ${unknown.misdiagnosedPct}% of simulated students with an unknown misconception were confidently mislabelled as having a known one.`],
   ['Noisy answering weakens it.', `At ${Math.round(noisy.slip * 100)}% random slips, ${noisy.withBug.abstainPct}% of simulated students with a misconception ended without a diagnosis.`],
   ['Final answers only.', 'It does not read working-out, so two rules that always give the same final answers cannot be told apart.'],
   ['Synthesised rules are unreviewed.', 'A rule that reproduces a child’s answers is a good description of the pattern, not proof of what the child is thinking.'],
-  ['Handwriting can be misread.', 'That is why every scan is confirmed by the teacher.'],
+  ['Handwriting can be misread.', 'The teacher must confirm every answer the reader was unsure of, and can correct any other.'],
   ['Interventions are short texts, not a curriculum,', 'and were written for this project; a teacher should review them before classroom use.'],
   ['English only', 'in this version.'],
   ['Arithmetic conventions vary.', 'Decimal commas, different long-subtraction layouts and local mnemonics (BODMAS, PEMDAS) are not all covered.'],
-  ['Caps on AI calls', 'are per server instance.'],
+  ['Paper is weaker evidence than a live check.', `A sheet cannot ask again or seal a prediction. At ${Math.round(paper.slip * 100)}% random slips it named the right rule for ${paper.withBug.rightPct}% of simulated students, against ${medium.withBug.rightPct}% live.`],
+  ['The daily limit on AI calls is approximate.', 'Each copy of the server counts for itself.'],
 ];
 
 const HOW = [
   ['Ask.', 'The student answers one question at a time. Code picks the question that best separates the rules still in play. Right or wrong is not shown.'],
-  ['Weigh.', `Every answer is compared with what each of the ${rules} written rules would give, with room for slips and lucky guesses. This is Bayesian updating, and the next question is chosen by expected information gain.`],
+  ['Weigh.', `Every answer is compared with what each of the ${rules} written rules would give, with room for slips and lucky guesses. (In technical terms: Bayesian updating, with the next question chosen by expected information gain.)`],
   ['Predict.', 'When one rule leads, its next answer is written down and fingerprinted (SHA-256) before the student replies.'],
-  ['Decide.', 'A rule is named only if it fits the wrong answers, shows up reliably, has had a prediction come true, and the student is right where the rule says they should be. Otherwise the result is “no misconception”, “not recognised” or “not sure”.'],
+  ['Decide.', 'In a live check a rule is named only if it fits the wrong answers, shows up reliably, has had a prediction come true, and the student is right where the rule says they should be. Otherwise the result is “no misconception”, “no rule I know” or “not sure yet”.'],
   ['Repair.', 'The student sees their rule, a case where it fails and the idea behind it, then tries three new questions.'],
 ];
 
@@ -69,7 +71,7 @@ export default function Page() {
       </div>
 
       <Block title="What it says, by how noisy the answers are"
-        summary={<>With a misconception and {medium.noise} noise, simulated students were named correctly {medium.withBug.rightPct}% of the time, got no answer {medium.withBug.abstainPct}% and were named wrongly {medium.withBug.wrongPct}%, after {medium.withBug.meanQuestions} questions on average.</>}>
+        summary={<>When 1 answer in 10 was a random slip, the right rule was named for {medium.withBug.rightPct}% of simulated students who had one, no answer was given for {medium.withBug.abstainPct}%, and a wrong one was named for {medium.withBug.wrongPct}%, after {medium.withBug.meanQuestions} questions on average.</>}>
         {adaptive.map((c) => (
           <Stack key={c.noise} title={noiseName(c)} parts={[
             { label: 'Named correctly', pct: c.withBug.rightPct, tone: 'bg-match' },
@@ -82,24 +84,24 @@ export default function Page() {
       </Block>
 
       <Block title="Choosing questions beats asking at random"
-        summary={<>At medium noise, the leading explanation was the true one for {chosen[3]}% of simulated students after 4 questions when the engine chose them, against {random[3]}% when they were random. After {chosen.length} it was {last(chosen)}% against {last(random)}%.</>}>
+        summary={<>With 1 answer in 10 a random slip, the leading explanation was the true one for {chosen[3]}% of simulated students after 4 questions when the engine chose them, against {random[3]}% when they were random. After {chosen.length} it was {last(chosen)}% against {last(random)}%.</>}>
         <Lines series={[{ label: 'Engine chooses', values: chosen }, { label: 'At random', values: random, dashed: true }]} />
         <DataTable head={['Questions', 'Engine chooses', 'At random']} rows={chosen.map((v, i) => [i + 1, `${v}%`, `${random[i]}%`])} />
       </Block>
 
       <Block title="Rules it has never seen"
-        summary={<>We hid one rule from the engine and gave a simulated student that rule ({unknown.sessions} sessions, low noise). It abstained {unknown.abstainedPct}% of the time, named the wrong rule {unknown.misdiagnosedPct}% and saw no problem {unknown.missedPct}%.</>}>
+        summary={<>We hid one rule from the engine and gave a simulated student that rule ({unknown.sessions} sessions, low noise). It said it did not know {unknown.abstainedPct}% of the time, named the wrong rule {unknown.misdiagnosedPct}% and saw no problem {unknown.missedPct}%.</>}>
         <Stack title="All skills" parts={[
-          { label: 'Abstained', pct: unknown.abstainedPct, tone: 'bg-match' },
-          { label: 'Misdiagnosed', pct: unknown.misdiagnosedPct, tone: 'bg-ink' },
-          { label: 'Missed', pct: unknown.missedPct, tone: 'bg-unsure' },
+          { label: 'Said it did not know', pct: unknown.abstainedPct, tone: 'bg-match' },
+          { label: 'Named a wrong rule', pct: unknown.misdiagnosedPct, tone: 'bg-ink' },
+          { label: 'Saw no problem', pct: unknown.missedPct, tone: 'bg-unsure' },
         ]} />
-        <DataTable head={['Skill', 'Sessions', 'Abstained', 'Misdiagnosed', 'Missed']}
+        <DataTable head={['Skill', 'Sessions', 'Did not know', 'Wrong rule', 'Saw no problem']}
           rows={results.openWorld.rows.map((r) => [packName(r.pack), r.sessions, `${r.abstainedPct}%`, `${r.misdiagnosedPct}%`, `${r.missedPct}%`])} />
       </Block>
 
       <Block title="Sealed predictions that came true"
-        summary={<>A sealed prediction is written before the simulated student answers. At {medium.noise} noise, {results.predictions.find((p) => p.noise === 'medium')!.hitRatePct}% came true.</>}>
+        summary={<>A sealed prediction is written before the simulated student answers. With 1 answer in 10 a random slip, {results.predictions.find((p) => p.noise === 'medium')!.hitRatePct}% came true.</>}>
         {results.predictions.map((p) => (
           <div key={p.noise} className="grid grid-cols-[1fr_auto] items-center gap-x-3">
             <p className="col-span-2 text-sm font-bold">{noiseOf(p.noise)}</p>
@@ -110,12 +112,25 @@ export default function Page() {
         <DataTable head={['Noise', 'Sealed', 'Came true', 'Rate']} rows={results.predictions.map((p) => [noiseOf(p.noise), p.sealed, p.hits, `${p.hitRatePct}%`])} />
       </Block>
 
+      <Block title="On paper it is less certain"
+        summary={<>The same simulated students on a ten-question worksheet. With 1 answer in 10 a random slip, the right rule was named for {paper.withBug.rightPct}%, a wrong one for {paper.withBug.wrongPct}%, and {paper.withBug.abstainPct}% were marked “needs a closer look”.</>}>
+        {results.paper.map((c) => (
+          <Stack key={c.noise} title={noiseOf(c.noise)} parts={[
+            { label: 'Named correctly', pct: c.withBug.rightPct, tone: 'bg-match' },
+            { label: 'Needs a closer look', pct: c.withBug.abstainPct, tone: 'bg-dado' },
+            { label: 'Named wrongly', pct: c.withBug.wrongPct, tone: 'bg-ink' },
+          ]} />
+        ))}
+        <DataTable head={['Noise', 'With a rule: right', 'closer look', 'wrong', 'No rule: secure', 'closer look', 'wrong']}
+          rows={results.paper.map((c) => [noiseOf(c.noise), `${c.withBug.rightPct}%`, `${c.withBug.abstainPct}%`, `${c.withBug.wrongPct}%`, `${c.noBug.rightPct}%`, `${c.noBug.abstainPct}%`, `${c.noBug.wrongPct}%`])} />
+      </Block>
+
       <section id="how" className="scroll-mt-4 space-y-4">
         <h2 className="text-2xl">How it works</h2>
         <ol className="max-w-prose list-decimal space-y-2 pl-6">
           {HOW.map(([head, body]) => <li key={head}><strong>{head}</strong> {body}</li>)}
         </ol>
-        <p className="max-w-prose border-l-4 border-slate pl-4"><strong>The model proposes, code decides.</strong> A language model may suggest a new rule, read a photo or word an explanation. Plain code runs the rule against the real answers, makes it predict new ones and decides whether to name it. The teacher confirms every answer read from a photo.</p>
+        <p className="max-w-prose border-l-4 border-slate pl-4"><strong>The model proposes, code decides.</strong> A language model may suggest a new rule, read a photo or word an explanation. Plain code runs the rule against the real answers, makes it predict new ones and decides whether to name it. The teacher confirms every photographed answer the reader was unsure of, and can correct any other.</p>
       </section>
 
       <section id="limits" className="scroll-mt-4 space-y-4">

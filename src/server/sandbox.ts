@@ -213,7 +213,9 @@ const { $run, $grow, $spend, $index, h } = (() => {
   };
   for (const m of ['map', 'filter', 'slice', 'reverse', 'concat', 'join']) guard(Array.prototype, m);
   for (const m of ['split', 'concat', 'slice']) guard(String.prototype, m);
-  const { push, flat } = Array.prototype;
+  // concat copies every argument before it returns, so what goes in is paid for first.
+  const { push, flat, concat } = Array.prototype;
+  Array.prototype.concat = function (...args) { for (let i = 0; i < args.length; i++) spend(isArray(args[i]) ? args[i].length + 1 : 1); return apply(concat, this, args); };
   Array.prototype.push = function (...args) { const n = apply(push, this, args); if (n > MAX_SIZE) throw OVER; spend(args.length + 1); return n; };
   Array.prototype.flat = function (depth = 1) {
     let out = this;
