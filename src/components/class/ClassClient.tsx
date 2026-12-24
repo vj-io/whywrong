@@ -83,17 +83,17 @@ export function ClassClient() {
       <section className="space-y-3 print:break-before-page">
         <h2 className="text-2xl">Every student</h2>
         <div className="sheet overflow-x-auto print:overflow-visible" tabIndex={0} role="region" aria-label="All checks">
-          <table className="w-full min-w-[44rem] text-left print:min-w-0 print:text-sm">
+          <table className="stack w-full text-left print:text-sm">
             <thead><tr className="border-b-2 border-ink-soft [&>th]:px-3 [&>th]:py-3"><th scope="col">Student</th><th scope="col">Skill</th><th scope="col">Outcome</th><th scope="col">Confidence</th><th scope="col">Date</th><th scope="col" className="no-print">Result</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.record.id} className="border-b border-line align-top last:border-0 [&>td]:px-3 [&>td]:py-2">
-                  <td>{r.student.label}</td>
-                  <td>{r.skill}</td>
-                  <td>{outcomeText(r)}{r.record.repair && <span className="block font-bold">{repairText(r)}</span>}{r.isNew && <span className="block font-bold">{NEW_LABEL}</span>}</td>
-                  <td>{confidenceWords(r)}</td>
-                  <td className="whitespace-nowrap">{new Date(r.record.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</td>
-                  <td className="no-print"><Link className="link inline-flex min-h-11 items-center" href={`/check?id=${r.record.id}`} aria-label={`Open result for ${r.student.label}, ${r.skill}`}>Open</Link></td>
+                  <td data-label="Student"><div>{r.student.label}</div></td>
+                  <td data-label="Skill"><div>{r.skill}</div></td>
+                  <td data-label="Outcome"><div>{outcomeText(r)}{r.record.repair && <span className="block font-bold">{repairText(r)}</span>}{r.isNew && <span className="block font-bold">{NEW_LABEL}</span>}</div></td>
+                  <td data-label="Confidence"><div>{confidenceWords(r)}</div></td>
+                  <td data-label="Date" className="whitespace-nowrap"><div>{new Date(r.record.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div></td>
+                  <td data-label="Result" className="no-print"><Link className="link inline-flex min-h-11 items-center" href={`/check?id=${r.record.id}`} aria-label={`Open result for ${r.student.label}, ${r.skill}`}>Open</Link></td>
                 </tr>
               ))}
             </tbody>

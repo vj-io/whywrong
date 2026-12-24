@@ -54,7 +54,7 @@ export default function Home() {
         </div>
         <div className="max-w-prose space-y-3">
           <h2 className="text-2xl">It works on paper</h2>
-          <p>Print {WORKSHEET_SIZE} questions and hand them out. Then photograph the sheets or type the answers. You get a list of who is using which rule, and one ten-minute activity for each group.</p>
+          <p>Print {WORKSHEET_SIZE} questions and hand them out. Then type in the answers, or photograph the sheets where an AI model is connected. You get a list of who is using which rule, and one ten-minute activity for each group.</p>
           <p className="flex flex-wrap gap-x-6">
             <Link className="link inline-flex min-h-11 items-center" href="/worksheet">Print a worksheet</Link>
             <Link className="link inline-flex min-h-11 items-center" href="/class?sample">See a sample class</Link>

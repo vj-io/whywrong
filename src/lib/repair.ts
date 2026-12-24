@@ -17,7 +17,7 @@ function shownIn(item: Item, text: string): boolean {
 
 /**
  * Three questions that were not asked, where the rule gives a wrong answer and the repair text shows none of them.
- * Prefers different question types and different predicted answers.
+ * Prefers different question types and different predicted answers, and new answers over new types.
  */
 export function pickRetest(r: SessionRecord, bug: Bug, shownText: string): Item[] {
   const pack = packById(r.packId);
@@ -28,7 +28,7 @@ export function pickRetest(r: SessionRecord, bug: Bug, shownText: string): Item[
   const out: Item[] = [];
   const newType = (i: Item) => out.every((o) => o.template !== i.template);
   const newPrediction = (i: Item) => out.every((o) => ruleAnswer(pack, bug, o) !== ruleAnswer(pack, bug, i));
-  for (const wanted of [(i: Item) => newType(i) && newPrediction(i), newType, () => true]) {
+  for (const wanted of [(i: Item) => newType(i) && newPrediction(i), newPrediction, newType, () => true]) {
     for (const i of open) if (out.length < RETEST_SIZE && !out.includes(i) && wanted(i)) out.push(i);
   }
   return out;

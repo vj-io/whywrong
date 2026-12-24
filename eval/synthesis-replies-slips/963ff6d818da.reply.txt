@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Always multiplies before dividing",
+      "description": "Does all multiplications first, then divisions, then addition and subtraction.",
+      "studentVoice": "Times comes before divide, so I do all the times first.",
+      "code": "return h.evalTokens(item.data.toks, [['*'], ['/'], ['+', '-']]);"
+    }
+  ]
+}

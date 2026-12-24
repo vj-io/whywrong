@@ -1,0 +1,1 @@
+{"candidates": [{"name": "Works strictly left to right", "description": "Carries out every operation in the order written, giving multiplication and division no priority, though brackets are still done first.", "studentVoice": "I just do the sum in the order I read it.", "code": "return h.evalTokens(item.data.toks, [['+', '-', '*', '/']]);"}]}

@@ -4,6 +4,7 @@
 //   node eval/synthesis.ts --replies <dir> --via <label> --model <id>
 //                                                 -> uses replies saved as <key>.reply.txt; writes <key>.prompt.txt where one is missing
 //   node eval/synthesis.ts --limit 1 --out <dir>  -> the first rule only, written somewhere else
+//   node eval/synthesis.ts --slip 0.1 --out <dir> -> the same with careless slips in one answer out of ten
 //   node eval/synthesis.ts --record-zoya          -> saves one real reply for the Zoya demo instead
 //
 // For each of the 25 library rules: hide it, let a noise-free simulated student follow it until the engine
@@ -93,14 +94,15 @@ export interface Row {
   recovered: boolean;
 }
 
-function simulate(pack: SkillPack, bugId: string, seed: number): Session {
+function simulate(pack: SkillPack, bugId: string, seed: number, slip = 0): Session {
+  const rng = makeRng(seed);
   const s = createSession(pack, { seed, exclude: [bugId] });
-  for (let step = nextItem(s); step; step = nextItem(s)) submit(s, step, simulateAnswer(pack, { bugId, slip: 0, lucky: 0 }, step.item, makeRng(seed)));
+  for (let step = nextItem(s); step; step = nextItem(s)) submit(s, step, simulateAnswer(pack, { bugId, slip, lucky: 0 }, step.item, rng));
   return s;
 }
 
-async function evaluate(pack: SkillPack, bugId: string, ask?: ModelFn): Promise<Row> {
-  const s = simulate(pack, bugId, SEED);
+async function evaluate(pack: SkillPack, bugId: string, slip: number, ask?: ModelFn): Promise<Row> {
+  const s = simulate(pack, bugId, SEED, slip);
   const row: Row = {
     packId: pack.id, bugId, state: status(s).state, questions: s.log.length,
     wrong: s.log.filter((r) => r.answer !== pack.correct(r.item)).length, recovered: false,
@@ -127,7 +129,7 @@ async function evaluate(pack: SkillPack, bugId: string, ask?: ModelFn): Promise<
   return row;
 }
 
-function report(rows: Row[], via: string, date: string): { json: object; md: string } {
+function report(rows: Row[], via: string, date: string, slip: number): { json: object; md: string } {
   // callModel sends no effort level to a model chosen in the environment.
   const effort = via === CLI || (via.endsWith(' API') && !process.env.LLM_MODEL_SMART) ? EFFORT : 'not set';
   const asked = rows.filter((r) => r.state === 'unmodeled');
@@ -146,7 +148,7 @@ Simulated students, not real children. Run on ${date} with ${models.join(', ') |
 
 **${summary.recovered} of ${summary.unmodeled} hidden rules recovered**${other.length ? `, from the ${summary.unmodeled} sessions (of ${summary.rules}) that ended with the engine saying it could not explain the errors` : ''}.
 
-For each library rule, the rule is hidden and a simulated student follows it without any slips until the engine stops. When the engine says "unmodeled", the language model proposes up to five rules and each is run against the answers. "Recovered" means that the first accepted rule, which is the one the app uses, gives the same answer as the hidden rule on at least ${NEEDED * 100}% of the pool questions the student had not seen.
+For each library rule, the rule is hidden and a simulated student follows it ${slip ? `with a random wrong answer on ${slip * 100}% of questions` : 'without any slips'} until the engine stops. When the engine says "unmodeled", the language model proposes up to five rules and each is run against the answers. "Recovered" means that the first accepted rule, which is the one the app uses, gives the same answer as the hidden rule on at least ${NEEDED * 100}% of the pool questions the student had not seen.
 
 | Outcome | Rules |
 |---|---|
@@ -160,27 +162,27 @@ For each library rule, the rule is hidden and a simulated student follows it wit
 |---|---|---|---|---|---|---|---|---|
 ${rows.map((r) => `| ${r.packId} | ${name(r)} | ${r.state} | ${r.questions} | ${r.candidates?.length ?? ''} | ${r.error ? `call failed: ${cell(r.error)}` : r.chosen ? cell(r.chosen.name) : r.state === 'unmodeled' ? 'none' : ''} | ${r.chosen ? `${r.chosen.agree}/${r.chosen.unseen}` : ''} | ${r.chosen ? `${r.chosen.agreeWrong}/${r.chosen.unseenWrong}` : ''} | ${r.state === 'unmodeled' ? (r.recovered ? 'yes' : 'no') : 'not asked'} |`).join('\n')}
 
-What this does not show: these 25 rules are published error patterns that a language model has probably read about, and the students make no slips. Real students are messier, and a truly new pattern may be harder to find.
+What this does not show: most of these 25 rules are published error patterns that a language model has probably read about${slip ? '' : ', and the students make no slips'}. Real students are messier, and a truly new pattern may be harder to find.
 `;
-  return { json: { date, via, models, effort, seed: SEED, needed: NEEDED, summary, rows }, md };
+  return { json: { date, via, models, effort, seed: SEED, slip, needed: NEEDED, summary, rows }, md };
 }
 
-export interface Options { via: string; ask?: ModelFn; limit?: number; out?: string }
+export interface Options { via: string; ask?: ModelFn; limit?: number; out?: string; slip?: number }
 
-export async function runEval({ via, ask, limit, out }: Options): Promise<Row[]> {
+export async function runEval({ via, ask, limit, out, slip = 0 }: Options): Promise<Row[]> {
   const jobs = PACKS.flatMap((pack) => pack.bugs.map((b) => ({ pack, bugId: b.id }))).slice(0, limit);
   const rows: Row[] = [];
   let next = 0;
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     while (next < jobs.length) {
       const i = next++;
-      rows[i] = await evaluate(jobs[i].pack, jobs[i].bugId, ask);
+      rows[i] = await evaluate(jobs[i].pack, jobs[i].bugId, slip, ask);
       console.log(`${rows[i].bugId}: ${rows[i].state}${rows[i].state === 'unmodeled' ? `, ${rows[i].error ?? (rows[i].recovered ? 'recovered' : 'not recovered')}` : ''}`);
     }
   }));
   const dir = out ?? dirname(fileURLToPath(import.meta.url));
   mkdirSync(dir, { recursive: true });
-  const { json, md } = report(rows, via, new Date().toISOString().slice(0, 10));
+  const { json, md } = report(rows, via, new Date().toISOString().slice(0, 10), slip);
   writeFileSync(join(dir, 'synthesis-results.json'), `${JSON.stringify(json, null, 2)}\n`);
   writeFileSync(join(dir, 'SYNTHESIS.md'), md);
   return rows;
@@ -202,13 +204,13 @@ export async function recordZoya({ via, ask, out }: Options): Promise<RecordedSy
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({ options: { 'via-claude-cli': { type: 'boolean' }, 'record-zoya': { type: 'boolean' }, replies: { type: 'string' }, via: { type: 'string' }, model: { type: 'string' }, limit: { type: 'string' }, out: { type: 'string' } } });
+  const { values } = parseArgs({ options: { 'via-claude-cli': { type: 'boolean' }, 'record-zoya': { type: 'boolean' }, replies: { type: 'string' }, via: { type: 'string' }, model: { type: 'string' }, limit: { type: 'string' }, slip: { type: 'string' }, out: { type: 'string' } } });
   const cli = values['via-claude-cli'], { replies, via, model } = values;
   if (replies && !(via && model)) throw new Error('--replies needs --via and --model.');
   if (!cli && !replies && provider() === 'none') throw new Error('Set ANTHROPIC_API_KEY or GEMINI_API_KEY, or pass --via-claude-cli.');
   const limit = values.limit === undefined ? undefined : Number(values.limit);
   if (limit !== undefined && !(Number.isInteger(limit) && limit > 0)) throw new Error('--limit must be a whole number above 0.');
-  const opts: Options = { via: replies ? via! : cli ? CLI : `${provider()} API`, ask: replies ? savedReplies(replies, model!) : cli ? claudeCli : undefined, limit, out: values.out };
+  const opts: Options = { via: replies ? via! : cli ? CLI : `${provider()} API`, ask: replies ? savedReplies(replies, model!) : cli ? claudeCli : undefined, limit, out: values.out, slip: Number(values.slip ?? 0) };
   if (values['record-zoya']) console.log(`Saved ${(await recordZoya(opts)).candidates.length} candidates.`);
   else {
     const rows = await runEval(opts);

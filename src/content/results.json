@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:11:40.871Z",
+  "generatedAt": "2026-12-24T19:26:48.680Z",
   "studentsPerCell": 100,
   "defaults": {
     "confidence": 0.92,
@@ -761,5 +761,33 @@
       }
     }
   ],
-  "runtimeSeconds": 95.4
+  "twoRules": [
+    {
+      "noise": "none",
+      "slip": 0,
+      "sessions": 1020,
+      "oneOfTheTwo": 615,
+      "another": 0,
+      "abstained": 405,
+      "missed": 0,
+      "oneOfTheTwoPct": 60.3,
+      "anotherPct": 0,
+      "abstainedPct": 39.7,
+      "missedPct": 0
+    },
+    {
+      "noise": "medium",
+      "slip": 0.1,
+      "sessions": 1020,
+      "oneOfTheTwo": 560,
+      "another": 0,
+      "abstained": 459,
+      "missed": 1,
+      "oneOfTheTwoPct": 54.9,
+      "anotherPct": 0,
+      "abstainedPct": 45,
+      "missedPct": 0.1
+    }
+  ],
+  "runtimeSeconds": 105.1
 }

@@ -35,7 +35,7 @@ export function ScanClient() {
   return (
     <div className="max-w-3xl space-y-8">
       <div className="space-y-2">
-        <h1 className="text-3xl sm:text-4xl">Scan worksheets</h1>
+        <h1 className="text-3xl sm:text-4xl">Enter worksheet answers</h1>
         <p>Enter the code printed on the sheet, then add one student at a time.</p>
       </div>
       <div className="board">
@@ -128,6 +128,7 @@ function Entry({ packId, seed, items, onAgain }: { packId: string; seed: number;
           <p role="status">{busy ? 'Reading the sheet…' : fromPhoto ? 'Read. Compare each answer with the paper.' : ''}</p>
         </section>
       )}
+      {llm === 'none' && <p className="text-ink-soft">Reading a photo of the sheet needs an AI model, and none is connected here.</p>}
       {error && <p role="alert" className="border-l-4 border-suspect-ink pl-3 font-bold">{error}</p>}
 
       <section className="sheet p-5">

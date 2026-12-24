@@ -42,4 +42,4 @@ For each library rule, the rule is hidden and a simulated student follows it wit
 | order | Does addition and subtraction before multiplication | diagnosed | 8 |  |  |  |  | not asked |
 | order | Ignores the brackets | unmodeled | 11 | 2 | Ignores the brackets | 69/69 | 6/6 | yes |
 
-What this does not show: these 25 rules are published error patterns that a language model has probably read about, and the students make no slips. Real students are messier, and a truly new pattern may be harder to find.
+What this does not show: most of these 25 rules are published error patterns that a language model has probably read about, and the students make no slips. Real students are messier, and a truly new pattern may be harder to find.

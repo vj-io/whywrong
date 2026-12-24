@@ -48,7 +48,7 @@ As answers get noisier the engine abstains more; it does not guess more. Student
 
 **Sealed predictions that came true:** 100% with no noise, 92.3% low, 84.8% medium, 69.6% high.
 
-**Rule synthesis** is evaluated separately by `npm run eval:synthesis` (needs a model key): for each library bug, hide it, collect a simulated student's answers, ask the model for candidates, and count how often an accepted candidate reproduces the hidden bug's answers on unseen items. The result is in `eval/SYNTHESIS.md`, with the model, the date and how it was called.
+**Rule synthesis** is evaluated separately by `npm run eval:synthesis` (needs a model key): for each library bug, hide it, collect a simulated student's answers, ask the model for candidates, and count how often an accepted candidate reproduces the hidden bug's answers on unseen items. The result is in `eval/SYNTHESIS.md`, with the model, the date and how it was called. With slips on 10% of answers the same test recovered 7 of 22 (`eval/synthesis-slips/SYNTHESIS.md`).
 
 ## 4. Pedagogical safeguards
 
@@ -69,7 +69,7 @@ As answers get noisier the engine abstains more; it does not guess more. Student
 ## 6. Known limits (show these in the app)
 
 1. **Not tested with real students.** All accuracy figures are from simulation.
-2. **One misconception at a time.** A child with two interacting misconceptions will often come back as "unmodeled" or "inconclusive".
+2. **One misconception at a time.** The engine names at most one rule. When a simulated student held two rules from the same skill, with no slips, it named one of them 60.3% of the time and did not mention the other. In 39.7% it named no rule.
 3. **Five skills, 25 rules.** Real children make errors outside this library. The engine is built to say so, and it does in most simulated cases, but 2.7% of unknown misconceptions were confidently mislabelled as a known one.
 4. **Noisy answering weakens it.** At 20% random slips a third of sessions end without a diagnosis.
 5. **Final answers only.** It does not read working-out, so two rules that always give the same final answers cannot be told apart.

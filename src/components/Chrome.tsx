@@ -35,7 +35,7 @@ export function Footer() {
         <Link className="link py-2" href="/evidence#how">How it works</Link>
         <a className="link py-2" href={BRAND.repo}>Source code</a>
         <span className="py-2">Built for SLAY HACKS 2026</span>
-        {llm === 'none' && <span className="py-2">AI features are off on this deployment. Everything else works.</span>}
+        {llm === 'none' && <span className="py-2">Live AI calls are off here. <Link className="link" href="/check?demo=zoya">See a recorded AI run</Link></span>}
       </div>
     </footer>
   );

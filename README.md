@@ -30,9 +30,10 @@ About 50,000 **simulated** sessions, reproducible with `npm run eval`. Each simu
 | Students with no misconception wrongly given one | 0% to 0.2% |
 | Sealed predictions that came true, 10% slips | 84.8% |
 | On paper (ten fixed questions), 10% slips | named correctly 65.6%, named wrongly 0.4%, the rest "needs a closer look" |
-| Rule hidden from the library, then rediscovered by a language model | 18 of 20 |
+| Rule hidden from the library, then rediscovered by a language model, no slips | 18 of 20 |
+| The same, 10% random slips | 7 of 22 |
 
-The last row is one run with `claude-sonnet-5-6` through Claude Code, on students who make no slips. The model's replies are saved, so `npm run eval:synthesis -- --replies eval/synthesis-replies --via "Claude Code subagents" --model claude-sonnet-5-6` scores them again: [eval/SYNTHESIS.md](eval/SYNTHESIS.md).
+The last two rows are one run each with `claude-sonnet-5-6` through Claude Code. Slips hurt because a new rule must explain every wrong answer, so one slip can sink the right rule ([eval/synthesis-slips/SYNTHESIS.md](eval/synthesis-slips/SYNTHESIS.md)). For the run without slips, the model's replies are saved, so `npm run eval:synthesis -- --replies eval/synthesis-replies --via "Claude Code subagents" --model claude-sonnet-5-6` scores them again: [eval/SYNTHESIS.md](eval/SYNTHESIS.md).
 
 Every table: [eval/RESULTS.md](eval/RESULTS.md).
 
@@ -70,7 +71,8 @@ More: [architecture](docs/04-architecture.md), [the maths](docs/05-system-design
 ## Limits
 
 - Tested on simulated students only.
-- One misconception at a time, final answers only, five skills, English only.
+- It names at most one misconception. When a simulated student held two rules from the same skill, with no slips, it named one of them 60.3% of the time and did not mention the other. In 39.7% it named no rule.
+- Final answers only, five skills, English only.
 - When 20% of answers are random slips, a third of sessions end without a diagnosis.
 - 21 of the 25 rules cite a published source. Four are common classroom errors we could not match to one, and the app says so.
 - A synthesised rule describes a pattern of answers. It is labelled as not reviewed by a teacher.

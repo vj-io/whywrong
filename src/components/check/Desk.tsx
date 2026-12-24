@@ -11,7 +11,7 @@ const PURPOSE: Record<NextStep['purpose'], [string, string]> = {
 };
 export const CHECKS: [keyof Requirements, string][] = [
   ['confident', 'Sure enough'], ['fits', 'Fits the wrong answers'], ['consistent', 'Shows up reliably'],
-  ['predictionConfirmed', 'A prediction came true'], ['sensitivity', 'Seen on several kinds of question'], ['specificity', 'Right where it should be right'],
+  ['predictionConfirmed', 'A prediction came true'], ['sensitivity', 'Seen on enough kinds of question'], ['specificity', 'Right where it should be right'],
 ];
 
 /** What the engine is thinking, for the teacher. */

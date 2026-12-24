@@ -10,6 +10,7 @@
 //      ("I can't explain this") instead of confidently naming the wrong bug?
 //   4. Sealed predictions: how often the wrong answer predicted in advance is the one the student gives.
 //   5. Strictness trade-off: how the evidence requirements trade questions for caution.
+//   7. Two rules at once: the student holds two of the library's rules. The engine names at most one.
 //   6. Paper: the same students on a fixed ten-question worksheet, where nothing can be asked again.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -148,6 +149,24 @@ results.paper = NOISE.map((noise) => {
   }
   return { noise: noise.label, slip: noise.slip, withBug: summarize(bug), noBug: summarize(none) };
 });
+
+// 7. Two rules at once: the first rule wherever it gives a wrong answer, otherwise the second
+results.twoRules = [NOISE[0], NOISE[2]].map((noise) => {
+  const r = { noise: noise.label, slip: noise.slip, sessions: 0, oneOfTheTwo: 0, another: 0, abstained: 0, missed: 0 };
+  for (const pack of PACKS) for (const a of pack.bugs) for (const b of pack.bugs) if (a !== b) for (let i = 0; i < Math.ceil(N / 10); i++) {
+    const both = { ...pack, bugs: [{ ...a, id: 'both', apply: (item: any) => { const x = a.apply(item); return x === null || x === pack.correct(item) ? b.apply(item) : x; } }] };
+    const seed = 30_000 + i * 31 + a.id.length * 7 + b.id.length;
+    const s = fresh(pack, {});
+    s.config = { ...s.config, seed };
+    const rng = makeRng(seed);
+    for (let step = nextItem(s); step; step = nextItem(s)) submit(s, step, simulateAnswer(both, { bugId: 'both', slip: noise.slip, lucky: noise.lucky }, step.item, rng));
+    const st = status(s);
+    r.sessions++;
+    if (st.state === 'diagnosed') { if (st.hypothesisId === a.id || st.hypothesisId === b.id) r.oneOfTheTwo++; else r.another++; }
+    else if (st.state === 'mastery') r.missed++; else r.abstained++;
+  }
+  return { ...r, oneOfTheTwoPct: pct(r.oneOfTheTwo, r.sessions), anotherPct: pct(r.another, r.sessions), abstainedPct: pct(r.abstained, r.sessions), missedPct: pct(r.missed, r.sessions) };
+});
 results.runtimeSeconds = r1((Date.now() - t0) / 1000);
 
 // Write outputs ---------------------------------------------------------------------------
@@ -194,5 +213,7 @@ for (const s of results.strictness) md += `| ${s.sensitivityTemplates} types | $
 md += `\nThe default is ${d.sensitivityTemplates} and ${d.specificityControls}.\n`;
 md += `\n## 6. Paper worksheets\n\nThe same kinds of students on a fixed ${WORKSHEET_SIZE}-question sheet (ten different sheets per skill). Nothing can be asked again and no prediction can be sealed, so a result from paper is weaker evidence than a live check.\n\n| Student noise | Named correctly | Named wrongly | No answer | No-bug students called secure | False alarm | No answer |\n|---|---|---|---|---|---|---|\n`;
 for (const p of results.paper) md += `| ${p.noise} | ${p.withBug.rightPct}% | ${p.withBug.wrongPct}% | ${p.withBug.abstainPct}% | ${p.noBug.rightPct}% | ${p.noBug.wrongPct}% | ${p.noBug.abstainPct}% |\n`;
+md += `\n## 7. Two rules at once\n\nThe engine looks for one rule. Here a student holds two rules from the same skill: every ordered pair, the first rule wherever it gives a wrong answer, otherwise the second. Naming one of the two is true but incomplete: the other one goes unreported.\n\n| Student noise | Named one of the two | Named another rule | Abstained | Called secure |\n|---|---|---|---|---|\n`;
+for (const p of results.twoRules) md += `| ${p.noise} | ${p.oneOfTheTwoPct}% | ${p.anotherPct}% | ${p.abstainedPct}% | ${p.missedPct}% |\n`;
 writeFileSync(join(here, 'RESULTS.md'), md);
 console.log(md);
