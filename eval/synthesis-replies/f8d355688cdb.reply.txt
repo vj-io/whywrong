@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Multiplies bottoms but leaves tops unchanged",
+      "description": "Multiplies the denominators to make a common denominator, then adds or subtracts the original numerators without converting them.",
+      "studentVoice": "I times the bottom numbers together, then I just add or take away the top numbers.",
+      "code": "const { a, b, c, d, op } = item.data; return h.frac(op === '+' ? a + c : a - c, b * d);"
+    }
+  ]
+}

@@ -55,6 +55,18 @@ for (const [key, state, text] of [['asha', 'diagnosed', 'Adds tops and adds bott
   });
 }
 
+test('demo zoya: a recorded rule is tested, goes on trial and is confirmed on fresh questions', async ({ page }) => {
+  await page.goto('/check?demo=zoya');
+  await page.getByRole('button', { name: 'Skip to result' }).click();
+  await page.getByRole('button', { name: 'Look for a new rule' }).click();
+  await expect(page.getByTestId('candidates')).toContainText('Recorded from a real run on 2026-12-24 (claude-sonnet-5-6, Claude Code subagents)');
+  await expect(page.getByTestId('candidates')).toContainText('Gives 3 of 3 wrong answers');
+  await page.getByRole('button', { name: 'Continue the check' }).click();
+  await expect(page.getByTestId('result')).toHaveAttribute('data-state', 'diagnosed', { timeout: 60_000 });
+  await expect(page.getByTestId('result')).toContainText('Multiplies instead of adding fractions');
+  await expect(page.getByTestId('result')).toContainText(/not (yet )?reviewed by a teacher/i);
+});
+
 test('typing the rule by hand reaches a diagnosis; the fingerprint verifies; reload keeps it', async ({ page }) => {
   await page.goto('/check');
   await page.getByRole('button', { name: /Adding and subtracting fractions/ }).click();

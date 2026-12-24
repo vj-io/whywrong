@@ -1,0 +1,8 @@
+{
+  "recovered": 18,
+  "total": 20,
+  "model": "claude-sonnet-5-6",
+  "via": "Claude Code subagents",
+  "date": "2026-12-24",
+  "notes": "One run, not repeated. The students made no slips, and the rules are published ones the model has probably read about. In the other 5 of 25 sessions the engine did not ask for a new rule."
+}

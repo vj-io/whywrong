@@ -29,8 +29,9 @@ About 50,000 **simulated** sessions, reproducible with `npm run eval`. Each simu
 | Misconception hidden from the library | abstained 96.5%, named a wrong one 2.7%, missed it 0.8% |
 | Students with no misconception wrongly given one | 0% to 0.2% |
 | Sealed predictions that came true, 10% slips | 84.8% |
+| Rule hidden from the library, then rediscovered by a language model | 18 of 20 |
 
-<!-- synthesis -->
+The last row is one run with `claude-sonnet-5-6` through Claude Code, on students who make no slips. The model's replies are saved, so `npm run eval:synthesis -- --replies eval/synthesis-replies --via "Claude Code subagents" --model claude-sonnet-5-6` scores them again: [eval/SYNTHESIS.md](eval/SYNTHESIS.md).
 
 Every table: [eval/RESULTS.md](eval/RESULTS.md).
 
