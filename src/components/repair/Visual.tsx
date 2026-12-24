@@ -55,11 +55,11 @@ function NumberLine({ marks, alt, step }: { marks: [string, number, string][]; a
       <div className="grid grid-cols-[6.5rem_1fr] gap-4">
         <span />
         <div className="relative h-7 border-t-2 border-ink">
-          {ticks.map((t, i) => (
+          {ticks.map((t) => (
             <span key={t} className="absolute top-0 -translate-x-1/2 text-center text-xs" style={{ left: at(t) }}>
               <span className="mx-auto block h-2 w-px bg-ink" />
               {/* Only every few labels where they would touch on a phone. */}
-              <span className={i % Math.ceil(ticks.length / 7) ? 'invisible sm:visible' : ''}>{minus(t)}</span>
+              <span className={Math.round(t / step) % Math.ceil(ticks.length / 7) ? 'invisible sm:visible' : ''}>{minus(t)}</span>
             </span>
           ))}
         </div>

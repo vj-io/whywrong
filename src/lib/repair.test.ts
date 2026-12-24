@@ -33,7 +33,7 @@ describe('visual examples', () => {
 });
 
 describe('re-test', () => {
-  const textOf = (t: (typeof RULES)[number]['text']) => `${t.conflict} ${t.idea}`;
+  const textOf = (t: (typeof RULES)[number]['text']) => `${t.mirror} ${t.conflict} ${t.idea} ${t.teacherMove}`;
   it.each(RULES)('$id gets three fresh questions, for live and paper checks', ({ pack, bug, text }) => {
     for (const seed of [1, 7, 42]) {
       const live = newRecord({ packId: pack.id, seed });

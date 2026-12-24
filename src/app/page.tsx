@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { SUMS } from '@/components/landing/example';
 import { SealedExample } from '@/components/landing/SealedExample';
 import { MathText } from '@/components/Maths';
+import { PACKS } from '@/engine';
+import { WORKSHEET_SIZE } from '@/lib/worksheet';
 
 export default function Home() {
   return (
@@ -52,7 +54,7 @@ export default function Home() {
         </div>
         <div className="max-w-prose space-y-3">
           <h2 className="text-2xl">It works on paper</h2>
-          <p>Print ten questions and hand them out. Then photograph the sheets or type the answers. You get a list of who is using which rule, and one ten-minute activity for each group.</p>
+          <p>Print {WORKSHEET_SIZE} questions and hand them out. Then photograph the sheets or type the answers. You get a list of who is using which rule, and one ten-minute activity for each group.</p>
           <p className="flex flex-wrap gap-x-6">
             <Link className="link inline-flex min-h-11 items-center" href="/worksheet">Print a worksheet</Link>
             <Link className="link inline-flex min-h-11 items-center" href="/class">See a sample class</Link>
@@ -60,7 +62,7 @@ export default function Home() {
         </div>
       </section>
 
-      <p className="max-w-prose">What it can&rsquo;t do yet: it has only been tested on simulated students, it knows five skills, and it reads final answers, not working. <Link className="link" href="/evidence#limits">See every limit</Link>.</p>
+      <p className="max-w-prose">What it can&rsquo;t do yet: it has only been tested on simulated students, it knows {PACKS.length} skills, and it reads final answers, not working. <Link className="link" href="/evidence#limits">See every limit</Link>.</p>
     </div>
   );
 }

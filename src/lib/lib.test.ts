@@ -85,7 +85,7 @@ describe('store', () => {
   beforeEach(() => vi.unstubAllGlobals());
   it('keeps good records and drops damaged ones without throwing', async () => {
     const good = await play(newRecord({ packId: 'integers', seed: 2 }), null);
-    const parsed = parseStore(JSON.stringify({ version: 1, students: [{ id: 'a', label: 'R.K.' }, 5], records: [good, { ...good, packId: 'nope' }, { ...good, log: [{ itemId: 'x', answer: 'zz' }] }, null] }));
+    const parsed = parseStore(JSON.stringify({ version: 1, students: [{ id: 'a', label: 'R.K.' }, 5], records: [good, { ...good, packId: 'nope' }, { ...good, repair: { result: 'repaired_for_now' } }, { ...good, log: [{ itemId: 'x', answer: 'zz' }] }, null] }));
     expect(parsed.records).toEqual([JSON.parse(JSON.stringify(good))]);
     expect(parsed.students).toHaveLength(1);
     for (const bad of [null, '', '{', '[]', '{"version":2}', 'null']) expect(parseStore(bad).records).toEqual([]);

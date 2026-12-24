@@ -13,7 +13,7 @@ import { AnswerInput } from '../AnswerInput';
 import { AnswerText, ItemPrompt, ItemText, MathText } from '../Maths';
 import { Visual } from './Visual';
 
-interface Text { mirror: string; conflict: string; idea: string; teacherMove: string }
+interface Text { mirror: string; conflict: string; idea: string; teacherMove: string; example?: { prompt?: string } }
 const LIBRARY = interventions as unknown as Record<string, Text & { visual: string }>;
 const RESULT = {
   repaired_for_now: 'Repaired for now. Check again in a few days.',
@@ -162,7 +162,7 @@ function Repair({ record, session, bug, student }: { record: SessionRecord; sess
       )}
 
       {text !== undefined && name === 'Re-test' && (
-        <Retest record={record} session={session} bug={bug} shown={text ? `${text.conflict} ${text.idea}` : ''} />
+        <Retest record={record} session={session} bug={bug} shown={text ? [text.mirror, text.conflict, text.idea, text.teacherMove, text.example?.prompt].join(' ') : ''} />
       )}
 
       {!student && text && (

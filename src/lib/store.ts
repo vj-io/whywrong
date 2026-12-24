@@ -20,7 +20,8 @@ function validRecord(r: unknown): r is SessionRecord {
     && (r.mode === 'live' || r.mode === 'batch')
     && okLog(r.log) && Array.isArray(r.predictions) && r.predictions.every((p) => isObj(p) && okAnswer(p.answer) && okAnswer(p.actual))
     && Array.isArray(r.synthesized) && r.synthesized.every((s) => isObj(s) && typeof s.id === 'string' && isObj(s.table))
-    && isObj(r.outcome) && typeof r.outcome.state === 'string';
+    && isObj(r.outcome) && typeof r.outcome.state === 'string'
+    && (r.repair === undefined || (isObj(r.repair) && okLog(r.repair.retest) && (r.repair.result === 'repaired_for_now' || r.repair.result === 'still_there')));
 }
 
 /** Read whatever is in storage. Anything damaged or from another version is dropped, never thrown on. */
