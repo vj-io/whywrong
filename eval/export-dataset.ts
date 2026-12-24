@@ -1,5 +1,5 @@
 // Export an engine-generated training/seed dataset: "here are a student's answers -> what rule are they following?"
-// Used for the optional Adaption pipeline (docs/13) and as few-shot examples for rule synthesis.
+// Not used by the app; handy for training or evaluating another model.
 //   node eval/export-dataset.ts [rowsPerBug=20] > ../data/seed_dataset.jsonl
 // Every row is produced by running a library bug, so the labels are exact by construction.
 import { PACKS, makeRng } from '../src/engine/index.ts';
