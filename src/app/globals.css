@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* A classroom: limewashed wall, one slate board, a register on the teacher's desk.
+   Chalk colours carry meaning. White = structure. Orange = the rule under suspicion. Yellow = the student's hand. */
+@theme {
+  --color-wall: #edf0ea;
+  --color-dado: #d6ddd3;
+  --color-sheet: #ffffff;
+  --color-ink: #14211c;
+  --color-ink-soft: #46554d;
+  --color-line: #c3ccc3;
+  --color-slate: #1f3a30;
+  --color-slate-deep: #162a22;
+  --color-slate-line: #3f5d50;
+  --color-chalk: #f4f3ea;
+  --color-chalk-soft: #bccbc1;
+  --color-suspect: #ffa45c;
+  --color-suspect-ink: #9c3d08;
+  --color-hand: #ffe08a;
+  --color-match: #1c6845;
+  --color-match-chalk: #a5e3bd;
+  --color-unsure: #7a4d00;
+  --color-unsure-bg: #fff3d1;
+  --color-wood: #7d5232;
+  --color-wood-deep: #5d3b22;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-mono: var(--font-atkinson-mono), ui-monospace, monospace;
+  --font-hand: var(--font-kalam), cursive;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-wall); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.55; }
+  h1, h2, h3 { line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role="button"], summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #1d6fb8; outline-offset: 3px; border-radius: 4px; }
+  .board :focus-visible, .on-slate :focus-visible { outline-color: var(--color-hand); }
+}
+
+@layer components {
+  /* The board: the one bold object on every main screen. */
+  .board {
+    background-color: var(--color-slate);
+    background-image:
+      radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.055), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--color-chalk);
+    border: 10px solid var(--color-wood);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--color-wood-deep), 0 1px 0 var(--color-wood-deep), 0 14px 28px -18px rgb(20 33 28 / 0.55);
+  }
+  .tray { background: var(--color-wood); border-top: 3px solid var(--color-wood-deep); }
+  .sheet { background: var(--color-sheet); border: 1px solid var(--color-line); border-radius: 6px; }
+  .hand { font-family: var(--font-hand); font-weight: 400; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .6rem 1.2rem; border-radius: 6px; font-weight: 700; text-align: center; transition: background-color .15s, transform .1s; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .55; }
+  /* On the wall */
+  .btn-primary { background: var(--color-slate); color: var(--color-chalk); }
+  .btn-primary:hover:not(:disabled) { background: var(--color-slate-deep); }
+  .btn-quiet { border: 2px solid var(--color-ink-soft); color: var(--color-ink); background: transparent; }
+  .btn-quiet:hover:not(:disabled) { background: var(--color-dado); }
+  /* On the slate */
+  .btn-chalk { background: var(--color-suspect); color: var(--color-ink); }
+  .btn-chalk:hover:not(:disabled) { background: #ffb87f; }
+  .btn-chalk-quiet { border: 2px solid var(--color-chalk-soft); color: var(--color-chalk); }
+  .btn-chalk-quiet:hover:not(:disabled) { background: var(--color-slate-line); }
+  .link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .link:hover { text-decoration-thickness: 3px; }
+}
+
+/* The signature move: a prediction is written on the rear board, the front board covers it,
+   and the front board slides up once the student has answered. */
+.slide-cover { transition: transform .7s cubic-bezier(.3, .9, .3, 1); }
+.slide-open .slide-cover { transform: translateY(-101%); }
+.belief-bar { transition: width .3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+}

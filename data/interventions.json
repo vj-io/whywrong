@@ -1,0 +1,178 @@
+{
+  "_about": "One pre-written intervention per library bug, so the fix flow works with no language model. mirror = the student's own rule said back to them kindly. conflict = a case the student can check where that rule gives an answer they will reject. idea = the correct idea. teacherMove = a ten-minute small-group activity. visual = which built-in diagram to show. Every conflict example has been checked against the engine's bug procedures.",
+  "frac.add_across": {
+    "mirror": "You add the top numbers together and add the bottom numbers together.",
+    "conflict": "Try your rule on 1/2 + 1/2. It gives 2/4, which is the same as 1/2. Half a roti plus half a roti cannot still be half a roti.",
+    "idea": "The bottom number names the size of the piece. You can only count pieces together when they are the same size. Make the bottoms match first, then add only the tops.",
+    "teacherMove": "Give each pair two paper strips of equal length. Fold one into halves and one into thirds. Ask them to show 1/2 + 1/3 by laying pieces end to end, then find a folding (sixths) that measures both pieces exactly.",
+    "visual": "fraction_bars"
+  },
+  "frac.add_tops_keep_bigger_bottom": {
+    "mirror": "You add the tops and keep the bigger bottom number.",
+    "conflict": "With your rule 1/2 + 1/4 = 2/4, which equals 1/2. You started with 1/2 and added something to it, so the answer has to be more than 1/2.",
+    "idea": "Both fractions must be cut into the same size pieces before you add. 1/2 is the same as 2/4, so 2/4 + 1/4 = 3/4. When the bottom changes, the top changes with it.",
+    "teacherMove": "Draw a rectangle split into halves and another split into quarters. Have students shade 1/2 and 1/4, then redraw the half as quarters and count the shaded pieces.",
+    "visual": "fraction_bars"
+  },
+  "frac.add_tops_keep_first_bottom": {
+    "mirror": "You add the tops and keep the bottom number of the first fraction.",
+    "conflict": "Your rule says 1/4 + 1/2 = 2/4, but 1/2 + 1/4 = 2/2, which is 1. Adding the same two fractions in a different order cannot change the total.",
+    "idea": "Order does not matter in addition, so the rule cannot depend on which fraction comes first. Rename both fractions with the same bottom, then add the tops: 1/4 + 2/4 = 3/4.",
+    "teacherMove": "Write 1/4 + 1/2 and 1/2 + 1/4 side by side. Let the group apply their rule to both, notice the clash, then settle it with fraction strips.",
+    "visual": "fraction_bars"
+  },
+  "frac.multiply_bottoms_add_tops": {
+    "mirror": "You multiply the bottoms to get a common bottom, then add the tops as they are.",
+    "conflict": "With your rule 1/2 + 1/3 = 2/6, which is 1/3. You added 1/2 to 1/3 and got 1/3 back.",
+    "idea": "Changing the bottom changes the size of the pieces, so the number of pieces on top has to change too. 1/2 = 3/6 and 1/3 = 2/6, so the sum is 5/6. Whatever you multiply the bottom by, multiply the top by the same number.",
+    "teacherMove": "Use a 2 by 3 grid. Shade one half (3 squares) and, in another colour, one third (2 squares). Count shaded squares out of 6 and link each count to 'times 3' and 'times 2'.",
+    "visual": "fraction_bars"
+  },
+  "frac.lcd_keep_tops": {
+    "mirror": "You find the smallest bottom both fractions share, then add the tops as they are.",
+    "conflict": "With your rule 1/4 + 1/6 = 2/12, which is 1/6. You added 1/4 to 1/6 and ended up with 1/6.",
+    "idea": "Finding 12 is the right first step. Now rename each fraction with that bottom: 1/4 = 3/12 and 1/6 = 2/12. Then add the tops: 5/12.",
+    "teacherMove": "Praise the common bottom, then ask 'how many twelfths is one quarter?' using a strip folded into twelfths. Repeat for one sixth, then add.",
+    "visual": "fraction_bars"
+  },
+  "frac.multiply_instead_of_add": {
+    "mirror": "You multiply the tops and multiply the bottoms.",
+    "conflict": "With your rule 1/2 + 1/2 = 1/4. Two halves make a whole, not a quarter. Adding should make the amount bigger, not smaller.",
+    "idea": "Top times top and bottom times bottom is the rule for multiplying fractions. For adding, make the bottoms the same and add the tops.",
+    "teacherMove": "Sort six cards (three '+' problems, three '×' problems) into two piles and say in words what each sign asks for: 'put together' versus 'a part of a part'.",
+    "visual": "fraction_bars"
+  },
+  "dec.longer_is_larger": {
+    "mirror": "You read the digits after the point as a whole number, so more digits looks bigger.",
+    "conflict": "With your rule 0.25 beats 0.5, because 25 is more than 5. But 0.5 of a metre is 50 cm and 0.25 of a metre is only 25 cm.",
+    "idea": "Compare place by place from the left: tenths first, then hundredths. You can write zeros on the end without changing the number: 0.5 = 0.50, and 50 hundredths beats 25 hundredths.",
+    "teacherMove": "Have students mark 0.5 m and 0.25 m on a metre stick or a drawn number line from 0 to 1, then write both with two decimal places.",
+    "visual": "place_value"
+  },
+  "dec.shorter_is_larger": {
+    "mirror": "You pick the decimal with fewer digits, because tenths are bigger pieces than hundredths.",
+    "conflict": "With your rule 0.3 beats 0.75. But 0.3 of a metre is 30 cm and 0.75 of a metre is 75 cm.",
+    "idea": "Tenths are bigger pieces, but you also have to count how many pieces there are. Line the numbers up by place: 0.30 and 0.75. Compare the tenths first: 7 tenths beats 3 tenths.",
+    "teacherMove": "Shade 0.3 and 0.75 on two hundred-square grids. Ask which has more shaded, then read each as tenths and hundredths.",
+    "visual": "place_value"
+  },
+  "dec.ignores_zero_after_point": {
+    "mirror": "You skip a zero that comes straight after the point.",
+    "conflict": "With your rule 0.07 is the same as 0.7. But 0.7 of a metre is 70 cm and 0.07 of a metre is only 7 cm.",
+    "idea": "Every place after the point has a job. The first place counts tenths. A zero there means 'no tenths', and it pushes the 7 into the hundredths place, which makes it ten times smaller.",
+    "teacherMove": "Use a place-value chart with columns ones, tenths, hundredths. Write 0.7 and 0.07 in the chart and read each aloud as '7 tenths' and '7 hundredths'.",
+    "visual": "place_value"
+  },
+  "dec.reciprocal_thinking": {
+    "mirror": "You treat the digits after the point like the bottom of a fraction, so a bigger number there means a smaller amount.",
+    "conflict": "With your rule 0.3 beats 0.4. But 0.3 of a metre is 30 cm and 0.4 of a metre is 40 cm.",
+    "idea": "0.3 does not mean 1/3. It means 3 tenths, and 0.4 means 4 tenths. Four pieces of the same size is more than three.",
+    "teacherMove": "Put 1/3 and 0.3 on the same number line and show they are different points. Then count in tenths along the line: 0.1, 0.2, 0.3, 0.4.",
+    "visual": "number_line"
+  },
+  "sub.smaller_from_larger": {
+    "mirror": "In each column you take the smaller digit from the bigger one, whichever is on top.",
+    "conflict": "Try 52 − 17 your way: you get 45. Now check by adding back: 45 + 17 = 62, not 52.",
+    "idea": "The top number is what you have and the bottom is what you take away. If the top digit is too small, trade one ten for ten ones first: 52 becomes 4 tens and 12 ones. Then 12 − 7 = 5 and 4 − 1 = 3.",
+    "teacherMove": "Build 52 with bundles of ten sticks and loose sticks. Ask a student to take away 17. They will have to break a bundle; record that as the trade on paper.",
+    "visual": "place_value_blocks"
+  },
+  "sub.borrow_no_decrement": {
+    "mirror": "When the top digit is too small you make it ten bigger, but the next column stays the same.",
+    "conflict": "52 − 17 your way gives 45. Check by adding back: 45 + 17 = 62. Ten extra has appeared from nowhere.",
+    "idea": "The ten you borrow has to come from somewhere. Trading one ten for ten ones means the tens column goes down by one: 5 tens become 4 tens.",
+    "teacherMove": "With bundles of ten, act out the trade: one bundle is opened into ten loose sticks, so one bundle fewer remains. Students cross out and rewrite the tens digit as they do it.",
+    "visual": "place_value_blocks"
+  },
+  "sub.borrow_across_zero": {
+    "mirror": "When the next column is 0, you borrow from the column after it and leave the 0 as it is.",
+    "conflict": "403 − 216 your way gives 97. Check by adding back: 97 + 216 = 313, not 403.",
+    "idea": "You cannot jump over the zero. Trade one hundred for ten tens first, so the 0 becomes 10. Then trade one of those tens for ten ones, so the 10 becomes 9. 403 is the same as 3 hundreds, 9 tens and 13 ones.",
+    "teacherMove": "Build 403 with hundred-squares and loose ones only. To get more ones, students must first open a hundred into ten tens, then open one ten. Record each trade.",
+    "visual": "place_value_blocks"
+  },
+  "sub.zero_minus_n_is_n": {
+    "mirror": "When the top digit is 0, you write down the bottom digit.",
+    "conflict": "408 − 132 your way gives 336. Check by adding back: 336 + 132 = 468, not 408.",
+    "idea": "0 − 3 is not 3. If you have no tens and need to take 3 tens away, trade one hundred for ten tens first. Then 10 − 3 = 7 and the hundreds go down by one.",
+    "teacherMove": "Ask 'I have no pencils. Can I give you 3?' Then build 408 with blocks and find where the tens can come from.",
+    "visual": "place_value_blocks"
+  },
+  "sub.zero_minus_n_is_zero": {
+    "mirror": "When the top digit is 0, you write 0 because there is nothing to take from.",
+    "conflict": "408 − 132 your way gives 306. Check by adding back: 306 + 132 = 438, not 408.",
+    "idea": "You are right that you cannot take 3 tens from no tens, so go and get some: trade one hundred for ten tens. Then 10 − 3 = 7 and the hundreds go down by one.",
+    "teacherMove": "Build 408 with blocks. Agree there are no tens to take, then ask where tens could come from. Open a hundred and record the trade.",
+    "visual": "place_value_blocks"
+  },
+  "int.subtract_negative_as_subtract": {
+    "mirror": "You treat 'minus a negative' as plain taking away.",
+    "conflict": "Follow the pattern: 5 − 2 = 3, 5 − 1 = 4, 5 − 0 = 5. Each answer goes up by one. Your rule says 5 − (−1) = 4, which breaks the pattern. It should be 6.",
+    "idea": "Subtracting a negative moves you up the number line. Taking away a debt leaves you better off: 5 − (−3) = 5 + 3 = 8.",
+    "teacherMove": "Write the pattern 5 − 3, 5 − 2, 5 − 1, 5 − 0 on the board with answers, then let the group continue it to 5 − (−1), 5 − (−2), 5 − (−3).",
+    "visual": "number_line"
+  },
+  "int.add_sizes_keep_bigger_sign": {
+    "mirror": "You add the two sizes together and use the sign of the bigger number.",
+    "conflict": "With your rule −3 + 5 = 8. But if it is −3 degrees and it warms up by 5 degrees, it cannot be 8 degrees. Count up from −3: you pass zero and land on 2.",
+    "idea": "When the signs are different the numbers pull in opposite directions, so find the difference between the sizes: 5 − 3 = 2. The answer takes the sign of the bigger size.",
+    "teacherMove": "Walk a floor number line. Start at −3, face the positive direction and take 5 steps. Repeat with −7 + 2 and predict before walking.",
+    "visual": "number_line"
+  },
+  "int.two_negatives_make_positive": {
+    "mirror": "You use 'two negatives make a positive' when you add.",
+    "conflict": "With your rule (−4) + (−3) = 7. But owing 4 and then owing 3 more cannot leave you with 7 in your hand.",
+    "idea": "'Two negatives make a positive' is a rule for multiplying. Adding two negatives takes you further below zero: (−4) + (−3) = −7.",
+    "teacherMove": "Use a debts story or a floor number line: start at −4 and move 3 more steps in the negative direction. Contrast with (−4) × (−3) only to say 'that rule belongs there'.",
+    "visual": "number_line"
+  },
+  "int.no_negative_results": {
+    "mirror": "When the second number is bigger you turn the subtraction around.",
+    "conflict": "With your rule 3 − 8 and 8 − 3 are both 5. But if it is 3 degrees and the temperature drops by 8 degrees, it is not 5 degrees.",
+    "idea": "You can take a bigger number from a smaller one. You just go past zero: 3 − 8 = −5.",
+    "teacherMove": "On a thermometer drawing, start at 3 and count down 8. Then compare 8 − 3 and 3 − 8 on the same number line.",
+    "visual": "number_line"
+  },
+  "int.detached_minus": {
+    "mirror": "You set the first minus sign aside, subtract the two numbers, then put the minus back.",
+    "conflict": "With your rule −5 − 3 = −2. But start at −5 and go down 3 more: you move further from zero, not closer.",
+    "idea": "The minus belongs to the 5. Start at −5 and take away 3 more: −5 − 3 = −8.",
+    "teacherMove": "On a number line, mark −5 and ask which way 'take away 3' moves. Then compare −5 − 3 with −(5 − 3) and name the difference: one has brackets, one does not.",
+    "visual": "number_line"
+  },
+  "ord.left_to_right": {
+    "mirror": "You work it out in the order it is written.",
+    "conflict": "With your rule 2 + 3 × 4 = 20, but 3 × 4 + 2 = 14. Swapping the two sides of an addition should not change the answer.",
+    "idea": "Multiplication and division are done before addition and subtraction, wherever they sit. 2 + 3 × 4 means 2 plus three fours: 2 + 12 = 14.",
+    "teacherMove": "Turn 2 + 3 × 4 into a story: 2 loose pencils and 3 boxes of 4. Count them. Then write the story for (2 + 3) × 4 and see that it is different.",
+    "visual": "expression_tree"
+  },
+  "ord.addition_before_subtraction": {
+    "mirror": "You do all the adding first, then the subtracting.",
+    "conflict": "With your rule 10 − 3 + 2 = 5. But if you have 10, spend 3 and then earn 2, you have 9.",
+    "idea": "Addition and subtraction are equal partners. Do them left to right: 10 − 3 = 7, then 7 + 2 = 9. The letters in PEMDAS or BODMAS name them as one step, not two.",
+    "teacherMove": "Act 10 − 3 + 2 with counters as a money story. Then rewrite the mnemonic on the board with AS bracketed together as a single step.",
+    "visual": "expression_tree"
+  },
+  "ord.multiplication_before_division": {
+    "mirror": "You do all the multiplying first, then the dividing.",
+    "conflict": "With your rule 24 ÷ 4 × 2 = 3. But sharing 24 sweets among 4 children gives 6 each, and doubling that gives 12.",
+    "idea": "Multiplication and division are equal partners. Do them left to right: 24 ÷ 4 = 6, then 6 × 2 = 12.",
+    "teacherMove": "Share 24 counters into 4 groups, then double one group. Rewrite the mnemonic with MD bracketed together as a single step.",
+    "visual": "expression_tree"
+  },
+  "ord.addition_first": {
+    "mirror": "You do the adding and subtracting first, then the multiplying.",
+    "conflict": "With your rule 2 × 3 + 4 = 14. But two boxes of 3 pencils plus 4 loose pencils is 10 pencils.",
+    "idea": "Multiplication comes before addition. 2 × 3 + 4 means two threes and then 4 more: 6 + 4 = 10.",
+    "teacherMove": "Draw the pencils: two boxes of 3 and 4 loose. Count. Then draw what 2 × (3 + 4) would look like and notice the brackets are what change the meaning.",
+    "visual": "expression_tree"
+  },
+  "ord.ignores_brackets": {
+    "mirror": "You multiply the first number in the bracket and then add the other one.",
+    "conflict": "With your rule 3 × (4 + 2) = 14. But 3 bags, each holding 4 apples and 2 oranges, hold 18 pieces of fruit.",
+    "idea": "Brackets mean 'this whole group'. 3 × (4 + 2) is 3 groups of 6, which is 18. It is also 3 × 4 plus 3 × 2.",
+    "teacherMove": "Draw 3 bags with 4 apples and 2 oranges each. Count the fruit two ways: 3 groups of 6, and 12 apples plus 6 oranges.",
+    "visual": "expression_tree"
+  }
+}

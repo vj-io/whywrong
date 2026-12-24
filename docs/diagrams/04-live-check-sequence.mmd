@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant S as Student
+  participant UI as UI
+  participant E as Engine (browser)
+  S->>UI: choose skill
+  UI->>E: createSession(pack, seed)
+  loop until status is no longer probing
+    UI->>E: nextItem()
+    E-->>UI: item, purpose, sealed prediction (if a bug is suspected)
+    UI->>UI: show hash(prediction + nonce) in the hood panel
+    S->>UI: answer
+    UI->>E: submit(step, answer)
+    UI->>UI: reveal prediction, mark hit or miss
+  end
+  UI->>E: status(), ranked(), evidenceFor()
+  E-->>UI: diagnosed, mastery, unmodeled or inconclusive
+  UI->>S: result, then repair flow

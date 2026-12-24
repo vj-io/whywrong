@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant T as Teacher
+  participant UI as UI
+  participant API as /api/scan
+  participant M as Vision model
+  participant E as Engine (browser)
+  T->>UI: choose skill
+  UI->>E: designWorksheet(pack, 10)
+  UI->>T: printable sheet with code
+  T->>UI: photo of a completed sheet
+  UI->>API: image + the 10 prompts
+  API->>M: transcribe what is written, do not correct it
+  M-->>API: answer and confidence per question
+  API-->>UI: answers
+  UI->>T: editable grid, unsure cells highlighted
+  T->>UI: confirm
+  UI->>E: diagnoseBatch(pack, responses)
+  E-->>UI: outcome per student
+  UI->>T: class view

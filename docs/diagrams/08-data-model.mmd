@@ -1,0 +1,67 @@
+classDiagram
+  class SkillPack {
+    +string id
+    +string name
+    +string gradeBand
+    +generate(seed, n) Item[]
+    +correct(item) Answer
+    +display(item, answer) string
+    +Bug[] bugs
+  }
+  class Item {
+    +string id
+    +string packId
+    +string template
+    +string prompt
+    +object data
+  }
+  class Bug {
+    +string id
+    +string name
+    +string description
+    +string studentVoice
+    +string source
+    +apply(item) Answer or null
+  }
+  class Hypothesis {
+    +string id
+    +string kind
+    +number prior
+    +boolean synthesized
+    +predict(item) Answer
+  }
+  class Session {
+    +SessionConfig config
+    +Item[] pool
+    +Hypothesis[] hyps
+    +Response[] log
+    +SealedPrediction[] predictions
+  }
+  class Response {
+    +Item item
+    +Answer answer
+  }
+  class SealedPrediction {
+    +string itemId
+    +string hypothesisId
+    +Answer answer
+    +number confidence
+    +boolean hit
+  }
+  class SessionRecord {
+    +string id
+    +string studentId
+    +string packId
+    +number seed
+    +string mode
+    +object outcome
+  }
+  SkillPack "1" --> "many" Bug
+  SkillPack "1" --> "many" Item : generates
+  Session "1" --> "1" SkillPack
+  Session "1" --> "many" Hypothesis
+  Session "1" --> "many" Response
+  Session "1" --> "many" SealedPrediction
+  Hypothesis "0..1" --> "1" Bug
+  Response "1" --> "1" Item
+  SessionRecord ..> Session : replays into

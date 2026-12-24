@@ -1,0 +1,17 @@
+stateDiagram-v2
+  [*] --> Explore
+  Explore --> Explore: no hypothesis above 0.70
+  Explore --> TestPrediction: a bug reaches 0.70 (suspect)
+  Explore --> Coverage: CORRECT reaches 0.50
+  TestPrediction --> Control: a sealed prediction came true
+  Control --> TestPrediction: more question types to try
+  TestPrediction --> Explore: suspect falls below 0.70
+  Control --> Explore: suspect falls below 0.70
+  Coverage --> SlipCheck: a wrong answer on some type
+  SlipCheck --> Coverage: two correct answers in a row on that type
+  Coverage --> Explore: CORRECT falls below 0.50
+  TestPrediction --> Done: all checks pass
+  Control --> Done: all checks pass
+  Coverage --> Done: every type covered, slips cleared
+  Explore --> Done: question limit, or errors nothing explains
+  Done --> [*]

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhyWrong diagrams</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #1F2A44; background: #FAF7F0; margin: 0; padding: 32px 20px 64px; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  p.lead { color: #5B6478; margin: 0 0 32px; }
+  section { background: #fff; border: 1px solid #E4DFD3; border-radius: 12px; padding: 20px 24px 24px; margin-bottom: 28px; }
+  h2 { font-size: 19px; margin: 0 0 4px; }
+  section p { color: #5B6478; margin: 0 0 16px; }
+  img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  code { background: #F1EDE3; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>WhyWrong diagrams</h1>
+  <p class="lead">Rendered from the <code>.mmd</code> sources in this folder. The same diagrams appear inline in the docs and render on GitHub.</p>
+
+  <section><h2>1. System architecture</h2><p>The engine runs in the browser. Three server routes exist only to call a language model.</p><img src="rendered/01-system-architecture.svg" alt="System architecture: browser with UI, engine and local storage; server routes for synthesis, scan and wording; a language model API"></section>
+  <section><h2>2. The diagnostic loop</h2><p>Hypothesise, predict, test. Abstain when nothing explains the errors.</p><img src="rendered/02-diagnostic-loop.svg" alt="Flowchart of the diagnostic loop from an answer through belief update, sealed prediction, checks, diagnosis, abstention and rule synthesis"></section>
+  <section><h2>3. How the next question is chosen</h2><p>The five purposes a question can have and how the engine moves between them.</p><img src="rendered/03-question-policy-states.svg" alt="State diagram: explore, test prediction, control, coverage, slip check, done"></section>
+  <section><h2>4. Live check</h2><p>Everything here happens on the device.</p><img src="rendered/04-live-check-sequence.svg" alt="Sequence diagram of a live check between student, UI and engine"></section>
+  <section><h2>5. Rule synthesis</h2><p>The model proposes; executed code decides. The browser receives prediction tables, never code.</p><img src="rendered/05-rule-synthesis-sequence.svg" alt="Sequence diagram of rule synthesis between UI, API route, language model and sandbox"></section>
+  <section><h2>6. Paper worksheet</h2><p>Design, print, photograph, confirm, diagnose.</p><img src="rendered/06-worksheet-scan-sequence.svg" alt="Sequence diagram of the worksheet scan flow"></section>
+  <section><h2>7. Screen map</h2><p>Every screen and how a visitor moves between them.</p><img src="rendered/07-screen-map.svg" alt="Flowchart of screens: landing, check, result, repair, worksheet, scan, class, evidence"></section>
+  <section><h2>8. Data model</h2><p>The engine's types and the record saved in the browser.</p><img src="rendered/08-data-model.svg" alt="Class diagram of SkillPack, Item, Bug, Hypothesis, Session, Response, SealedPrediction and SessionRecord"></section>
+  <section><h2>9. Build timeline</h2><p>Times in IST. The deadline is 26 Dec, 03:30.</p><img src="rendered/09-build-timeline.svg" alt="Gantt chart of the build plan from setup at 23:00 on 24 Dec to submission at 22:00 on 25 Dec"></section>
+</main>
+</body>
+</html>

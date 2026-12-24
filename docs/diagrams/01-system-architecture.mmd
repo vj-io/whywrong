@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph Browser["Browser: student or teacher device"]
+    UI["Next.js UI<br/>check, repair, class, evidence"]
+    ENG["Diagnostic engine<br/>packs, inference, session"]
+    STORE[("localStorage<br/>session records")]
+    UI <--> ENG
+    UI <--> STORE
+  end
+  subgraph Server["Vercel serverless routes: used only for model calls"]
+    SYN["/api/synthesize<br/>propose and verify rules"]
+    SCAN["/api/scan<br/>read a worksheet photo"]
+    EXP["/api/explain<br/>word a new rule"]
+    BOX["Rule sandbox<br/>syntax allowlist, time limit"]
+    SYN <--> BOX
+  end
+  LLM["Language model API<br/>Claude by default, Gemini as alternate"]
+  UI <-->|"answers in, prediction tables out"| SYN
+  UI -->|"photo"| SCAN
+  UI -->|"rule and evidence"| EXP
+  SYN --> LLM
+  SCAN --> LLM
+  EXP --> LLM

@@ -1,0 +1,419 @@
+[
+  {
+    "packId": "fractions",
+    "name": "Adding and subtracting fractions",
+    "gradeBand": "Grades 4–6",
+    "description": "Add or subtract two proper fractions with like or unlike denominators.",
+    "questionTypes": [
+      "like_add",
+      "like_sub",
+      "unlike_coprime_bigger_first_add",
+      "unlike_coprime_bigger_first_sub",
+      "unlike_coprime_smaller_first_add",
+      "unlike_coprime_smaller_first_sub",
+      "unlike_shared_factor_bigger_first_add",
+      "unlike_shared_factor_bigger_first_sub",
+      "unlike_shared_factor_smaller_first_add",
+      "unlike_shared_factor_smaller_first_sub"
+    ],
+    "bugs": [
+      {
+        "id": "frac.add_across",
+        "name": "Adds tops and adds bottoms",
+        "description": "Combines numerators and combines denominators separately, as if a fraction were two unrelated whole numbers.",
+        "studentVoice": "I add the top numbers together and add the bottom numbers together.",
+        "source": "Whole-number bias (Ni & Zhou, 2005); Ashlock, Error Patterns in Computation",
+        "example": {
+          "prompt": "3/9 + 4/9 = ?",
+          "studentAnswer": "7/18",
+          "correctAnswer": "7/9"
+        },
+        "showsOn": "72 of 80 pool items"
+      },
+      {
+        "id": "frac.add_tops_keep_bigger_bottom",
+        "name": "Adds tops, keeps the bigger bottom",
+        "description": "Adds or subtracts the numerators and copies the larger denominator without converting either fraction.",
+        "studentVoice": "I add the tops and use the bigger bottom number.",
+        "source": "Ashlock, Error Patterns in Computation",
+        "example": {
+          "prompt": "8/12 + 2/5 = ?",
+          "studentAnswer": "5/6",
+          "correctAnswer": "16/15"
+        },
+        "showsOn": "64 of 80 pool items"
+      },
+      {
+        "id": "frac.add_tops_keep_first_bottom",
+        "name": "Adds tops, keeps the first bottom",
+        "description": "Adds or subtracts the numerators and copies the first denominator.",
+        "studentVoice": "I add the tops and keep the bottom number of the first fraction.",
+        "source": "Ashlock, Error Patterns in Computation",
+        "example": {
+          "prompt": "8/12 + 2/5 = ?",
+          "studentAnswer": "5/6",
+          "correctAnswer": "16/15"
+        },
+        "showsOn": "64 of 80 pool items"
+      },
+      {
+        "id": "frac.multiply_bottoms_add_tops",
+        "name": "Multiplies bottoms but does not convert tops",
+        "description": "Finds a common denominator by multiplying the denominators, then adds the original numerators unchanged.",
+        "studentVoice": "I multiply the bottoms to get a common bottom, then add the tops.",
+        "source": "Common-denominator procedure applied to denominators only (Siegler et al., 2011)",
+        "example": {
+          "prompt": "8/12 + 2/5 = ?",
+          "studentAnswer": "1/6",
+          "correctAnswer": "16/15"
+        },
+        "showsOn": "61 of 80 pool items"
+      },
+      {
+        "id": "frac.lcd_keep_tops",
+        "name": "Uses the lowest common bottom but keeps the tops",
+        "description": "Finds the lowest common denominator correctly, then adds the original numerators without scaling them.",
+        "studentVoice": "I find the smallest number both bottoms go into, then add the tops.",
+        "source": "Equivalence not applied to numerators (Siegler et al., 2011)",
+        "example": {
+          "prompt": "8/12 + 2/5 = ?",
+          "studentAnswer": "1/6",
+          "correctAnswer": "16/15"
+        },
+        "showsOn": "63 of 80 pool items"
+      },
+      {
+        "id": "frac.multiply_instead_of_add",
+        "name": "Multiplies across instead of adding",
+        "description": "Applies the fraction multiplication procedure (top times top, bottom times bottom) to an addition problem.",
+        "studentVoice": "I multiply the tops and multiply the bottoms.",
+        "source": "Procedure confusion between fraction operations (Siegler et al., 2011)",
+        "example": {
+          "prompt": "3/9 + 4/9 = ?",
+          "studentAnswer": "4/27",
+          "correctAnswer": "7/9"
+        },
+        "showsOn": "40 of 80 pool items"
+      }
+    ]
+  },
+  {
+    "packId": "decimals",
+    "name": "Comparing decimals",
+    "gradeBand": "Grades 4–7",
+    "description": "Choose the largest of two or three decimals between 0 and 1.",
+    "questionTypes": [
+      "equal_length",
+      "equal_length_with_zero",
+      "largest_is_longest",
+      "largest_is_longest_with_zero",
+      "largest_is_shortest",
+      "largest_is_shortest_with_zero",
+      "largest_is_middle",
+      "largest_is_middle_with_zero"
+    ],
+    "bugs": [
+      {
+        "id": "dec.longer_is_larger",
+        "name": "Longer decimal is larger",
+        "description": "Reads the digits after the point as a whole number, so 0.45 beats 0.6 because 45 is more than 6.",
+        "studentVoice": "I look at the number after the dot. The bigger that number, the bigger the decimal.",
+        "source": "Whole-number rule (Resnick et al., 1989; Stacey & Steinle, Decimal Comparison Test)",
+        "example": {
+          "prompt": "Which is the largest?  0.381   0.4   0.334",
+          "studentAnswer": "0.381",
+          "correctAnswer": "0.4"
+        },
+        "showsOn": "34 of 80 pool items"
+      },
+      {
+        "id": "dec.shorter_is_larger",
+        "name": "Shorter decimal is larger",
+        "description": "Believes fewer decimal places means bigger pieces, so 0.6 beats 0.75 because tenths are bigger than hundredths.",
+        "studentVoice": "Tenths are bigger than hundredths, so the decimal with fewer digits is bigger.",
+        "source": "Fraction rule (Resnick et al., 1989; Stacey & Steinle)",
+        "example": {
+          "prompt": "Which is the largest?  0.49   0.54   0.5",
+          "studentAnswer": "0.5",
+          "correctAnswer": "0.54"
+        },
+        "showsOn": "40 of 80 pool items"
+      },
+      {
+        "id": "dec.ignores_zero_after_point",
+        "name": "Ignores zeros after the point",
+        "description": "Treats a zero right after the decimal point as if it were not there, so 0.07 is read as 0.7.",
+        "studentVoice": "The zero after the dot does not count, so I skip it.",
+        "source": "Zero rule (Resnick et al., 1989)",
+        "example": {
+          "prompt": "Which is the largest?  0.82   0.09   0.18",
+          "studentAnswer": "0.09",
+          "correctAnswer": "0.82"
+        },
+        "showsOn": "16 of 80 pool items"
+      },
+      {
+        "id": "dec.reciprocal_thinking",
+        "name": "Bigger digits mean a smaller decimal",
+        "description": "Treats the digits after the point like a denominator, so a larger number there means a smaller value: 0.3 beats 0.4.",
+        "studentVoice": "It works like fractions: the bigger the number after the dot, the smaller the piece.",
+        "source": "Reciprocal thinking (Stacey & Steinle, Decimal Comparison Test)",
+        "example": {
+          "prompt": "Which is the largest?  0.92   0.74   0.54",
+          "studentAnswer": "0.54",
+          "correctAnswer": "0.92"
+        },
+        "showsOn": "65 of 80 pool items"
+      }
+    ]
+  },
+  {
+    "packId": "subtraction",
+    "name": "Multi-digit subtraction",
+    "gradeBand": "Grades 2–4",
+    "description": "Subtract two- and three-digit whole numbers, including borrowing across zeros.",
+    "questionTypes": [
+      "no_borrow",
+      "borrow_ones",
+      "borrow_tens",
+      "borrow_twice",
+      "zero_tens",
+      "zero_tens_borrow_through",
+      "zero_ones",
+      "double_zero"
+    ],
+    "bugs": [
+      {
+        "id": "sub.smaller_from_larger",
+        "name": "Takes the smaller digit from the larger",
+        "description": "In every column subtracts the smaller digit from the larger one, whichever is on top, so never borrows.",
+        "studentVoice": "In each column I take the small number away from the big number.",
+        "source": "BUGGY \"Smaller-From-Larger\" (Brown & Burton, 1978)",
+        "example": {
+          "prompt": "894 − 268 = ?",
+          "studentAnswer": "634",
+          "correctAnswer": "626"
+        },
+        "showsOn": "69 of 80 pool items"
+      },
+      {
+        "id": "sub.borrow_no_decrement",
+        "name": "Borrows but forgets to take one away",
+        "description": "Adds ten to the column that needs it but does not reduce the next column.",
+        "studentVoice": "When the top is too small I make it ten bigger and carry on.",
+        "source": "BUGGY \"Borrow-No-Decrement\" (Brown & Burton, 1978)",
+        "example": {
+          "prompt": "894 − 268 = ?",
+          "studentAnswer": "636",
+          "correctAnswer": "626"
+        },
+        "showsOn": "69 of 80 pool items"
+      },
+      {
+        "id": "sub.borrow_across_zero",
+        "name": "Skips over zeros when borrowing",
+        "description": "When the next column is 0, borrows from the column after it but leaves the 0 unchanged instead of turning it into 9.",
+        "studentVoice": "If there is a zero next door I borrow from the number after it.",
+        "source": "BUGGY \"Borrow-Across-Zero\" (Brown & Burton, 1978; VanLehn, 1990)",
+        "example": {
+          "prompt": "403 − 216 = ?",
+          "studentAnswer": "97",
+          "correctAnswer": "187"
+        },
+        "showsOn": "19 of 80 pool items"
+      },
+      {
+        "id": "sub.zero_minus_n_is_n",
+        "name": "Zero take away N is N",
+        "description": "When the top digit is 0, writes the bottom digit instead of borrowing.",
+        "studentVoice": "Zero take away a number is just that number.",
+        "source": "BUGGY \"0-N=N\" (Brown & Burton, 1978)",
+        "example": {
+          "prompt": "408 − 132 = ?",
+          "studentAnswer": "336",
+          "correctAnswer": "276"
+        },
+        "showsOn": "30 of 80 pool items"
+      },
+      {
+        "id": "sub.zero_minus_n_is_zero",
+        "name": "Zero take away N is zero",
+        "description": "When the top digit is 0, writes 0 instead of borrowing.",
+        "studentVoice": "You cannot take anything away from zero, so I write zero.",
+        "source": "BUGGY \"0-N=0\" (Brown & Burton, 1978)",
+        "example": {
+          "prompt": "408 − 132 = ?",
+          "studentAnswer": "306",
+          "correctAnswer": "276"
+        },
+        "showsOn": "30 of 80 pool items"
+      }
+    ]
+  },
+  {
+    "packId": "integers",
+    "name": "Adding and subtracting negative numbers",
+    "gradeBand": "Grades 6–8",
+    "description": "Add or subtract two integers between −12 and 12.",
+    "questionTypes": [
+      "neg_minus_pos",
+      "pos_minus_neg",
+      "neg_minus_neg",
+      "neg_plus_pos",
+      "pos_plus_neg",
+      "pos_minus_bigger_pos",
+      "neg_plus_neg"
+    ],
+    "bugs": [
+      {
+        "id": "int.subtract_negative_as_subtract",
+        "name": "Ignores the double negative",
+        "description": "Treats subtracting a negative number as ordinary subtraction: 5 − (−3) becomes 5 − 3.",
+        "studentVoice": "Minus a negative is still taking away.",
+        "source": "Vlassis (2004), Making sense of the minus sign",
+        "example": {
+          "prompt": "7 − (−12) = ?",
+          "studentAnswer": "−5",
+          "correctAnswer": "19"
+        },
+        "showsOn": "23 of 80 pool items"
+      },
+      {
+        "id": "int.add_sizes_keep_bigger_sign",
+        "name": "Adds the sizes, keeps the sign of the bigger number",
+        "description": "When adding numbers with different signs, adds their sizes and gives the answer the sign of the number that looks bigger: −3 + 5 becomes 8.",
+        "studentVoice": "Adding always makes it more. I add the numbers and use the sign of the bigger one.",
+        "source": "Vlassis (2004); Bofferding (2014), Negative integer understanding",
+        "example": {
+          "prompt": "(−8) + 9 = ?",
+          "studentAnswer": "17",
+          "correctAnswer": "1"
+        },
+        "showsOn": "22 of 80 pool items"
+      },
+      {
+        "id": "int.two_negatives_make_positive",
+        "name": "Two negatives make a positive (when adding)",
+        "description": "Overextends the multiplication rule to addition: (−4) + (−3) becomes +7.",
+        "studentVoice": "Two negatives make a positive.",
+        "source": "Overgeneralised sign rule (Vlassis, 2004)",
+        "example": {
+          "prompt": "(−8) + (−10) = ?",
+          "studentAnswer": "18",
+          "correctAnswer": "−18"
+        },
+        "showsOn": "12 of 80 pool items"
+      },
+      {
+        "id": "int.no_negative_results",
+        "name": "Always takes the smaller from the larger",
+        "description": "Believes you cannot take a bigger number from a smaller one, so 3 − 8 is answered as 8 − 3.",
+        "studentVoice": "You cannot take 8 from 3, so I do 8 take away 3.",
+        "source": "Bofferding (2014); commutativity overgeneralised to subtraction",
+        "example": {
+          "prompt": "2 − 5 = ?",
+          "studentAnswer": "3",
+          "correctAnswer": "−3"
+        },
+        "showsOn": "12 of 80 pool items"
+      },
+      {
+        "id": "int.detached_minus",
+        "name": "Detaches the leading minus sign",
+        "description": "Sets the first minus sign aside, works out the rest, then puts the sign back: −5 − 3 becomes −(5 − 3) = −2.",
+        "studentVoice": "I do 5 take away 3 first, then put the minus back on.",
+        "source": "Detachment from the minus sign (Linchevski & Livneh, 1999; Vlassis, 2004)",
+        "example": {
+          "prompt": "(−8) − 1 = ?",
+          "studentAnswer": "−7",
+          "correctAnswer": "−9"
+        },
+        "showsOn": "11 of 80 pool items"
+      }
+    ]
+  },
+  {
+    "packId": "order",
+    "name": "Order of operations",
+    "gradeBand": "Grades 5–7",
+    "description": "Evaluate short expressions that mix +, −, × and ÷, with and without brackets.",
+    "questionTypes": [
+      "add_mul",
+      "mul_add",
+      "sub_add",
+      "sub_mul",
+      "div_mul",
+      "add_div",
+      "mul_add_mul",
+      "paren_mul",
+      "sub_add_mul"
+    ],
+    "bugs": [
+      {
+        "id": "ord.left_to_right",
+        "name": "Works strictly left to right",
+        "description": "Evaluates operations in the order they are written, ignoring that multiplication and division come first.",
+        "studentVoice": "I just work it out from left to right, like reading.",
+        "source": "Linchevski & Livneh (1999), Structure sense",
+        "example": {
+          "prompt": "7 + 2 × 6 = ?",
+          "studentAnswer": "54",
+          "correctAnswer": "19"
+        },
+        "showsOn": "44 of 80 pool items"
+      },
+      {
+        "id": "ord.addition_before_subtraction",
+        "name": "Does all addition before any subtraction",
+        "description": "Reads PEMDAS/BODMAS literally: addition has to be finished before subtraction, so 10 − 3 + 2 becomes 10 − 5.",
+        "studentVoice": "A comes before S, so I add first and then subtract.",
+        "source": "Literal mnemonic reading (Glidden, 2008; Linchevski & Livneh, 1999)",
+        "example": {
+          "prompt": "15 − 5 + 5 = ?",
+          "studentAnswer": "5",
+          "correctAnswer": "15"
+        },
+        "showsOn": "17 of 80 pool items"
+      },
+      {
+        "id": "ord.multiplication_before_division",
+        "name": "Does all multiplication before any division",
+        "description": "Reads PEMDAS literally: multiplication has to be finished before division, so 24 ÷ 4 × 2 becomes 24 ÷ 8.",
+        "studentVoice": "M comes before D, so I multiply first and then divide.",
+        "source": "Literal mnemonic reading (Glidden, 2008)",
+        "example": {
+          "prompt": "12 ÷ 2 × 3 = ?",
+          "studentAnswer": "2",
+          "correctAnswer": "18"
+        },
+        "showsOn": "9 of 80 pool items"
+      },
+      {
+        "id": "ord.addition_first",
+        "name": "Does addition and subtraction before multiplication",
+        "description": "Gives addition and subtraction priority over multiplication and division, so 2 × 3 + 4 becomes 2 × 7.",
+        "studentVoice": "I do the adding first because it is easier, then the times.",
+        "source": "Inverted precedence (Linchevski & Livneh, 1999)",
+        "example": {
+          "prompt": "7 + 2 × 6 = ?",
+          "studentAnswer": "54",
+          "correctAnswer": "19"
+        },
+        "showsOn": "53 of 80 pool items"
+      },
+      {
+        "id": "ord.ignores_brackets",
+        "name": "Ignores the brackets",
+        "description": "Drops the brackets and then applies the usual order, so 3 × (4 + 2) becomes 3 × 4 + 2.",
+        "studentVoice": "I times the first number, then add the other one.",
+        "source": "Partial distribution / bracket neglect (Booth & Koedinger, 2008)",
+        "example": {
+          "prompt": "2 × (4 + 4) = ?",
+          "studentAnswer": "12",
+          "correctAnswer": "16"
+        },
+        "showsOn": "9 of 80 pool items"
+      }
+    ]
+  }
+]

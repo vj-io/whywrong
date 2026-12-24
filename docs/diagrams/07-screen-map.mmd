@@ -1,0 +1,17 @@
+flowchart TD
+  L["/ Landing"] -->|Watch a demo student| C["/check (auto-play)"]
+  L -->|Try it yourself| P["/check (pick a skill)"]
+  L -->|For teachers| W["/worksheet"]
+  P --> C
+  C --> R["Result"]
+  R -->|misconception found| F["/repair"]
+  R -->|pattern not recognised| S["Find a new rule"]
+  S --> C
+  F --> RT["Re-test, 3 questions"]
+  RT --> D["Done: repaired for now / still there"]
+  W -->|print| SC["/scan"]
+  SC -->|photo or typed answers| G["Answer grid, confirm"]
+  G --> CL["/class"]
+  CL -->|open a student| R
+  L --> E["/evidence"]
+  R --> E

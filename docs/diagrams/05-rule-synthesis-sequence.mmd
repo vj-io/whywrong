@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant UI as UI
+  participant API as /api/synthesize
+  participant M as Language model
+  participant B as Sandbox
+  UI->>API: packId, seed, poolSize, log of (itemId, answer)
+  API->>API: regenerate pool, rebuild the items and correct answers
+  API->>M: skill description, item schema, helpers, the student's answers
+  M-->>API: up to 5 candidate rules as short functions
+  loop each candidate
+    API->>B: parse, check against allowlist
+    B-->>API: reject, or run on logged items
+    API->>API: scoreCandidate gives reproduced, contradicted, accepted
+    API->>B: if accepted, run on the whole pool
+  end
+  API-->>UI: candidates with fit scores and prediction tables
+  UI->>UI: addSynthesizedBug(tableBug), continue the check with sealed predictions

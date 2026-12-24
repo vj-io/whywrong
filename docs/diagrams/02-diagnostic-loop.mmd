@@ -1,0 +1,22 @@
+flowchart TD
+  A["Student answers a question"] --> B["Update belief over hypotheses<br/>no misconception, 25 rules, something else"]
+  B --> C{"Is a rule the leading suspect?"}
+  C -- "No" --> D["Explore<br/>ask the most informative question"]
+  D --> A
+  C -- "Yes" --> E["Seal a prediction<br/>hash of the exact wrong answer expected"]
+  E --> F["Student answers"]
+  F --> G{"Prediction came true?"}
+  G -- "No" --> B
+  G -- "Yes" --> H["Run the remaining checks<br/>same error on 4 question types<br/>correct answers on 3 control types"]
+  H --> I{"All six checks pass?"}
+  I -- "Not yet" --> A
+  I -- "Yes" --> J["Diagnosis with evidence table"]
+  B --> K{"Errors nothing explains?"}
+  K -- "Yes" --> L["Abstain: pattern not recognised"]
+  L --> M["Language model proposes rules as code"]
+  M --> N["Run each rule on the student's answers"]
+  N --> O{"Reproduces at least 75 percent?"}
+  O -- "No" --> P["Reject. Tell the teacher."]
+  O -- "Yes" --> Q["Add as a new suspect"]
+  Q --> E
+  J --> R["Repair: mirror, conflict, idea, re-test"]
