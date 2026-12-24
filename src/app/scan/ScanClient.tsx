@@ -142,10 +142,10 @@ function Entry({ packId, seed, items, onAgain }: { packId: string; seed: number;
                   <p className="text-lg"><span className="mr-2 text-ink-soft tabular-nums">{i + 1}.</span><ItemText item={item} /></p>
                   {c.read !== undefined && <p className="text-ink-soft">Read from the photo: {c.read ? <span className="text-ink">{c.read}</span> : 'nothing'}</p>}
                 </div>
-                <div className="space-y-1">
+                <div className="group space-y-1">
                   <input aria-label={`Answer to question ${i + 1}`} value={c.text} disabled={c.blank} autoComplete="off" maxLength={24} aria-invalid={bad}
                     onChange={(e) => change(i, { text: e.target.value, check: false })} className={`${FIELD} disabled:opacity-50`} />
-                  {bad && <p className="text-sm font-bold text-unsure">Not a number I can read.</p>}
+                  {bad && <p className="text-sm font-bold text-unsure group-focus-within:hidden">Not a number I can read.</p>}
                   <label className="flex min-h-11 items-center gap-2">
                     <input type="checkbox" className="size-5" checked={c.blank} onChange={(e) => change(i, { blank: e.target.checked, check: false })} />
                     Left blank
