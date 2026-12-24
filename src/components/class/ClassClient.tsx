@@ -71,7 +71,7 @@ export function ClassClient() {
 
       <Groups groups={groups.filter((g) => g.students.length > 1)} rows={rows} />
 
-      <section className="space-y-3">
+      <section className="space-y-3 print:break-before-page">
         <h2 className="text-2xl">Every student</h2>
         <div className="sheet overflow-x-auto print:overflow-visible" tabIndex={0} role="region" aria-label="All checks">
           <table className="w-full min-w-[44rem] text-left print:min-w-0 print:text-sm">

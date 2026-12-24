@@ -38,7 +38,7 @@ export function ScanClient() {
         <h1 className="text-3xl sm:text-4xl">Scan worksheets</h1>
         <p>Enter the code printed on the sheet, then add one student at a time.</p>
       </div>
-      <section className="board" aria-label="Sheet code">
+      <div className="board">
         <div className="space-y-2 p-5">
           <label htmlFor="code" className="block font-bold">Sheet code</label>
           <input id="code" value={code} onChange={(e) => setCode(e.target.value.slice(0, 20))} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="WW-FRAC-1"
@@ -48,7 +48,7 @@ export function ScanClient() {
             {sheet ? `${sheet.pack.name}, version ${sheet.seed}.` : code ? "That code isn't one of ours. It looks like WW-FRAC-1: check the top of the sheet." : 'It is at the top of the printed sheet.'}
           </p>
         </div>
-      </section>
+      </div>
       {sheet ? <Entry key={`${clean}:${round}`} packId={sheet.pack.id} seed={sheet.seed} items={worksheetItems(sheet.pack, sheet.seed)} onAgain={() => setRound(round + 1)} />
         : <p><Link className="link" href="/worksheet">No sheets yet? Print a worksheet.</Link></p>}
     </div>
@@ -107,7 +107,7 @@ function Entry({ packId, seed, items, onAgain }: { packId: string; seed: number;
         <p role="status" className="text-lg" data-testid="outcome"><strong>{label.trim()}</strong>: {outcomeText({ kind, rule: hit && { ...hit, name: hypothesisName(session, hit.id) } })}.</p>
         <p><Link className="link inline-block py-2" href={`/check?id=${done.id}`}>See how this was worked out</Link></p>
         <div className="flex flex-wrap gap-3">
-          <button type="button" className="btn btn-primary" onClick={onAgain}>Add another student</button>
+          <button type="button" className="btn btn-primary" autoFocus onClick={onAgain}>Add another student</button>
           <Link className="btn btn-quiet" href="/class">See the class</Link>
         </div>
       </section>
