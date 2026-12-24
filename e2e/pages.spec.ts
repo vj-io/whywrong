@@ -18,19 +18,19 @@ async function sound(page: Page) {
 
 for (const path of ['/', '/check', '/worksheet', '/scan', '/class', '/repair', '/evidence']) {
   test(`${path} is accessible and fits the screen`, async ({ page }) => {
-    await page.goto(path);
+    await page.goto(`.${path}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await sound(page);
   });
 }
 
 test('landing: the sealed example opens, and the main button starts the demo', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('button', { name: 'Let the student answer' }).click();
   await expect(page.getByText('exactly this wrong answer')).toBeVisible();
   await sound(page);
   await page.getByTestId('primary').click();
-  await expect(page).toHaveURL(/\/check\?.*demo=asha/);
+  await expect(page).toHaveURL(/\/check\/?\?.*demo=asha/);
   await expect(page.getByText('Asha is a simulated student.')).toBeVisible();
 });
 
@@ -51,7 +51,7 @@ async function retest(page: Page, right: boolean) {
 
 for (const [right, result] of [[true, 'repaired_for_now'], [false, 'still_there']] as const) {
   test(`repair, re-test answered ${right ? 'correctly' : 'with the old rule'}: ${result}`, async ({ page }) => {
-    await page.goto('/check?demo=asha');
+    await page.goto('./check?demo=asha');
     await page.getByRole('button', { name: 'Skip to result' }).click();
     await expect(page.getByTestId('result')).toBeVisible();
     await sound(page);
@@ -71,7 +71,7 @@ for (const [right, result] of [[true, 'repaired_for_now'], [false, 'still_there'
 }
 
 test('paper: print a sheet, type the answers, get the rule, see the student in the class', async ({ page }) => {
-  await page.goto('/worksheet');
+  await page.goto('./worksheet');
   await expect(page.getByTestId('sheet').getByRole('listitem')).toHaveCount(10);
   await page.getByRole('link', { name: 'I have completed sheets' }).click();
   await expect(page.getByLabel('Sheet code')).toHaveValue('WW-FRAC-1');
@@ -93,13 +93,13 @@ test('paper: print a sheet, type the answers, get the rule, see the student in t
 });
 
 test('a sealed prediction on the check page is accessible', async ({ page }) => {
-  await page.goto('/check?demo=asha');
+  await page.goto('./check?demo=asha');
   await expect(page.getByTestId('prediction-sealed')).toBeVisible({ timeout: 20_000 });
   await sound(page);
 });
 
 test('class: the sample is labelled as simulated, groups appear, and clearing removes everything', async ({ page }) => {
-  await page.goto('/class');
+  await page.goto('./class');
   await page.getByRole('button', { name: 'Load a sample class' }).click();
   await expect(page.getByTestId('summary')).toContainText('30 students checked');
   await expect(page.getByText('This class includes simulated students')).toBeVisible();
@@ -117,7 +117,7 @@ test('class: the sample is labelled as simulated, groups appear, and clearing re
 test('the worksheet prints on one page', async ({ page, browserName }, info) => {
   test.skip(browserName !== 'chromium' || info.project.name !== 'desktop');
   for (const pack of ['fractions', 'decimals', 'subtraction', 'integers', 'order']) {
-    await page.goto('/worksheet');
+    await page.goto('./worksheet');
     await page.getByLabel('Skill').selectOption(pack);
     const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
     expect(pdf.match(/\/Type\s*\/Page\b/g), pack).toHaveLength(1);
@@ -125,7 +125,8 @@ test('the worksheet prints on one page', async ({ page, browserName }, info) => 
 });
 
 test('security headers are set', async ({ request }) => {
-  const h = (await request.get('/')).headers();
+  test.skip(Boolean(process.env.PAGES), 'GitHub Pages cannot send them');
+  const h = (await request.get('./')).headers();
   expect(h['content-security-policy']).toContain("default-src 'self'");
   expect(h['content-security-policy']).toContain("frame-ancestors 'none'");
   expect(h['x-content-type-options']).toBe('nosniff');
@@ -133,14 +134,14 @@ test('security headers are set', async ({ request }) => {
 });
 
 test('"See a sample class" opens with the class loaded, once', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('link', { name: 'See a sample class' }).click();
   await expect(page.getByTestId('summary')).toContainText('30 students checked');
-  await expect(page).toHaveURL(/\/class$/);
+  await expect(page).toHaveURL(/\/class\/?$/);
 });
 
 test('every column of the evidence table is on screen', async ({ page }) => {
-  await page.goto('/check?demo=asha');
+  await page.goto('./check?demo=asha');
   await page.getByRole('button', { name: 'Skip to result' }).click();
   const width = page.viewportSize()!.width;
   for (const text of ['Predicted in advance', 'Rule gives this exact answer']) {
@@ -157,7 +158,7 @@ test('every column of the evidence table is on screen', async ({ page }) => {
 });
 
 test('paper: two wrong answers that fit no rule are not called secure', async ({ page }) => {
-  await page.goto('/scan?code=WW-SUB-1');
+  await page.goto('./scan?code=WW-SUB-1');
   const rows = page.getByTestId('row');
   await expect(rows).toHaveCount(10);
   for (let i = 0; i < 10; i++) {

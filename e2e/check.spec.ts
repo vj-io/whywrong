@@ -36,7 +36,7 @@ async function answerAll(page: Page, rule: (q: Awaited<ReturnType<typeof readFra
 }
 
 test('demo: a sealed fingerprint appears before the answer, then opens and matches', async ({ page }) => {
-  await page.goto('/check?demo=asha');
+  await page.goto('./check?demo=asha');
   const sealed = page.getByTestId('prediction-sealed');
   await expect(sealed).toBeVisible({ timeout: 20_000 });
   await expect(sealed).toContainText(/Fingerprint [0-9a-f]{4} [0-9a-f]{4}/);
@@ -47,7 +47,7 @@ test('demo: a sealed fingerprint appears before the answer, then opens and match
 
 for (const [key, state, text] of [['asha', 'diagnosed', 'Adds tops and adds bottoms'], ['ravi', 'diagnosed', 'Skips over zeros'], ['zoya', 'unmodeled', 'No rule I know explains these answers']] as const) {
   test(`demo ${key}: skip to result`, async ({ page }) => {
-    await page.goto(`/check?demo=${key}`);
+    await page.goto(`./check?demo=${key}`);
     await page.getByRole('button', { name: 'Skip to result' }).click();
     await expect(page.getByTestId('result')).toHaveAttribute('data-state', state);
     await expect(page.getByTestId('result')).toContainText(text);
@@ -56,7 +56,7 @@ for (const [key, state, text] of [['asha', 'diagnosed', 'Adds tops and adds bott
 }
 
 test('demo zoya: a recorded rule is tested, goes on trial and is confirmed on fresh questions', async ({ page }) => {
-  await page.goto('/check?demo=zoya');
+  await page.goto('./check?demo=zoya');
   await page.getByRole('button', { name: 'Skip to result' }).click();
   await page.getByRole('button', { name: 'Look for a new rule' }).click();
   await expect(page.getByTestId('candidates')).toContainText('Recorded from a real run on 2026-12-24 (claude-sonnet-5-6, Claude Code subagents)');
@@ -68,7 +68,7 @@ test('demo zoya: a recorded rule is tested, goes on trial and is confirmed on fr
 });
 
 test('typing the rule by hand reaches a diagnosis; the fingerprint verifies; reload keeps it', async ({ page }) => {
-  await page.goto('/check');
+  await page.goto('./check');
   await page.getByRole('button', { name: /Adding and subtracting fractions/ }).click();
   let sealedSeen = 0;
   await answerAll(page, addsAcross, async () => { sealedSeen++; });
@@ -82,7 +82,7 @@ test('typing the rule by hand reaches a diagnosis; the fingerprint verifies; rel
 });
 
 test('all correct ends in no misconception', async ({ page }) => {
-  await page.goto('/check');
+  await page.goto('./check');
   await page.getByRole('button', { name: /Adding and subtracting fractions/ }).click();
   await answerAll(page, right);
   await expect(page.getByTestId('result')).toHaveAttribute('data-state', 'mastery');
@@ -90,7 +90,7 @@ test('all correct ends in no misconception', async ({ page }) => {
 });
 
 test('bad input asks again and records nothing; reload resumes; student view hides the engine', async ({ page }) => {
-  await page.goto('/check');
+  await page.goto('./check');
   await page.getByRole('button', { name: /Adding and subtracting fractions/ }).click();
   const input = page.getByRole('textbox', { name: 'Your answer' });
   for (const bad of ['abc', '', '3/0']) {
@@ -110,7 +110,7 @@ test('bad input asks again and records nothing; reload resumes; student view hid
 });
 
 test('the on-screen keys can type a mixed number', async ({ page }) => {
-  await page.goto('/check');
+  await page.goto('./check');
   await page.getByRole('button', { name: /Adding and subtracting fractions/ }).click();
   for (const k of ['1', 'space', '1', 'fraction bar', '2']) await page.getByRole('button', { name: k, exact: true }).click();
   await expect(page.getByRole('textbox')).toHaveValue('1 1/2');

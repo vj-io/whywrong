@@ -6,6 +6,7 @@ import { evidenceFor } from '@/engine';
 import type { Answer, Bug, Item, Session } from '@/engine';
 import interventions from '@/content/interventions.json';
 import { DEMOS } from '@/content/demo-students';
+import { NO_SERVER } from '@/lib/health';
 import { judge, pickRetest, RETEST_SIZE } from '@/lib/repair';
 import { loadSession, type SessionRecord } from '@/lib/session';
 import { saveRecord, useHydrated, useStore } from '@/lib/store';
@@ -75,7 +76,7 @@ function useExplanation(session: Session, bug: Bug, record: SessionRecord, wante
 
 function Repair({ record, session, bug, student }: { record: SessionRecord; session: Session; bug: Bug; student: boolean }) {
   const library = Object.hasOwn(LIBRARY, bug.id) ? LIBRARY[bug.id] : undefined;
-  const made = useExplanation(session, bug, record, !library);
+  const made = useExplanation(session, bug, record, !library && !NO_SERVER);
   const text: Text | null | undefined = library ?? made;
   const [step, setStep] = useState(0);
   const [saidYes, setSaidYes] = useState(false);
