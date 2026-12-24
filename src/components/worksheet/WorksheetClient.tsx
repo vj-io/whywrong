@@ -45,7 +45,7 @@ export function WorksheetClient() {
         </section>
       </div>
 
-      <article data-testid="sheet" className="sheet mx-auto max-w-3xl p-5 sm:p-8 print:max-w-none print:border-0 print:p-0 print:text-black">
+      <article data-testid="sheet" className="sheet max-w-3xl p-5 sm:p-8 print:max-w-none print:border-0 print:p-0 print:text-black">
         <header className="space-y-3 border-b-2 border-ink pb-3">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <h2 className="text-2xl">{pack.name}</h2>
@@ -56,7 +56,7 @@ export function WorksheetClient() {
         </header>
         <ol className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 print:grid-cols-2">
           {items.map((item, i) => (
-            <li key={item.id} className="flex break-inside-avoid flex-col gap-2 print:h-[43mm]">
+            <li key={item.id} className="flex break-inside-avoid flex-col gap-2 print:h-[41mm]">
               <p className="flex min-h-12 items-center gap-3 text-xl">
                 <span className="font-bold tabular-nums">{i + 1}.</span>
                 <span>{decimals ? (item.data.xs as string[]).map((x) => <span key={x} className="mr-5 inline-block">{x}</span>) : <MathText>{item.prompt}</MathText>}</span>

@@ -23,7 +23,7 @@ export function sampleClass(): { students: Student[]; records: SessionRecord[] }
       const rng = makeRng(SEED + students.length);
       const answers = items.map((i) => simulateAnswer(pack, { bugId, slip: 0.04, lucky: 0 }, i, rng));
       students.push({ id: `sample-${n}`, label: `S${n} (simulated)` });
-      records.push({ ...batchRecord(packId, SHEET, answers, `sample-${n}`, true), id: `sample-record-${n}`, createdAt: '2026-01-01T00:00:00.000Z' });
+      records.push({ ...batchRecord(packId, SHEET, answers, `sample-${n}`, true), id: `sample-record-${n}`, createdAt: '2026-01-01T12:00:00.000Z' });
     }
   }
   return { students, records };

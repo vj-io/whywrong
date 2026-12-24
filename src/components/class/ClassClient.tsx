@@ -107,7 +107,7 @@ export function ClassClient() {
 function Groups({ groups, rows }: { groups: Group[]; rows: Row[] }) {
   const listed = (kind: Row['kind']) => rows.filter((r) => r.kind === kind);
   return (
-    <section className="space-y-4">
+    <section className="space-y-4 print:break-before-page">
       <h2 className="text-2xl">Groups to teach</h2>
       {groups.map((g) => (
         <article key={g.key} data-testid="group" className="sheet break-inside-avoid space-y-3 p-5">

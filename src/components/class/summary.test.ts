@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { packById } from '@/engine';
+import { makeRng, nextItem, packById, simulateAnswer } from '@/engine';
 import { missingSample, sampleClass } from '@/lib/sample-class';
-import { batchRecord, loadSession } from '@/lib/session';
+import { addRule, answerRecord, batchRecord, loadSession, newRecord, type SessionRecord } from '@/lib/session';
 import { parseStore, type Store } from '@/lib/store';
 import { worksheetItems } from '@/lib/worksheet';
 import { classCounts, classRows, ruleGroups } from './summary';
@@ -52,5 +52,37 @@ describe('class summary', () => {
     const rows = classRows({ version: 1, students: [student], records: [now, old, batchRecord('fractions', 1, wrong, null)] });
     expect(rows.map((r) => [r.record.id, r.kind])).toEqual([[now.id, 'secure']]);
     expect(classRows({ version: 1, students: [student], records: [old] })[0].rule?.id).toBe('frac.add_across');
+  });
+});
+
+describe('a rule found by the model', () => {
+  /** A live check of a student following `bugId`, with that rule hidden from the library. */
+  function play(r: SessionRecord, bugId: string) {
+    const pack = packById(r.packId);
+    for (let step = nextItem(loadSession(r)); step; step = nextItem(loadSession(r))) {
+      if (step.sealed) r = { ...r, pending: { ...step.sealed, nonce: 'n', commitment: 'c' } };
+      r = answerRecord(r, step, simulateAnswer(pack, { bugId, slip: 0, lucky: 0 }, step.item, makeRng(7)));
+    }
+    return r;
+  }
+  it('is labelled new, grouped across students, and practised from its own pool', () => {
+    const bugId = 'frac.multiply_instead_of_add';
+    const bug = packById('fractions').bugs.find((b) => b.id === bugId)!;
+    const start = play(newRecord({ packId: 'fractions', seed: 7, exclude: [bugId] }), bugId);
+    const table = Object.fromEntries(loadSession(start).pool.map((i) => [i.id, bug.apply(i)]));
+    const done = play(addRule(start, { id: 'synth-1', name: 'n', description: 'd', studentVoice: 'v', table }), bugId);
+    const students = [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }];
+    const rows = classRows({ version: 1, students, records: [{ ...done, studentId: 'a' }, { ...done, id: 'x', studentId: 'b' }] });
+    expect(rows.map((r) => [r.kind, r.isNew])).toEqual([['wrong_rule', true], ['wrong_rule', true]]);
+    const [group, ...rest] = ruleGroups(rows);
+    expect(rest).toEqual([]);
+    expect(group).toMatchObject({ isNew: true, key: 'new:n|d' });
+    expect(group.students).toHaveLength(2);
+    expect(group.practice.length).toBeGreaterThan(0);
+    const seen = new Set(loadSession(done).log.map((x) => x.item.prompt));
+    for (const i of group.practice) {
+      expect(table[i.id]).not.toBeNull();
+      expect(seen.has(i.prompt)).toBe(false);
+    }
   });
 });
