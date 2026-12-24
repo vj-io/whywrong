@@ -30,7 +30,7 @@ export function Desk({ session, step }: { session: Session; step: NextStep | nul
             const pct = Math.round(r.p * 100);
             return (
               <li key={r.id}>
-                <div className="flex justify-between gap-3 text-[0.95rem]"><span className={i === 0 ? 'font-bold' : ''}>{hypothesisName(session, r.id)}{isSynth(session, r.id) && <em className="ml-1 text-unsure"> (new, not reviewed)</em>}</span><span className="tabular-nums">{pct}%</span></div>
+                <div className="flex justify-between gap-3 text-[0.95rem]"><span className={i === 0 ? 'font-bold' : ''}>{hypothesisName(session, r.id)}{isSynth(session, r.id) && <em className="ml-1 text-unsure"> (new, not reviewed)</em>}</span><span className="tabular-nums">{r.p >= 0.995 ? 'over 99' : r.p < 0.005 ? 'under 1' : pct}%</span></div>
                 <div className="mt-1 h-2.5 bg-dado" aria-hidden><div className={`belief-bar h-full ${r.kind === 'bug' ? 'bg-suspect-ink' : 'bg-ink-soft'}`} style={{ width: `${Math.max(1, pct)}%` }} /></div>
               </li>
             );
