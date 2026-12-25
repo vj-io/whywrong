@@ -37,18 +37,18 @@ Run `npm run eval` to reproduce. Full tables: `eval/RESULTS.md`. Raw output: `ev
 |---|---|---|---|---|
 | none | 100% | 0% | 0% | 6.0 |
 | low (5% slips) | 97.5% | 0.8% | 1.7% | 6.8 |
-| medium (10% slips) | 93.0% | 0.8% | 6.1% | 7.8 |
-| high (20% slips) | 66.2% | 1.4% | 32.4% | 9.6 |
+| medium (10% slips) | 93.1% | 0.9% | 6.0% | 7.8 |
+| high (20% slips) | 66.6% | 1.8% | 31.6% | 10.2 |
 
 As answers get noisier the engine abstains more; it does not guess more. Students with no misconception were falsely given one in 0% to 0.2% of sessions at every noise level.
 
 **Does choosing the questions matter?** At medium noise, with no early stopping, the engine's top hypothesis was the true one after 4 questions in 90.4% of sessions. With questions picked at random the same engine was at 72.4% after 4 and needed 10 questions to pass 90%.
 
-**When the misconception is one it has never seen** (each bug hidden from the library in turn, low noise): it abstained in 96.5% of sessions, confidently named a different bug in 2.7%, and declared mastery in 0.8%.
+**When the misconception is one it has never seen** (each bug hidden from the library in turn, low noise): it abstained in 96.4% of sessions, confidently named a different bug in 2.7%, and declared mastery in 0.8%.
 
-**Sealed predictions that came true:** 100% with no noise, 92.3% low, 84.8% medium, 69.6% high.
+**Sealed predictions that came true:** 100% with no noise, 92.3% low, 84.6% medium, 69.5% high.
 
-**Rule synthesis** is evaluated separately by `npm run eval:synthesis` (needs a model key): for each library bug, hide it, collect a simulated student's answers, ask the model for candidates, and count how often an accepted candidate reproduces the hidden bug's answers on unseen items. The result is in `eval/SYNTHESIS.md`, with the model, the date and how it was called. With slips on 10% of answers the same test recovered 7 of 22 (`eval/synthesis-slips/SYNTHESIS.md`).
+**Rule synthesis** is evaluated separately by `npm run eval:synthesis` (needs a model key): for each library bug, hide it, collect a simulated student's answers, ask the model for candidates, and count how often an accepted candidate reproduces the hidden bug's answers on unseen items. The result is in `eval/SYNTHESIS.md`, with the model, the date and how it was called. With slips on 10% of answers the same test recovered 18 of 20 (`eval/synthesis-slips/SYNTHESIS.md`), against 19 of 20 without slips. An earlier version recovered 7 of 22 with slips; see step 6 of `engine-design-notes.md`.
 
 ## 4. Pedagogical safeguards
 
@@ -71,7 +71,7 @@ As answers get noisier the engine abstains more; it does not guess more. Student
 1. **Not tested with real students.** All accuracy figures are from simulation.
 2. **One misconception at a time.** The engine names at most one rule. When a simulated student held two rules from the same skill, with no slips, it named one of them 60.3% of the time and did not mention the other. In 39.7% it named no rule.
 3. **Five skills, 25 rules.** Real children make errors outside this library. The engine is built to say so, and it does in most simulated cases, but 2.7% of unknown misconceptions were confidently mislabelled as a known one.
-4. **Noisy answering weakens it.** At 20% random slips a third of sessions end without a diagnosis.
+4. **Noisy answering weakens it.** At 20% random slips about a third of sessions end without a diagnosis.
 5. **Final answers only.** It does not read working-out, so two rules that always give the same final answers cannot be told apart.
 6. **Synthesised rules are unreviewed.** A rule that reproduces a child's answers is a good description of the pattern, not proof of what the child is thinking.
 7. **Handwriting can be misread.** The teacher must confirm every answer the reader was unsure of, and can correct any other.

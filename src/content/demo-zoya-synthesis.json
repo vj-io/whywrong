@@ -2,13 +2,13 @@
   "candidates": [
     {
       "id": "synth-1",
-      "name": "Multiplies instead of adding fractions",
-      "description": "When adding, multiplies the numerators together and the denominators together, as in fraction multiplication.",
-      "studentVoice": "To add fractions I times the tops and times the bottoms.",
-      "code": "const { a, b, c, d, op } = item.data; if (op === '+') return h.frac(a * c, b * d); return null;",
+      "name": "Multiplies straight across when adding",
+      "description": "Treats fraction addition like multiplication, multiplying the numerators and multiplying the denominators, while subtracting correctly.",
+      "studentVoice": "When it's a plus, I times the tops together and times the bottoms together.",
+      "code": "const { a, b, c, d, op } = item.data; if (op === '+') return h.frac(a * c, b * d); return h.frac(a * d - c * b, b * d);",
       "fit": {
-        "wrongTotal": 3,
-        "reproduced": 3,
+        "wrongTotal": 4,
+        "reproduced": 4,
         "contradicted": 0,
         "accepted": true
       },
@@ -98,7 +98,7 @@
   ],
   "tried": 1,
   "model": "claude-sonnet-5-6",
-  "ms": 23,
-  "recordedOn": "2026-12-24",
+  "ms": 21,
+  "recordedOn": "2026-12-25",
   "via": "Claude Code subagents"
 }

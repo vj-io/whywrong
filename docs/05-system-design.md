@@ -102,7 +102,7 @@ Why the question type for a test is drawn at random: the engine can only catch a
 
 **Mastery** requires: CORRECT at ≥ 0.92; in live mode every question type in the pool asked at least once; every type that had a wrong answer followed by two correct answers on that type; at most 25% of answers wrong.
 
-**Unmodeled** is returned when at least 3 wrong answers are not reproduced by the best bug and either they outnumber the reproduced ones, or no bug is leading and one question type has failed twice; or at the question limit with at least 3 wrong answers and a fit below 0.75. Three is the minimum because rule synthesis needs at least three wrong answers to check a candidate against.
+**Unmodeled** is returned when at least `minUnexplained` (4) wrong answers are not reproduced by the best bug and either they outnumber the reproduced ones, or no bug is leading and one question type has failed twice; or at the question limit with at least 4 wrong answers and a fit below 0.75. Rule synthesis accepts a candidate that reproduces at least three wrong answers and 75% of them, so four leave room for one careless slip.
 
 **Inconclusive** is returned at the question limit otherwise.
 
@@ -245,7 +245,7 @@ Measured trade-off for the two strictness settings (medium noise for the first t
 | Error seen on | Controls on | Named correctly | Named wrongly | Mean questions | Unknown bug: abstained | Unknown bug: misdiagnosed |
 |---|---|---|---|---|---|---|
 | 2 types | 1 type | 97.0% | 0.8% | 5.2 | 82.6% | 16.6% |
-| 3 types | 2 types | 96.1% | 0.8% | 6.0 | 90.0% | 9.2% |
-| **4 types** | **3 types** | **93.0%** | **0.8%** | **7.8** | **96.5%** | **2.7%** |
+| 3 types | 2 types | 96.2% | 0.9% | 6.1 | 89.7% | 9.5% |
+| **4 types** | **3 types** | **93.1%** | **0.9%** | **7.8** | **96.4%** | **2.7%** |
 
 The default trades about two and a half extra questions for a sixfold drop in confident misdiagnosis of unknown misconceptions.

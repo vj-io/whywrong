@@ -59,11 +59,11 @@ test('demo zoya: a recorded rule is tested, goes on trial and is confirmed on fr
   await page.goto('./check?demo=zoya');
   await page.getByRole('button', { name: 'Skip to result' }).click();
   await page.getByRole('button', { name: 'Look for a new rule' }).click();
-  await expect(page.getByTestId('candidates')).toContainText('Recorded from a real run on 2026-12-24 (claude-sonnet-5-6, Claude Code subagents)');
-  await expect(page.getByTestId('candidates')).toContainText('Gives 3 of 3 wrong answers');
+  await expect(page.getByTestId('candidates')).toContainText('Recorded from a real run on 2026-12-25 (claude-sonnet-5-6, Claude Code subagents)');
+  await expect(page.getByTestId('candidates')).toContainText('Gives 4 of 4 wrong answers');
   await page.getByRole('button', { name: 'Continue the check' }).click();
   await expect(page.getByTestId('result')).toHaveAttribute('data-state', 'diagnosed', { timeout: 60_000 });
-  await expect(page.getByTestId('result')).toContainText('Multiplies instead of adding fractions');
+  await expect(page.getByTestId('result')).toContainText('Multiplies straight across when adding');
   await expect(page.getByTestId('result')).toContainText(/not (yet )?reviewed by a teacher/i);
 });
 

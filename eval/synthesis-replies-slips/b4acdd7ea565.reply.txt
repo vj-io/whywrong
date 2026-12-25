@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Does adding and subtracting before times and divide",
+      "description": "Works out brackets, then all addition and subtraction left to right, and only then multiplication and division.",
+      "studentVoice": "I do the plus and take away first, then the times and divide.",
+      "code": "return h.evalTokens(item.data.toks, [['+', '-'], ['*', '/']]);"
+    }
+  ]
+}

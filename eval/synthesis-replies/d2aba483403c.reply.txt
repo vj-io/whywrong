@@ -1,1 +1,0 @@
-{"candidates":[{"name":"Multiplies instead of adding fractions","description":"When adding, multiplies the numerators together and the denominators together, as in fraction multiplication.","studentVoice":"To add fractions I times the tops and times the bottoms.","code":"const { a, b, c, d, op } = item.data; if (op === '+') return h.frac(a * c, b * d); return null;"}]}

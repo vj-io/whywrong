@@ -35,6 +35,8 @@ export interface SessionConfig {
   sensitivityTemplates: number;
   /** Live mode: the student must answer correctly on this many different question types where the bug predicts no error. */
   specificityControls: number;
+  /** Stop with "no rule I know" only after this many wrong answers the best rule cannot reproduce. */
+  minUnexplained: number;
   /** 'adaptive' picks by expected information gain; 'random' is the baseline used in the evaluation. */
   policy: 'adaptive' | 'random';
   /** 'live' asks questions one at a time. 'batch' scores a finished paper worksheet, so nothing can be predicted in advance. */
@@ -56,6 +58,7 @@ export const DEFAULT_CONFIG: SessionConfig = {
   minConsistency: 0.7,
   sensitivityTemplates: 4,
   specificityControls: 3,
+  minUnexplained: 4,
   policy: 'adaptive',
   mode: 'live',
   params: DEFAULT_PARAMS,
@@ -243,10 +246,10 @@ export function status(s: Session): Status {
       if (covered && slipsCleared && wrong / n <= 0.25) return { state: 'mastery', confidence: top.p };
     }
     // Errors that the best available rule cannot reproduce: stop and say so.
-    if (unexplained >= 3 && unexplained > explained) return { state: 'unmodeled', confidence: top.p, unexplained };
+    if (unexplained >= s.config.minUnexplained && unexplained > explained) return { state: 'unmodeled', confidence: top.p, unexplained };
     // The same question type failed repeatedly with no rule to explain it: that is a pattern, not a slip.
-    // Three unexplained answers are needed so that rule synthesis has enough to work from.
-    if (top.kind !== 'bug' && unexplained >= 3 && repeatedUnexplained(s, bestBug?.hypothesis)) return { state: 'unmodeled', confidence: top.p, unexplained };
+    // Four are needed so that rule synthesis can still accept the right rule (3 reproduced, 75%) after one slip.
+    if (top.kind !== 'bug' && unexplained >= s.config.minUnexplained && repeatedUnexplained(s, bestBug?.hypothesis)) return { state: 'unmodeled', confidence: top.p, unexplained };
   }
   if (n >= s.config.maxItems) {
     if (wrong >= 3 && (!bugTally || bugTally.explainedShare < s.config.minExplainedShare)) return { state: 'unmodeled', confidence: top.p, unexplained };

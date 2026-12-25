@@ -1,0 +1,1 @@
+{"candidates":[{"name":"Combines tops, keeps the first bottom","description":"Adds or subtracts the numerators and keeps the first fraction's denominator without converting either fraction.","studentVoice":"I add or take away the top numbers and keep the first bottom number.","code":"const { a, b, c, d, op } = item.data; return h.frac(op === '+' ? a + c : a - c, b);"}]}

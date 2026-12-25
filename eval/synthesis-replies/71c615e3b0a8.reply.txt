@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Multiplies straight across when adding",
+      "description": "Treats fraction addition like multiplication, multiplying the numerators and multiplying the denominators, while subtracting correctly.",
+      "studentVoice": "When it's a plus, I times the tops together and times the bottoms together.",
+      "code": "const { a, b, c, d, op } = item.data; if (op === '+') return h.frac(a * c, b * d); return h.frac(a * d - c * b, b * d);"
+    }
+  ]
+}

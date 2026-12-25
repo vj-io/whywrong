@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "via": "Claude Code subagents",
   "models": [
     "claude-sonnet-5-6"
   ],
   "effort": "not set",
-  "seed": 7,
+  "seed": 11,
   "slip": 0.1,
   "needed": 0.9,
   "summary": {
     "rules": 25,
-    "unmodeled": 22,
-    "otherOutcome": 3,
+    "unmodeled": 20,
+    "otherOutcome": 5,
     "callFailed": 0,
-    "accepted": 8,
-    "recovered": 7
+    "accepted": 20,
+    "recovered": 18
   },
   "rows": [
     {
@@ -23,132 +23,126 @@
       "state": "unmodeled",
       "questions": 4,
       "wrong": 4,
-      "recovered": false,
-      "model": "claude-sonnet-5-6",
-      "ms": 21,
-      "candidates": []
-    },
-    {
-      "packId": "fractions",
-      "bugId": "frac.add_tops_keep_bigger_bottom",
-      "state": "unmodeled",
-      "questions": 5,
-      "wrong": 5,
       "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 32,
+      "ms": 53,
       "candidates": [
         {
-          "name": "Adds tops, keeps the bigger bottom",
+          "name": "Adds tops and adds bottoms",
           "reproduced": 4,
           "contradicted": 0,
           "accepted": true
         }
       ],
       "chosen": {
-        "name": "Adds tops, keeps the bigger bottom",
-        "code": "const { a, b, c, d, op } = item.data; if (b === d) return null; return h.frac(op === '+' ? a + c : a - c, Math.max(b, d));",
-        "unseen": 75,
-        "agree": 75,
-        "unseenWrong": 59,
-        "agreeWrong": 59
+        "name": "Adds tops and adds bottoms",
+        "code": "const { a, b, c, d, op } = item.data; return op === '+' ? h.frac(a + c, b + d) : h.frac(a - c, b - d);",
+        "unseen": 76,
+        "agree": 69,
+        "unseenWrong": 68,
+        "agreeWrong": 61
       }
     },
     {
       "packId": "fractions",
+      "bugId": "frac.add_tops_keep_bigger_bottom",
+      "state": "diagnosed",
+      "questions": 7,
+      "wrong": 5,
+      "recovered": false
+    },
+    {
+      "packId": "fractions",
       "bugId": "frac.add_tops_keep_first_bottom",
-      "state": "unmodeled",
-      "questions": 11,
-      "wrong": 9,
-      "recovered": true,
-      "model": "claude-sonnet-5-6",
-      "ms": 36,
-      "candidates": [
-        {
-          "name": "Scales both tops by the first factor",
-          "reproduced": 8,
-          "contradicted": 0,
-          "accepted": true
-        }
-      ],
-      "chosen": {
-        "name": "Scales both tops by the first factor",
-        "code": "const { a, b, c, d, op } = item.data; const m = h.lcm(b, d); const k = m / b; return h.frac(op === '+' ? a * k + c * k : a * k - c * k, m);",
-        "unseen": 69,
-        "agree": 69,
-        "unseenWrong": 55,
-        "agreeWrong": 55
-      }
+      "state": "diagnosed",
+      "questions": 7,
+      "wrong": 5,
+      "recovered": false
     },
     {
       "packId": "fractions",
       "bugId": "frac.multiply_bottoms_add_tops",
       "state": "unmodeled",
-      "questions": 5,
-      "wrong": 5,
+      "questions": 11,
+      "wrong": 9,
       "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 45,
+      "ms": 47,
       "candidates": [
         {
-          "name": "Multiplies bottoms but never converts tops",
-          "reproduced": 4,
+          "name": "Multiplies bottoms but doesn't convert tops",
+          "reproduced": 9,
           "contradicted": 0,
           "accepted": true
         }
       ],
       "chosen": {
-        "name": "Multiplies bottoms but never converts tops",
-        "code": "const { a, b, c, d, op } = item.data; if (b === d) return null; return h.frac(op === '+' ? a + c : a - c, b * d);",
-        "unseen": 75,
-        "agree": 75,
-        "unseenWrong": 57,
-        "agreeWrong": 57
+        "name": "Multiplies bottoms but doesn't convert tops",
+        "code": "const { a, b, c, d, op } = item.data; const top = op === '+' ? a + c : a - c; return h.frac(top, b === d ? b : b * d);",
+        "unseen": 69,
+        "agree": 69,
+        "unseenWrong": 54,
+        "agreeWrong": 54
       }
     },
     {
       "packId": "fractions",
       "bugId": "frac.lcd_keep_tops",
       "state": "unmodeled",
-      "questions": 5,
-      "wrong": 5,
+      "questions": 11,
+      "wrong": 9,
       "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 172,
+      "ms": 52,
       "candidates": [
         {
-          "name": "Common denominator, numerators left unchanged",
-          "reproduced": 4,
+          "name": "Finds common denominator but keeps old numerators",
+          "reproduced": 9,
           "contradicted": 0,
           "accepted": true
         }
       ],
       "chosen": {
-        "name": "Common denominator, numerators left unchanged",
-        "code": "const { a, b, c, d, op } = item.data; if (b === d) return null; return h.frac(op === '+' ? a + c : a - c, h.lcm(b, d));",
-        "unseen": 75,
-        "agree": 75,
-        "unseenWrong": 58,
-        "agreeWrong": 58
+        "name": "Finds common denominator but keeps old numerators",
+        "code": "const { a, b, c, d, op } = item.data; return h.frac(op === '+' ? a + c : a - c, h.lcm(b, d));",
+        "unseen": 69,
+        "agree": 69,
+        "unseenWrong": 52,
+        "agreeWrong": 52
       }
     },
     {
       "packId": "fractions",
       "bugId": "frac.multiply_instead_of_add",
       "state": "unmodeled",
-      "questions": 4,
-      "wrong": 3,
-      "recovered": false,
+      "questions": 8,
+      "wrong": 5,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 167,
-      "candidates": []
+      "ms": 59,
+      "candidates": [
+        {
+          "name": "Multiplies the fractions instead of adding",
+          "reproduced": 5,
+          "contradicted": 0,
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "name": "Multiplies the fractions instead of adding",
+        "code": "const { a, b, c, d, op } = item.data; if (op === '+') return h.frac(a * c, b * d); return h.frac(a * d - c * b, b * d);",
+        "unseen": 72,
+        "agree": 72,
+        "unseenWrong": 35,
+        "agreeWrong": 35
+      }
     },
     {
       "packId": "decimals",
       "bugId": "dec.longer_is_larger",
       "state": "inconclusive",
       "questions": 16,
-      "wrong": 7,
+      "wrong": 8,
       "recovered": false
     },
     {
@@ -164,44 +158,71 @@
       "bugId": "dec.ignores_zero_after_point",
       "state": "inconclusive",
       "questions": 16,
-      "wrong": 4,
+      "wrong": 5,
       "recovered": false
     },
     {
       "packId": "decimals",
       "bugId": "dec.reciprocal_thinking",
       "state": "unmodeled",
-      "questions": 8,
+      "questions": 7,
       "wrong": 7,
-      "recovered": false,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 22,
-      "candidates": []
+      "ms": 71,
+      "candidates": [
+        {
+          "name": "Smallest digits-after-point number is largest",
+          "reproduced": 7,
+          "contradicted": 0,
+          "accepted": true
+        },
+        {
+          "name": "Fewest places wins, then smallest number",
+          "reproduced": 6,
+          "contradicted": 0,
+          "accepted": true
+        },
+        {
+          "name": "Picks the smallest value as largest",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": false
+        }
+      ],
+      "chosen": {
+        "name": "Smallest digits-after-point number is largest",
+        "code": "const digitsOf = (s) => Number(s.split('.')[1]); let best = item.data.xs[0]; for (const x of item.data.xs) { if (digitsOf(x) < digitsOf(best)) best = x; } return h.dec(best);",
+        "unseen": 73,
+        "agree": 73,
+        "unseenWrong": 62,
+        "agreeWrong": 62
+      }
     },
     {
       "packId": "subtraction",
       "bugId": "sub.smaller_from_larger",
       "state": "unmodeled",
-      "questions": 6,
-      "wrong": 5,
+      "questions": 7,
+      "wrong": 7,
       "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 29,
+      "ms": 69,
       "candidates": [
         {
-          "name": "Takes the smaller digit from the larger",
-          "reproduced": 4,
+          "name": "Takes smaller digit from larger in every column",
+          "reproduced": 7,
           "contradicted": 0,
           "accepted": true
         }
       ],
       "chosen": {
-        "name": "Takes the smaller digit from the larger",
+        "name": "Takes smaller digit from larger in every column",
         "code": "const top = h.digits(item.data.a), bottom = h.digits(item.data.b), out = []; for (let i = 0; i < top.length; i++) { const t = top[i], b = i < bottom.length ? bottom[i] : 0; out.push(Math.abs(t - b)); } return h.int(h.fromDigits(out));",
-        "unseen": 74,
-        "agree": 74,
-        "unseenWrong": 64,
-        "agreeWrong": 64
+        "unseen": 73,
+        "agree": 73,
+        "unseenWrong": 63,
+        "agreeWrong": 63
       }
     },
     {
@@ -210,51 +231,74 @@
       "state": "unmodeled",
       "questions": 4,
       "wrong": 4,
-      "recovered": false,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 38,
-      "candidates": []
+      "ms": 73,
+      "candidates": [
+        {
+          "name": "Borrows ten but never reduces next column",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "name": "Borrows ten but never reduces next column",
+        "code": "const top = h.digits(item.data.a), bottom = h.digits(item.data.b), out = []; for (let i = 0; i < top.length; i++) { const t = top[i], b = i < bottom.length ? bottom[i] : 0; out.push(t >= b ? t - b : t + 10 - b); } return h.int(h.fromDigits(out));",
+        "unseen": 76,
+        "agree": 76,
+        "unseenWrong": 66,
+        "agreeWrong": 66
+      }
     },
     {
       "packId": "subtraction",
       "bugId": "sub.borrow_across_zero",
       "state": "unmodeled",
-      "questions": 7,
-      "wrong": 3,
-      "recovered": false,
+      "questions": 9,
+      "wrong": 4,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 44,
+      "ms": 77,
       "candidates": [
         {
-          "name": "Borrows past zeros, leaving them unchanged",
-          "reproduced": 2,
+          "name": "Borrows past zero, leaving it unchanged",
+          "reproduced": 4,
           "contradicted": 0,
-          "accepted": false
+          "accepted": true
         }
-      ]
+      ],
+      "chosen": {
+        "name": "Borrows past zero, leaving it unchanged",
+        "code": "const { a, b } = item.data; const top = h.digits(a), bottom = h.digits(b), out = []; for (let i = 0; i < top.length; i++) { let t = top[i]; const u = i < bottom.length ? bottom[i] : 0; if (t < u) { let j = i + 1; while (j < top.length && top[j] === 0) j++; if (j >= top.length) return null; top[j] = top[j] - 1; t = t + 10; } out.push(t - u); } return h.int(h.fromDigits(out));",
+        "unseen": 71,
+        "agree": 69,
+        "unseenWrong": 15,
+        "agreeWrong": 13
+      }
     },
     {
       "packId": "subtraction",
       "bugId": "sub.zero_minus_n_is_n",
       "state": "unmodeled",
-      "questions": 13,
-      "wrong": 8,
+      "questions": 16,
+      "wrong": 7,
       "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 32,
+      "ms": 23,
       "candidates": [
         {
-          "name": "Zero on top: writes the bottom digit",
+          "name": "Writes the bottom digit under a zero",
           "reproduced": 7,
           "contradicted": 0,
           "accepted": true
         }
       ],
       "chosen": {
-        "name": "Zero on top: writes the bottom digit",
-        "code": "const top = h.digits(item.data.a), bottom = h.digits(item.data.b), out = []; for (let i = 0; i < top.length; i++) { const t = top[i], b = i < bottom.length ? bottom[i] : 0; if (t >= b) { out.push(t - b); continue; } if (t === 0) { out.push(b); continue; } let j = i + 1; while (j < top.length && top[j] === 0) { top[j] = 9; j++; } if (j < top.length) top[j] -= 1; out.push(t + 10 - b); } return h.int(h.fromDigits(out));",
-        "unseen": 67,
-        "agree": 67,
+        "name": "Writes the bottom digit under a zero",
+        "code": "const top = h.digits(item.data.a), bottom = h.digits(item.data.b), out = []; for (let i = 0; i < top.length; i++) { const t = top[i], b = i < bottom.length ? bottom[i] : 0; if (t >= b) { out.push(t - b); } else if (t === 0) { out.push(b); } else { out.push(t + 10 - b); let j = i + 1; while (j < top.length && top[j] === 0) { top[j] = 9; j++; } top[j] = top[j] - 1; } } return h.int(h.fromDigits(out));",
+        "unseen": 64,
+        "agree": 64,
         "unseenWrong": 25,
         "agreeWrong": 25
       }
@@ -267,84 +311,185 @@
       "wrong": 4,
       "recovered": false,
       "model": "claude-sonnet-5-6",
-      "ms": 24,
-      "candidates": []
+      "ms": 45,
+      "candidates": [
+        {
+          "name": "Writes 0 when the top digit is zero",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": true
+        },
+        {
+          "name": "Borrows only from the next digit, else 0",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "name": "Writes 0 when the top digit is zero",
+        "code": "const top = h.digits(item.data.a), bottom = h.digits(item.data.b), out = []; for (let i = 0; i < top.length; i++) { const t = top[i], b = i < bottom.length ? bottom[i] : 0; if (t >= b) { out.push(t - b); } else if (t <= 0) { out.push(0); } else { out.push(t + 10 - b); if (i + 1 < top.length) top[i + 1] = top[i + 1] - 1; } } return h.int(h.fromDigits(out));",
+        "unseen": 76,
+        "agree": 66,
+        "unseenWrong": 28,
+        "agreeWrong": 28
+      }
     },
     {
       "packId": "integers",
       "bugId": "int.subtract_negative_as_subtract",
       "state": "unmodeled",
       "questions": 9,
-      "wrong": 3,
-      "recovered": false,
+      "wrong": 4,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 21,
+      "ms": 62,
       "candidates": [
         {
-          "name": "Ignores the double negative",
-          "reproduced": 2,
+          "name": "Subtracting a negative still takes away",
+          "reproduced": 4,
           "contradicted": 0,
-          "accepted": false
+          "accepted": true
+        },
+        {
+          "name": "All negatives: add sizes, stay negative",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": true
         }
-      ]
+      ],
+      "chosen": {
+        "name": "Subtracting a negative still takes away",
+        "code": "const { x, y, op } = item.data; if (op === '-') return h.int(x - Math.abs(y)); return h.int(x + y);",
+        "unseen": 71,
+        "agree": 71,
+        "unseenWrong": 19,
+        "agreeWrong": 19
+      }
     },
     {
       "packId": "integers",
       "bugId": "int.add_sizes_keep_bigger_sign",
       "state": "unmodeled",
       "questions": 9,
-      "wrong": 3,
-      "recovered": false,
+      "wrong": 4,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 17,
-      "candidates": []
+      "ms": 69,
+      "candidates": [
+        {
+          "name": "Different signs: adds sizes, keeps bigger's sign",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "name": "Different signs: adds sizes, keeps bigger's sign",
+        "code": "const { x, y, op } = item.data; if (op === '+' && x * y < 0) { const s = Math.abs(x) >= Math.abs(y) ? Math.sign(x) : Math.sign(y); return h.int(s * (Math.abs(x) + Math.abs(y))); } return h.int(op === '+' ? x + y : x - y);",
+        "unseen": 71,
+        "agree": 71,
+        "unseenWrong": 23,
+        "agreeWrong": 23
+      }
     },
     {
       "packId": "integers",
       "bugId": "int.two_negatives_make_positive",
       "state": "unmodeled",
       "questions": 10,
-      "wrong": 3,
-      "recovered": false,
+      "wrong": 4,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 16,
-      "candidates": []
+      "ms": 52,
+      "candidates": [
+        {
+          "name": "Two negatives added make a positive",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "name": "Two negatives added make a positive",
+        "code": "const { x, y, op } = item.data; if (op === '+' && x < 0 && y < 0) return h.int(Math.abs(x) + Math.abs(y)); return h.int(op === '+' ? x + y : x - y);",
+        "unseen": 70,
+        "agree": 70,
+        "unseenWrong": 4,
+        "agreeWrong": 4
+      }
     },
     {
       "packId": "integers",
       "bugId": "int.no_negative_results",
       "state": "unmodeled",
       "questions": 10,
-      "wrong": 3,
-      "recovered": false,
+      "wrong": 4,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 34,
-      "candidates": []
+      "ms": 57,
+      "candidates": [
+        {
+          "name": "Swaps to take smaller number from larger",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "name": "Swaps to take smaller number from larger",
+        "code": "const { x, y, op } = item.data; if (op === '+') return h.int(x + y); if (x >= 0 && y >= 0) return h.int(Math.abs(x - y)); return h.int(x - y);",
+        "unseen": 70,
+        "agree": 70,
+        "unseenWrong": 7,
+        "agreeWrong": 7
+      }
     },
     {
       "packId": "integers",
       "bugId": "int.detached_minus",
       "state": "unmodeled",
       "questions": 10,
-      "wrong": 3,
+      "wrong": 4,
       "recovered": false,
       "model": "claude-sonnet-5-6",
-      "ms": 34,
-      "candidates": []
+      "ms": 72,
+      "candidates": [
+        {
+          "name": "Negative start turns minus into plus",
+          "reproduced": 4,
+          "contradicted": 1,
+          "accepted": true
+        },
+        {
+          "name": "Adds when subtracting a positive from negative",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "name": "Negative start turns minus into plus",
+        "code": "const { x, y, op } = item.data; if (op === '-' && x < 0) return h.int(x + y); return h.int(op === '+' ? x + y : x - y);",
+        "unseen": 70,
+        "agree": 59,
+        "unseenWrong": 7,
+        "agreeWrong": 7
+      }
     },
     {
       "packId": "order",
       "bugId": "ord.left_to_right",
       "state": "unmodeled",
       "questions": 16,
-      "wrong": 7,
+      "wrong": 8,
       "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 22,
+      "ms": 64,
       "candidates": [
         {
           "name": "Works strictly left to right",
-          "reproduced": 6,
+          "reproduced": 8,
           "contradicted": 0,
           "accepted": true
         }
@@ -354,8 +499,8 @@
         "code": "return h.evalTokens(item.data.toks, [['+', '-', '*', '/']]);",
         "unseen": 64,
         "agree": 64,
-        "unseenWrong": 38,
-        "agreeWrong": 38
+        "unseenWrong": 36,
+        "agreeWrong": 36
       }
     },
     {
@@ -363,67 +508,89 @@
       "bugId": "ord.addition_before_subtraction",
       "state": "unmodeled",
       "questions": 10,
-      "wrong": 3,
-      "recovered": false,
+      "wrong": 4,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 35,
+      "ms": 58,
       "candidates": [
         {
           "name": "Does all addition before any subtraction",
-          "reproduced": 2,
+          "reproduced": 4,
           "contradicted": 0,
-          "accepted": false
+          "accepted": true
+        },
+        {
+          "name": "Adds and subtracts from right to left",
+          "reproduced": 4,
+          "contradicted": 0,
+          "accepted": true
         }
-      ]
+      ],
+      "chosen": {
+        "name": "Does all addition before any subtraction",
+        "code": "return h.evalTokens(item.data.toks, [['*', '/'], ['+'], ['-']]);",
+        "unseen": 70,
+        "agree": 70,
+        "unseenWrong": 13,
+        "agreeWrong": 13
+      }
     },
     {
       "packId": "order",
       "bugId": "ord.multiplication_before_division",
       "state": "unmodeled",
       "questions": 12,
-      "wrong": 3,
-      "recovered": false,
+      "wrong": 4,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 51,
+      "ms": 72,
       "candidates": [
         {
           "name": "Always multiplies before dividing",
-          "reproduced": 2,
-          "contradicted": 0,
-          "accepted": false
-        }
-      ]
-    },
-    {
-      "packId": "order",
-      "bugId": "ord.addition_first",
-      "state": "unmodeled",
-      "questions": 12,
-      "wrong": 9,
-      "recovered": false,
-      "model": "claude-sonnet-5-6",
-      "ms": 44,
-      "candidates": [
-        {
-          "name": "Add/subtract first, swapping signs in pure chains",
-          "reproduced": 9,
+          "reproduced": 4,
           "contradicted": 0,
           "accepted": true
         },
         {
-          "name": "Adds and subtracts before multiplying and dividing",
-          "reproduced": 8,
+          "name": "Works times and divide from right to left",
+          "reproduced": 4,
           "contradicted": 0,
           "accepted": true
         }
       ],
       "chosen": {
-        "name": "Add/subtract first, swapping signs in pure chains",
-        "code": "const toks = item.data.toks; if (toks.every(t => t !== '*' && t !== '/') && toks.length === 5) return h.evalTokens([toks[0], toks[3], toks[2], toks[1], toks[4]], [['+', '-']]); return h.evalTokens(toks, [['+', '-'], ['*', '/']]);",
+        "name": "Always multiplies before dividing",
+        "code": "return h.evalTokens(item.data.toks, [['*'], ['/'], ['+', '-']]);",
         "unseen": 68,
-        "agree": 61,
-        "unseenWrong": 45,
-        "agreeWrong": 45
+        "agree": 68,
+        "unseenWrong": 5,
+        "agreeWrong": 5
+      }
+    },
+    {
+      "packId": "order",
+      "bugId": "ord.addition_first",
+      "state": "unmodeled",
+      "questions": 9,
+      "wrong": 7,
+      "recovered": true,
+      "model": "claude-sonnet-5-6",
+      "ms": 75,
+      "candidates": [
+        {
+          "name": "Does adding and subtracting before times and divide",
+          "reproduced": 7,
+          "contradicted": 0,
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "name": "Does adding and subtracting before times and divide",
+        "code": "return h.evalTokens(item.data.toks, [['+', '-'], ['*', '/']]);",
+        "unseen": 71,
+        "agree": 71,
+        "unseenWrong": 46,
+        "agreeWrong": 46
       }
     },
     {
@@ -431,24 +598,26 @@
       "bugId": "ord.ignores_brackets",
       "state": "unmodeled",
       "questions": 12,
-      "wrong": 3,
-      "recovered": false,
+      "wrong": 4,
+      "recovered": true,
       "model": "claude-sonnet-5-6",
-      "ms": 60,
+      "ms": 80,
       "candidates": [
         {
           "name": "Ignores the brackets",
-          "reproduced": 2,
+          "reproduced": 4,
           "contradicted": 0,
-          "accepted": false
-        },
-        {
-          "name": "Multiplies only the first number in brackets",
-          "reproduced": 2,
-          "contradicted": 0,
-          "accepted": false
+          "accepted": true
         }
-      ]
+      ],
+      "chosen": {
+        "name": "Ignores the brackets",
+        "code": "const flatten = (ts) => ts.reduce((acc, t) => acc.concat(typeof t === 'number' || typeof t === 'string' ? [t] : flatten(t)), []); return h.evalTokens(flatten(item.data.toks), [['*', '/'], ['+', '-']]);",
+        "unseen": 68,
+        "agree": 68,
+        "unseenWrong": 5,
+        "agreeWrong": 5
+      }
     }
   ]
 }

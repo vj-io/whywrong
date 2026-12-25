@@ -7,7 +7,7 @@ import { PACKS } from '@/engine';
 
 export const metadata: Metadata = { title: 'Evidence and limits' };
 
-interface Synthesis { recovered: number; total: number; model: string; via: string; date: string; notes: string; slips: { recovered: number; total: number; slipPct: number; noProposal: number; allRejected: number; example: { name: string; reproduced: number; wrongTotal: number } } }
+interface Synthesis { recovered: number; total: number; model: string; via: string; date: string; notes: string; slips: { recovered: number; total: number; slipPct: number; before: { recovered: number; total: number } } }
 /** Null until a real run has been recorded. */
 function synthesis(): Synthesis | null {
   try {
@@ -157,8 +157,8 @@ export default function Page() {
         <h2 className="text-2xl">AI-written rules</h2>
         {found
           ? <><p className="max-w-prose">A language model recovered {found.recovered} of {found.total} hidden rules from a simulated student&apos;s answers. Model: {found.model}, via {found.via}, {found.date}. {found.notes}</p>
-            <p className="max-w-prose"><strong>With careless slips it does much worse.</strong> When {found.slips.slipPct}% of answers were random slips, it recovered {found.slips.recovered} of {found.slips.total}, also in one run. In {found.slips.noProposal} sessions the model proposed nothing, and in {found.slips.allRejected} the code rejected every proposal. In the remaining {found.slips.total - found.slips.recovered - found.slips.noProposal - found.slips.allRejected}, the accepted rule did not match the hidden one.</p>
-            <p className="max-w-prose border-l-4 border-slate pl-4"><strong>✕ {found.slips.example.name}: rejected.</strong> It gave {found.slips.example.reproduced} of {found.slips.example.wrongTotal} wrong answers. It was the right rule, but one answer was a slip, and a new rule must explain every wrong answer.</p></>
+            <p className="max-w-prose"><strong>With careless slips:</strong> when {found.slips.slipPct}% of answers were random slips, it recovered {found.slips.recovered} of {found.slips.total}, also in one run.</p>
+            <p className="max-w-prose">An earlier version recovered only {found.slips.before.recovered} of {found.slips.before.total}, with different simulated students. It asked the model after three unexplained answers, so one slip could sink the right rule. It now waits for four, and the model is told that children slip.</p></>
           : <p>Not run yet.</p>}
       </section>
 

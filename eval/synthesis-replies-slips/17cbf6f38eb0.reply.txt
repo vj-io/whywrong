@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Writes the bottom digit under a zero",
+      "description": "Borrows correctly from non-zero digits, but when the top digit in a column is 0 (originally or after lending) and the bottom digit is bigger, writes the bottom digit without borrowing.",
+      "studentVoice": "If there's a zero on top, I can't take away, so I just write the bottom number.",
+      "code": "const top = h.digits(item.data.a), bottom = h.digits(item.data.b), out = []; for (let i = 0; i < top.length; i++) { const t = top[i], b = i < bottom.length ? bottom[i] : 0; if (t >= b) { out.push(t - b); } else if (t === 0) { out.push(b); } else { out.push(t + 10 - b); let j = i + 1; while (j < top.length && top[j] === 0) { top[j] = 9; j++; } top[j] = top[j] - 1; } } return h.int(h.fromDigits(out));"
+    }
+  ]
+}

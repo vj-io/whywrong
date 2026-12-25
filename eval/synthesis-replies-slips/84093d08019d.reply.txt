@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "name": "Writes 0 when the top digit is zero",
+      "description": "When a column has 0 on top (originally or after lending), the student writes 0 instead of borrowing, but otherwise borrows normally.",
+      "studentVoice": "You can't take anything from zero, so I just put 0.",
+      "code": "const top = h.digits(item.data.a), bottom = h.digits(item.data.b), out = []; for (let i = 0; i < top.length; i++) { const t = top[i], b = i < bottom.length ? bottom[i] : 0; if (t >= b) { out.push(t - b); } else if (t <= 0) { out.push(0); } else { out.push(t + 10 - b); if (i + 1 < top.length) top[i + 1] = top[i + 1] - 1; } } return h.int(h.fromDigits(out));"
+    },
+    {
+      "name": "Borrows only from the next digit, else 0",
+      "description": "The student borrows only in the ones column when the tens digit is not zero, and writes 0 in any other column where the top digit is too small.",
+      "studentVoice": "I can borrow once from next door, and if I can't, I write 0.",
+      "code": "const top = h.digits(item.data.a), bottom = h.digits(item.data.b), out = []; for (let i = 0; i < top.length; i++) { const t = top[i], b = i < bottom.length ? bottom[i] : 0; if (t >= b) { out.push(t - b); } else if (i === 0 && top.length > 1 && top[1] > 0) { out.push(t + 10 - b); top[1] = top[1] - 1; } else { out.push(0); } } return h.int(h.fromDigits(out));"
+    }
+  ]
+}

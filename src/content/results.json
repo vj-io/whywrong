@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T19:26:48.680Z",
+  "generatedAt": "2026-12-25T05:34:39.453Z",
   "studentsPerCell": 100,
   "defaults": {
     "confidence": 0.92,
@@ -177,10 +177,10 @@
       },
       "noBug": {
         "sessions": 500,
-        "rightPct": 98,
+        "rightPct": 99.8,
         "wrongPct": 0,
-        "abstainPct": 2,
-        "meanQuestions": 9.3
+        "abstainPct": 0.2,
+        "meanQuestions": 9.4
       },
       "byPack": {
         "fractions": {
@@ -230,14 +230,14 @@
         "rightPct": 48.3,
         "wrongPct": 0.2,
         "abstainPct": 51.6,
-        "meanQuestions": 13.3
+        "meanQuestions": 13.4
       },
       "noBug": {
         "sessions": 500,
         "rightPct": 19.4,
         "wrongPct": 0,
         "abstainPct": 80.6,
-        "meanQuestions": 15.4
+        "meanQuestions": 15.5
       },
       "byPack": {
         "fractions": {
@@ -259,21 +259,21 @@
           "rightPct": 25.2,
           "wrongPct": 0,
           "abstainPct": 74.8,
-          "meanQuestions": 14.5
+          "meanQuestions": 14.6
         },
         "integers": {
           "sessions": 500,
           "rightPct": 59.4,
           "wrongPct": 0.8,
           "abstainPct": 39.8,
-          "meanQuestions": 12
+          "meanQuestions": 12.1
         },
         "order": {
           "sessions": 500,
           "rightPct": 54.6,
           "wrongPct": 0,
           "abstainPct": 45.4,
-          "meanQuestions": 13.2
+          "meanQuestions": 13.3
         }
       }
     },
@@ -284,17 +284,17 @@
       "policy": "adaptive",
       "withBug": {
         "sessions": 2500,
-        "rightPct": 93,
-        "wrongPct": 0.8,
-        "abstainPct": 6.1,
+        "rightPct": 93.1,
+        "wrongPct": 0.9,
+        "abstainPct": 6,
         "meanQuestions": 7.8
       },
       "noBug": {
         "sessions": 500,
-        "rightPct": 87.2,
+        "rightPct": 93.8,
         "wrongPct": 0,
-        "abstainPct": 12.8,
-        "meanQuestions": 9.9
+        "abstainPct": 6.2,
+        "meanQuestions": 10.3
       },
       "byPack": {
         "fractions": {
@@ -320,16 +320,16 @@
         },
         "integers": {
           "sessions": 500,
-          "rightPct": 91.6,
-          "wrongPct": 2.4,
-          "abstainPct": 6,
-          "meanQuestions": 7.1
+          "rightPct": 92,
+          "wrongPct": 2.6,
+          "abstainPct": 5.4,
+          "meanQuestions": 7.3
         },
         "order": {
           "sessions": 500,
           "rightPct": 92.4,
-          "wrongPct": 1.6,
-          "abstainPct": 6,
+          "wrongPct": 1.8,
+          "abstainPct": 5.8,
           "meanQuestions": 7.7
         }
       }
@@ -344,50 +344,50 @@
         "rightPct": 39.2,
         "wrongPct": 0.1,
         "abstainPct": 60.7,
-        "meanQuestions": 13.6
+        "meanQuestions": 13.9
       },
       "noBug": {
         "sessions": 500,
         "rightPct": 10.4,
         "wrongPct": 0,
         "abstainPct": 89.6,
-        "meanQuestions": 14.9
+        "meanQuestions": 15.5
       },
       "byPack": {
         "fractions": {
           "sessions": 600,
-          "rightPct": 50.3,
+          "rightPct": 50.5,
           "wrongPct": 0,
-          "abstainPct": 49.7,
-          "meanQuestions": 13.3
+          "abstainPct": 49.5,
+          "meanQuestions": 13.4
         },
         "decimals": {
           "sessions": 400,
           "rightPct": 38.8,
           "wrongPct": 0,
           "abstainPct": 61.3,
-          "meanQuestions": 14.4
+          "meanQuestions": 14.5
         },
         "subtraction": {
           "sessions": 500,
           "rightPct": 19.2,
           "wrongPct": 0,
           "abstainPct": 80.8,
-          "meanQuestions": 14.7
+          "meanQuestions": 14.9
         },
         "integers": {
           "sessions": 500,
           "rightPct": 45,
           "wrongPct": 0.2,
           "abstainPct": 54.8,
-          "meanQuestions": 12.5
+          "meanQuestions": 13
         },
         "order": {
           "sessions": 500,
           "rightPct": 40.4,
           "wrongPct": 0.2,
           "abstainPct": 59.4,
-          "meanQuestions": 13.6
+          "meanQuestions": 14
         }
       }
     },
@@ -398,53 +398,53 @@
       "policy": "adaptive",
       "withBug": {
         "sessions": 2500,
-        "rightPct": 66.2,
-        "wrongPct": 1.4,
-        "abstainPct": 32.4,
-        "meanQuestions": 9.6
+        "rightPct": 66.6,
+        "wrongPct": 1.8,
+        "abstainPct": 31.6,
+        "meanQuestions": 10.2
       },
       "noBug": {
         "sessions": 500,
-        "rightPct": 48.6,
+        "rightPct": 63.8,
         "wrongPct": 0.2,
-        "abstainPct": 51.2,
-        "meanQuestions": 10.2
+        "abstainPct": 36,
+        "meanQuestions": 11.7
       },
       "byPack": {
         "fractions": {
           "sessions": 600,
-          "rightPct": 67.7,
+          "rightPct": 68.3,
           "wrongPct": 0.2,
-          "abstainPct": 32.2,
-          "meanQuestions": 9.8
+          "abstainPct": 31.5,
+          "meanQuestions": 10.3
         },
         "decimals": {
           "sessions": 400,
           "rightPct": 82,
           "wrongPct": 0.8,
           "abstainPct": 17.3,
-          "meanQuestions": 9.8
+          "meanQuestions": 9.9
         },
         "subtraction": {
           "sessions": 500,
-          "rightPct": 59,
-          "wrongPct": 0,
-          "abstainPct": 41,
-          "meanQuestions": 10
+          "rightPct": 59.6,
+          "wrongPct": 0.2,
+          "abstainPct": 40.2,
+          "meanQuestions": 10.5
         },
         "integers": {
           "sessions": 500,
-          "rightPct": 61.8,
-          "wrongPct": 4.2,
-          "abstainPct": 34,
-          "meanQuestions": 8.7
+          "rightPct": 62.4,
+          "wrongPct": 5,
+          "abstainPct": 32.6,
+          "meanQuestions": 9.7
         },
         "order": {
           "sessions": 500,
-          "rightPct": 63.2,
-          "wrongPct": 2.2,
-          "abstainPct": 34.6,
-          "meanQuestions": 9.8
+          "rightPct": 63.4,
+          "wrongPct": 3,
+          "abstainPct": 33.6,
+          "meanQuestions": 10.5
         }
       }
     },
@@ -455,53 +455,53 @@
       "policy": "random",
       "withBug": {
         "sessions": 2500,
-        "rightPct": 20.3,
+        "rightPct": 20.4,
         "wrongPct": 0.3,
-        "abstainPct": 79.4,
-        "meanQuestions": 12.9
+        "abstainPct": 79.3,
+        "meanQuestions": 14
       },
       "noBug": {
         "sessions": 500,
         "rightPct": 2.2,
         "wrongPct": 0,
         "abstainPct": 97.8,
-        "meanQuestions": 12.3
+        "meanQuestions": 14.3
       },
       "byPack": {
         "fractions": {
           "sessions": 600,
-          "rightPct": 30,
+          "rightPct": 30.3,
           "wrongPct": 0.2,
-          "abstainPct": 69.8,
-          "meanQuestions": 13.4
+          "abstainPct": 69.5,
+          "meanQuestions": 14
         },
         "decimals": {
           "sessions": 400,
           "rightPct": 24.5,
           "wrongPct": 0.8,
           "abstainPct": 74.8,
-          "meanQuestions": 14.3
+          "meanQuestions": 14.8
         },
         "subtraction": {
           "sessions": 500,
           "rightPct": 11.6,
           "wrongPct": 0,
           "abstainPct": 88.4,
-          "meanQuestions": 13.1
+          "meanQuestions": 14.2
         },
         "integers": {
           "sessions": 500,
           "rightPct": 16.8,
           "wrongPct": 0.4,
           "abstainPct": 82.8,
-          "meanQuestions": 11.6
+          "meanQuestions": 13.4
         },
         "order": {
           "sessions": 500,
           "rightPct": 17.6,
           "wrongPct": 0.2,
           "abstainPct": 82.2,
-          "meanQuestions": 12.5
+          "meanQuestions": 13.9
         }
       }
     }
@@ -545,21 +545,21 @@
     },
     {
       "noise": "low",
-      "sealed": 6086,
-      "hits": 5617,
+      "sealed": 6097,
+      "hits": 5626,
       "hitRatePct": 92.3
     },
     {
       "noise": "medium",
-      "sealed": 7660,
-      "hits": 6492,
-      "hitRatePct": 84.8
+      "sealed": 7775,
+      "hits": 6581,
+      "hitRatePct": 84.6
     },
     {
       "noise": "high",
-      "sealed": 10733,
-      "hits": 7467,
-      "hitRatePct": 69.6
+      "sealed": 11481,
+      "hits": 7979,
+      "hitRatePct": 69.5
     }
   ],
   "openWorld": {
@@ -607,20 +607,20 @@
       {
         "pack": "order",
         "sessions": 500,
-        "abstained": 455,
+        "abstained": 454,
         "misdiagnosed": 37,
-        "missed": 8,
-        "abstainedPct": 91,
+        "missed": 9,
+        "abstainedPct": 90.8,
         "misdiagnosedPct": 7.4,
-        "missedPct": 1.6
+        "missedPct": 1.8
       }
     ],
     "total": {
       "sessions": 2500,
-      "abstained": 2412,
+      "abstained": 2411,
       "misdiagnosed": 68,
-      "missed": 20,
-      "abstainedPct": 96.5,
+      "missed": 21,
+      "abstainedPct": 96.4,
       "misdiagnosedPct": 2.7,
       "missedPct": 0.8
     }
@@ -631,18 +631,18 @@
       "specificityControls": 1,
       "closedMedium": {
         "sessions": 2500,
-        "rightPct": 97,
-        "wrongPct": 0.8,
-        "abstainPct": 2.2,
-        "meanQuestions": 5.2
+        "rightPct": 97.1,
+        "wrongPct": 0.9,
+        "abstainPct": 2,
+        "meanQuestions": 5.3
       },
       "openLow": {
         "sessions": 2500,
-        "abstained": 2064,
-        "misdiagnosed": 416,
-        "missed": 20,
-        "abstainedPct": 82.6,
-        "misdiagnosedPct": 16.6,
+        "abstained": 2046,
+        "misdiagnosed": 433,
+        "missed": 21,
+        "abstainedPct": 81.8,
+        "misdiagnosedPct": 17.3,
         "missedPct": 0.8
       }
     },
@@ -651,18 +651,18 @@
       "specificityControls": 2,
       "closedMedium": {
         "sessions": 2500,
-        "rightPct": 96.1,
-        "wrongPct": 0.8,
-        "abstainPct": 3.1,
-        "meanQuestions": 6
+        "rightPct": 96.2,
+        "wrongPct": 0.9,
+        "abstainPct": 2.9,
+        "meanQuestions": 6.1
       },
       "openLow": {
         "sessions": 2500,
-        "abstained": 2249,
-        "misdiagnosed": 231,
-        "missed": 20,
-        "abstainedPct": 90,
-        "misdiagnosedPct": 9.2,
+        "abstained": 2242,
+        "misdiagnosed": 237,
+        "missed": 21,
+        "abstainedPct": 89.7,
+        "misdiagnosedPct": 9.5,
         "missedPct": 0.8
       }
     },
@@ -671,17 +671,17 @@
       "specificityControls": 3,
       "closedMedium": {
         "sessions": 2500,
-        "rightPct": 93,
-        "wrongPct": 0.8,
-        "abstainPct": 6.1,
+        "rightPct": 93.1,
+        "wrongPct": 0.9,
+        "abstainPct": 6,
         "meanQuestions": 7.8
       },
       "openLow": {
         "sessions": 2500,
-        "abstained": 2412,
+        "abstained": 2411,
         "misdiagnosed": 68,
-        "missed": 20,
-        "abstainedPct": 96.5,
+        "missed": 21,
+        "abstainedPct": 96.4,
         "misdiagnosedPct": 2.7,
         "missedPct": 0.8
       }
@@ -779,15 +779,15 @@
       "noise": "medium",
       "slip": 0.1,
       "sessions": 1020,
-      "oneOfTheTwo": 560,
+      "oneOfTheTwo": 561,
       "another": 0,
-      "abstained": 459,
+      "abstained": 458,
       "missed": 1,
-      "oneOfTheTwoPct": 54.9,
+      "oneOfTheTwoPct": 55,
       "anotherPct": 0,
-      "abstainedPct": 45,
+      "abstainedPct": 44.9,
       "missedPct": 0.1
     }
   ],
-  "runtimeSeconds": 105.1
+  "runtimeSeconds": 144.9
 }

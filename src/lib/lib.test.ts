@@ -39,7 +39,7 @@ describe('session records', () => {
   });
   it('demo students end where the script says', async () => {
     const ends = await Promise.all(DEMOS.map(async (d) => { const r = await play(newRecord({ packId: d.packId, seed: d.seed, exclude: d.exclude, demo: d.key }), d.bugId, d.seed); return [d.key, r.outcome.state, r.outcome.hypothesisId, r.log.length]; }));
-    expect(ends).toEqual([['asha', 'diagnosed', 'frac.add_across', 5], ['ravi', 'diagnosed', 'sub.borrow_across_zero', 5], ['zoya', 'unmodeled', undefined, 4]]);
+    expect(ends).toEqual([['asha', 'diagnosed', 'frac.add_across', 5], ['ravi', 'diagnosed', 'sub.borrow_across_zero', 5], ['zoya', 'unmodeled', undefined, 5]]);
   });
   it('ignores a second answer to the same question', () => {
     const r = newRecord({ packId: 'fractions', seed: 1 });

@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Borrows past zero, leaving it unchanged",
+      "description": "When borrowing, takes one from the next non-zero column and leaves any zeros skipped over as zero instead of turning them into nines.",
+      "studentVoice": "If there is a zero next door, I jump over it and borrow from the next number, and the zero stays a zero.",
+      "code": "const { a, b } = item.data; const top = h.digits(a), bottom = h.digits(b), out = []; for (let i = 0; i < top.length; i++) { let t = top[i]; const u = i < bottom.length ? bottom[i] : 0; if (t < u) { let j = i + 1; while (j < top.length && top[j] === 0) j++; if (j >= top.length) return null; top[j] = top[j] - 1; t = t + 10; } out.push(t - u); } return h.int(h.fromDigits(out));"
+    }
+  ]
+}

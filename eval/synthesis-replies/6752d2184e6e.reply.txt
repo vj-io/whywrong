@@ -1,1 +1,0 @@
-{"candidates":[{"name":"Adds tops and adds bottoms","description":"Adds or subtracts the numerators and does the same to the denominators.","studentVoice":"I add the top numbers, then I add the bottom numbers.","code":"const { a, b, c, d, op } = item.data; return op === '+' ? h.frac(a + c, b + d) : h.frac(a - c, b - d);"}]}

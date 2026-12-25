@@ -1,1 +1,0 @@
-{"candidates":[{"name":"Does all addition before any subtraction","description":"Multiplies and divides first, then does every addition before any subtraction instead of working left to right.","studentVoice":"Times and divide first, then adding, then taking away.","code":"return h.evalTokens(item.data.toks, [['*', '/'], ['+'], ['-']]);"}]}

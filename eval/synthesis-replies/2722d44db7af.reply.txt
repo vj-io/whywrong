@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Ignores the negative sign when subtracting",
+      "description": "When subtracting a negative number, drops its negative sign and subtracts it as a positive number.",
+      "studentVoice": "Minus a minus is just take away, so 5 − (−6) is 5 take away 6.",
+      "code": "const { x, y, op } = item.data; if (op === '-') return h.int(x - Math.abs(y)); return h.int(x + y);"
+    }
+  ]
+}

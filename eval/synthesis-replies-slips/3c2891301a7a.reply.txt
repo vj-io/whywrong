@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "name": "Adds when subtracting a positive from negative",
+      "description": "When taking a positive number away from a negative one, the student moves up the number line instead of down, so (−4) − 8 becomes (−4) + 8.",
+      "studentVoice": "It starts negative, so taking away moves me back up towards the positives.",
+      "code": "const { x, y, op } = item.data; if (op === '-' && x < 0 && y > 0) return h.int(x + y); return h.int(op === '+' ? x + y : x - y);"
+    },
+    {
+      "name": "Negative start turns minus into plus",
+      "description": "Whenever the first number is negative and the operation is subtraction, the student treats the two minus signs as making a plus and adds the second number.",
+      "studentVoice": "There are two minuses, so it turns into a plus.",
+      "code": "const { x, y, op } = item.data; if (op === '-' && x < 0) return h.int(x + y); return h.int(op === '+' ? x + y : x - y);"
+    }
+  ]
+}

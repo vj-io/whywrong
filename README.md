@@ -23,17 +23,17 @@ About 50,000 **simulated** sessions, reproducible with `npm run eval`. Each simu
 
 | | Result |
 |---|---|
-| Misconception in the library, 10% random slips | named correctly 93.0%, named wrongly 0.8%, abstained 6.1%, in 7.8 questions on average |
+| Misconception in the library, 10% random slips | named correctly 93.1%, named wrongly 0.9%, abstained 6.0%, in 7.8 questions on average |
 | No random slips | named correctly 100%, in 6.0 questions |
 | Top guess right after 4 questions | 90.4% with chosen questions, 72.4% with random ones |
-| Misconception hidden from the library | abstained 96.5%, named a wrong one 2.7%, missed it 0.8% |
+| Misconception hidden from the library | abstained 96.4%, named a wrong one 2.7%, missed it 0.8% |
 | Students with no misconception wrongly given one | 0% to 0.2% |
-| Sealed predictions that came true, 10% slips | 84.8% |
+| Sealed predictions that came true, 10% slips | 84.6% |
 | On paper (ten fixed questions), 10% slips | named correctly 65.6%, named wrongly 0.4%, the rest "needs a closer look" |
-| Rule hidden from the library, then rediscovered by a language model, no slips | 18 of 20 |
-| The same, 10% random slips | 7 of 22 |
+| Rule hidden from the library, then rediscovered by a language model, no slips | 19 of 20 |
+| The same, 10% random slips | 18 of 20 |
 
-The last two rows are one run each with `claude-sonnet-5-6` through Claude Code. Slips hurt because a new rule must explain every wrong answer, so one slip can sink the right rule ([eval/synthesis-slips/SYNTHESIS.md](eval/synthesis-slips/SYNTHESIS.md)). For the run without slips, the model's replies are saved, so `npm run eval:synthesis -- --replies eval/synthesis-replies --via "Claude Code subagents" --model claude-sonnet-5-6` scores them again: [eval/SYNTHESIS.md](eval/SYNTHESIS.md).
+The last two rows are one run each with `claude-sonnet-5-6` through Claude Code. An earlier version recovered 7 of 22 with slips, on different simulated students. It asked for a rule after three unexplained answers, so one slip could sink the right rule; it now waits for four, and the prompt says that children slip ([how we checked](docs/engine-design-notes.md#step-6-room-for-one-slip), [results with slips](eval/synthesis-slips/SYNTHESIS.md)). The model's replies are saved, so `npm run eval:synthesis -- --replies eval/synthesis-replies --via "Claude Code subagents" --model claude-sonnet-5-6` scores them again: [eval/SYNTHESIS.md](eval/SYNTHESIS.md).
 
 Every table: [eval/RESULTS.md](eval/RESULTS.md).
 
@@ -73,7 +73,7 @@ More: [architecture](docs/04-architecture.md), [the maths](docs/05-system-design
 - Tested on simulated students only.
 - It names at most one misconception. When a simulated student held two rules from the same skill, with no slips, it named one of them 60.3% of the time and did not mention the other. In 39.7% it named no rule.
 - Final answers only, five skills, English only.
-- When 20% of answers are random slips, a third of sessions end without a diagnosis.
+- When 20% of answers are random slips, about a third of sessions end without a diagnosis.
 - 21 of the 25 rules cite a published source. Four are common classroom errors we could not match to one, and the app says so.
 - A synthesised rule describes a pattern of answers. It is labelled as not reviewed by a teacher.
 - The repair texts were written for this project and need a teacher's review before classroom use.

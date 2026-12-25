@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Ignores the brackets",
+      "description": "The student removes the brackets and then applies multiplication and division before addition and subtraction.",
+      "studentVoice": "I just do the times first, even if there are brackets.",
+      "code": "const flatten = (ts) => ts.reduce((acc, t) => acc.concat(typeof t === 'number' || typeof t === 'string' ? [t] : flatten(t)), []); return h.evalTokens(flatten(item.data.toks), [['*', '/'], ['+', '-']]);"
+    }
+  ]
+}

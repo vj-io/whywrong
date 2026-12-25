@@ -5,6 +5,7 @@
 //                                                 -> uses replies saved as <key>.reply.txt; writes <key>.prompt.txt where one is missing
 //   node eval/synthesis.ts --limit 1 --out <dir>  -> the first rule only, written somewhere else
 //   node eval/synthesis.ts --slip 0.1 --out <dir> -> the same with careless slips in one answer out of ten
+//   node eval/synthesis.ts --seed 11              -> other simulated students (default 7)
 //   node eval/synthesis.ts --record-zoya          -> saves one real reply for the Zoya demo instead
 //
 // For each of the 25 library rules: hide it, let a noise-free simulated student follow it until the engine
@@ -101,8 +102,8 @@ function simulate(pack: SkillPack, bugId: string, seed: number, slip = 0): Sessi
   return s;
 }
 
-async function evaluate(pack: SkillPack, bugId: string, slip: number, ask?: ModelFn): Promise<Row> {
-  const s = simulate(pack, bugId, SEED, slip);
+async function evaluate(pack: SkillPack, bugId: string, slip: number, seed: number, ask?: ModelFn): Promise<Row> {
+  const s = simulate(pack, bugId, seed, slip);
   const row: Row = {
     packId: pack.id, bugId, state: status(s).state, questions: s.log.length,
     wrong: s.log.filter((r) => r.answer !== pack.correct(r.item)).length, recovered: false,
@@ -129,7 +130,7 @@ async function evaluate(pack: SkillPack, bugId: string, slip: number, ask?: Mode
   return row;
 }
 
-function report(rows: Row[], via: string, date: string, slip: number): { json: object; md: string } {
+function report(rows: Row[], via: string, date: string, slip: number, seed: number): { json: object; md: string } {
   // callModel sends no effort level to a model chosen in the environment.
   const effort = via === CLI || (via.endsWith(' API') && !process.env.LLM_MODEL_SMART) ? EFFORT : 'not set';
   const asked = rows.filter((r) => r.state === 'unmodeled');
@@ -144,7 +145,7 @@ function report(rows: Row[], via: string, date: string, slip: number): { json: o
   const cell = (s: string) => s.replace(/\s*[|\r\n]+\s*/g, ' ');
   const md = `# Finding a rule that is missing from the library
 
-Simulated students, not real children. Run on ${date} with ${models.join(', ') || 'no model reply'} via ${via}, effort "${effort}", seed ${SEED}. One run, not repeated.
+Simulated students, not real children. Run on ${date} with ${models.join(', ') || 'no model reply'} via ${via}, effort "${effort}", seed ${seed}. One run, not repeated.
 
 **${summary.recovered} of ${summary.unmodeled} hidden rules recovered**${other.length ? `, from the ${summary.unmodeled} sessions (of ${summary.rules}) that ended with the engine saying it could not explain the errors` : ''}.
 
@@ -164,25 +165,25 @@ ${rows.map((r) => `| ${r.packId} | ${name(r)} | ${r.state} | ${r.questions} | ${
 
 What this does not show: most of these 25 rules are published error patterns that a language model has probably read about${slip ? '' : ', and the students make no slips'}. Real students are messier, and a truly new pattern may be harder to find.
 `;
-  return { json: { date, via, models, effort, seed: SEED, slip, needed: NEEDED, summary, rows }, md };
+  return { json: { date, via, models, effort, seed, slip, needed: NEEDED, summary, rows }, md };
 }
 
-export interface Options { via: string; ask?: ModelFn; limit?: number; out?: string; slip?: number }
+export interface Options { via: string; ask?: ModelFn; limit?: number; out?: string; slip?: number; seed?: number }
 
-export async function runEval({ via, ask, limit, out, slip = 0 }: Options): Promise<Row[]> {
+export async function runEval({ via, ask, limit, out, slip = 0, seed = SEED }: Options): Promise<Row[]> {
   const jobs = PACKS.flatMap((pack) => pack.bugs.map((b) => ({ pack, bugId: b.id }))).slice(0, limit);
   const rows: Row[] = [];
   let next = 0;
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     while (next < jobs.length) {
       const i = next++;
-      rows[i] = await evaluate(jobs[i].pack, jobs[i].bugId, slip, ask);
+      rows[i] = await evaluate(jobs[i].pack, jobs[i].bugId, slip, seed, ask);
       console.log(`${rows[i].bugId}: ${rows[i].state}${rows[i].state === 'unmodeled' ? `, ${rows[i].error ?? (rows[i].recovered ? 'recovered' : 'not recovered')}` : ''}`);
     }
   }));
   const dir = out ?? dirname(fileURLToPath(import.meta.url));
   mkdirSync(dir, { recursive: true });
-  const { json, md } = report(rows, via, new Date().toISOString().slice(0, 10), slip);
+  const { json, md } = report(rows, via, new Date().toISOString().slice(0, 10), slip, seed);
   writeFileSync(join(dir, 'synthesis-results.json'), `${JSON.stringify(json, null, 2)}\n`);
   writeFileSync(join(dir, 'SYNTHESIS.md'), md);
   return rows;
@@ -204,13 +205,13 @@ export async function recordZoya({ via, ask, out }: Options): Promise<RecordedSy
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({ options: { 'via-claude-cli': { type: 'boolean' }, 'record-zoya': { type: 'boolean' }, replies: { type: 'string' }, via: { type: 'string' }, model: { type: 'string' }, limit: { type: 'string' }, slip: { type: 'string' }, out: { type: 'string' } } });
+  const { values } = parseArgs({ options: { 'via-claude-cli': { type: 'boolean' }, 'record-zoya': { type: 'boolean' }, replies: { type: 'string' }, via: { type: 'string' }, model: { type: 'string' }, limit: { type: 'string' }, slip: { type: 'string' }, seed: { type: 'string' }, out: { type: 'string' } } });
   const cli = values['via-claude-cli'], { replies, via, model } = values;
   if (replies && !(via && model)) throw new Error('--replies needs --via and --model.');
   if (!cli && !replies && provider() === 'none') throw new Error('Set ANTHROPIC_API_KEY or GEMINI_API_KEY, or pass --via-claude-cli.');
   const limit = values.limit === undefined ? undefined : Number(values.limit);
   if (limit !== undefined && !(Number.isInteger(limit) && limit > 0)) throw new Error('--limit must be a whole number above 0.');
-  const opts: Options = { via: replies ? via! : cli ? CLI : `${provider()} API`, ask: replies ? savedReplies(replies, model!) : cli ? claudeCli : undefined, limit, out: values.out, slip: Number(values.slip ?? 0) };
+  const opts: Options = { via: replies ? via! : cli ? CLI : `${provider()} API`, ask: replies ? savedReplies(replies, model!) : cli ? claudeCli : undefined, limit, out: values.out, slip: Number(values.slip ?? 0), seed: Number(values.seed ?? SEED) };
   if (values['record-zoya']) console.log(`Saved ${(await recordZoya(opts)).candidates.length} candidates.`);
   else {
     const rows = await runEval(opts);

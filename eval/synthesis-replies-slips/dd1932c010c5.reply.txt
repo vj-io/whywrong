@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "name": "Always multiplies before dividing",
+      "description": "Does all multiplications first, then divisions, then addition and subtraction.",
+      "studentVoice": "Times comes before divide, so I do all the times first.",
+      "code": "return h.evalTokens(item.data.toks, [['*'], ['/'], ['+', '-']]);"
+    },
+    {
+      "name": "Works times and divide from right to left",
+      "description": "Gives multiplication and division priority but works through them from right to left.",
+      "studentVoice": "I do the times and divides first, starting from the end.",
+      "code": "const ev = (toks) => { const v = toks.map(t => typeof t === 'number' || typeof t === 'string' ? t : ev(t)); const stack = [v[v.length - 1]]; for (let i = v.length - 2; i >= 1; i -= 2) { const op = v[i], left = v[i - 1]; if (op === '*' || op === '/') { const right = stack.pop(); stack.push(op === '*' ? left * right : left / right); } else { stack.push(op); stack.push(left); } } const s = stack.reverse(); let acc = s[0]; for (let j = 1; j < s.length; j += 2) acc = s[j] === '+' ? acc + s[j + 1] : acc - s[j + 1]; return acc; }; const r = ev(item.data.toks); return Math.trunc(r) === r ? h.int(r) : null;"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Swaps to take smaller number from larger",
+      "description": "When subtracting a bigger positive number from a smaller positive number, reverses the order and gives a positive answer.",
+      "studentVoice": "You always take the little number away from the big number.",
+      "code": "const { x, y, op } = item.data; if (op === '+') return h.int(x + y); if (x >= 0 && y >= 0) return h.int(Math.abs(x - y)); return h.int(x - y);"
+    }
+  ]
+}

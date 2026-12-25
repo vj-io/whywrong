@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Multiplies the fractions instead of adding",
+      "description": "For addition, the student multiplies numerator by numerator and denominator by denominator, while subtracting correctly.",
+      "studentVoice": "For adding, I times the tops together and times the bottoms together.",
+      "code": "const { a, b, c, d, op } = item.data; if (op === '+') return h.frac(a * c, b * d); return h.frac(a * d - c * b, b * d);"
+    }
+  ]
+}

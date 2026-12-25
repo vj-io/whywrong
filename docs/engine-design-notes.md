@@ -52,11 +52,24 @@ Chose 4 and 3.
 
 "Unmodeled" could be declared after only two unexplained answers on one question type, which is too few for rule synthesis (a candidate must reproduce at least three). The repeated-type exit now also needs three unexplained answers.
 
+## Step 6: room for one slip
+
+With slips on 10% of answers, the language model recovered 7 of 22 hidden rules. In 10 of the 14 failures where no rule was accepted, the session had stopped at exactly three wrong answers, so one slip left only two that the right rule could reproduce, below the minimum of three.
+
+Two changes, both made before seeing any new model reply:
+
+- `minUnexplained` went from 3 to 4. In 1,000 sessions per setting, known-rule accuracy stayed the same and sessions with an unknown rule took about one more question (9.1 to 10.1 at 5% slips). Five cost 11.4 questions, so we stopped at 4.
+- The prompt now states the real acceptance test (at least three wrong answers and 75% of them) and says that a child sometimes slips.
+
+Result: 18 of 20 with slips, on simulated students that had not been used before, and 19 of 20 without. The two changes were tested together, so their separate effects are not known. The earlier run used different students, so 7 of 22 and 18 of 20 are not a matched pair.
+
+A first set of replies for the new version was not used. There, one agent answered several prompts, and a rule hidden in one prompt could be listed by name in another. It scored 20 of 20 without slips, 20 of 20 with slips, and 19 of 22 on the students of the earlier run. The published replies come from agents that each saw four prompts, checked so that none named a rule hidden in another.
+
 ## Final (100 students per cell)
 
-See `eval/RESULTS.md`. Closed world, medium noise: named correctly 93.0%, wrongly 0.8%, in 7.8 questions. Open world: abstained 96.5%, misdiagnosed 2.7%, missed 0.8%.
+See `eval/RESULTS.md`. Closed world, medium noise: named correctly 93.1%, wrongly 0.9%, in 7.8 questions. Open world: abstained 96.4%, misdiagnosed 2.7%, missed 0.8%.
 
-The cost of caution, from the same run: with the loosest setting (2 types, 1 control) a student needs 5.2 questions and unknown bugs are misdiagnosed 16.6% of the time; with the default, 7.8 questions and 2.7%.
+The cost of caution, from the same run: with the loosest setting (2 types, 1 control) a student needs 5.3 questions and unknown bugs are misdiagnosed 17.3% of the time; with the default, 7.8 questions and 2.7%.
 
 ## Known weak spots
 

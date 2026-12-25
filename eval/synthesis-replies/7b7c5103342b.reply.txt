@@ -1,1 +1,0 @@
-{"candidates":[{"name":"Ignores the second minus when subtracting negatives","description":"Treats subtracting a negative number as subtracting the positive number, so 4 − (−7) becomes 4 − 7.","studentVoice":"Two minus signs together are just one take away.","code":"const { x, y, op } = item.data; if (op === '-' && y < 0) return h.int(x - Math.abs(y)); return null;"}]}

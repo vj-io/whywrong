@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Two negatives added make a positive",
+      "description": "When adding two negative numbers, adds their sizes and makes the answer positive.",
+      "studentVoice": "Two minuses make a plus, so I add them and it is positive.",
+      "code": "const { x, y, op } = item.data; if (op === '+' && x < 0 && y < 0) return h.int(Math.abs(x) + Math.abs(y)); return h.int(op === '+' ? x + y : x - y);"
+    }
+  ]
+}

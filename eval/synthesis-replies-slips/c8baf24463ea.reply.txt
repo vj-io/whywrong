@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "name": "Subtracting a negative still takes away",
+      "description": "Ignores the negative sign on the number being subtracted and takes away its size, so (−9) − (−12) becomes (−9) − 12.",
+      "studentVoice": "It says take away, so I take it away and go further down, even if the number is negative.",
+      "code": "const { x, y, op } = item.data; if (op === '-') return h.int(x - Math.abs(y)); return h.int(x + y);"
+    },
+    {
+      "name": "All negatives: add sizes, stay negative",
+      "description": "When both numbers are negative, adds their sizes and makes the answer negative, whatever the operation.",
+      "studentVoice": "If both numbers are minus, I add them up and put a minus in front.",
+      "code": "const { x, y, op } = item.data; if (x < 0 && y < 0) return h.int(-(Math.abs(x) + Math.abs(y))); return h.int(op === '+' ? x + y : x - y);"
+    }
+  ]
+}

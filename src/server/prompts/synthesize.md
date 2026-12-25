@@ -12,7 +12,7 @@ Students' wrong answers are usually not random. They are the correct output of a
 
 You will be given a skill, the shape of each question's data, a set of helper functions, and a table of questions with the student's answer and the correct answer. Some of the student's answers are correct and some are wrong.
 
-Propose up to five different candidate procedures. Each one will be run as code against every question. A candidate is kept only if it reproduces the student's wrong answers exactly and does not predict wrong answers where the student was right. So:
+Propose up to five different candidate procedures. Each one will be run as code against every question. A candidate is kept only if it reproduces at least three of the student's wrong answers, and at least three quarters of them, digit for digit, and predicts a wrong answer on at most one question the student got right. A child sometimes makes a careless slip, so one odd answer does not rule out a procedure that explains the rest. So:
 
 - Each candidate must be a different idea, not a variation in wording. Put your best guess first.
 - A candidate should be a general procedure a child could plausibly follow, not a lookup table of these particular questions. Never test for specific operand values from the table.

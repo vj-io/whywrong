@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Multiplies bottoms but doesn't convert tops",
+      "description": "For unlike denominators, multiplies them to get a common denominator but adds or subtracts the original numerators without converting them.",
+      "studentVoice": "I times the bottom numbers together, then just add or take away the top numbers.",
+      "code": "const { a, b, c, d, op } = item.data; const top = op === '+' ? a + c : a - c; return h.frac(top, b === d ? b : b * d);"
+    }
+  ]
+}

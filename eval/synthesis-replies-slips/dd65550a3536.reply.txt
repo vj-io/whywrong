@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "name": "Takes smaller digit from larger in every column",
+      "description": "In each column, subtracts the smaller digit from the larger one regardless of which is on top, so never borrows.",
+      "studentVoice": "In each column I take the little number away from the big number.",
+      "code": "const top = h.digits(item.data.a), bottom = h.digits(item.data.b), out = []; for (let i = 0; i < top.length; i++) { const t = top[i], b = i < bottom.length ? bottom[i] : 0; out.push(Math.abs(t - b)); } return h.int(h.fromDigits(out));"
+    }
+  ]
+}
